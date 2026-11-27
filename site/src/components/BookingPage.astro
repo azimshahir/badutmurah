@@ -8,9 +8,11 @@ import WhatsAppButton from './WhatsAppButton.astro';
 import PromoBanner from './PromoBanner.astro';
 import pricing from '../../docs/pricing.json';
 import { getT, getWhatsAppLink, localePath } from '../i18n/index.js';
+import { promoCopy } from '../lib/promo.js';
 
 const { locale = 'en' } = Astro.props;
 const t = getT(locale);
+const promoText = promoCopy(locale);
 const waLink = getWhatsAppLink(locale);
 const pathname = localePath(locale, '/booking');
 const { pakej, currency } = pricing;
@@ -66,7 +68,7 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
       data-wa-link={waLink}
       data-nota-template={t.booking.notaTemplate}
       data-promo-month={promo?.bulan}
-      data-promo-nota={t.booking.promoNotaLine}
+      data-promo-nota={promoText?.notaLine}
       data-promo-was={t.booking.promoWas}
       data-currency={currency}
     >
@@ -123,7 +125,7 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
               <span class="promo-on block text-sm">
                 <s class="opacity-50">{basicRange}</s>
                 <span class="font-bold text-coral-dark">{basicPromoRange}</span>
-                <span class="ml-1 rounded-full bg-coral px-2 py-0.5 align-middle text-[10px] font-bold tracking-wide text-white">{t.booking.promoBadge}</span>
+                <span class="ml-1 rounded-full bg-coral px-2 py-0.5 align-middle text-[10px] font-bold tracking-wide text-white">{promoText?.badge}</span>
               </span>
             )}
           </label>
@@ -137,14 +139,14 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
                 <s class="opacity-50">{money(game.harga)}</s>
                 <span class="font-bold text-coral-dark">{money(promoHarga('meriah'))}</span>
                 <span class="opacity-70">({game[locale === 'en' ? 'durasi_tetap_en' : 'durasi_tetap']})</span>
-                <span class="ml-1 rounded-full bg-coral px-2 py-0.5 align-middle text-[10px] font-bold tracking-wide text-white">{t.booking.promoBadge}</span>
+                <span class="ml-1 rounded-full bg-coral px-2 py-0.5 align-middle text-[10px] font-bold tracking-wide text-white">{promoText?.badge}</span>
               </span>
             )}
           </label>
         </div>
         {promo && (
           <p class="promo-on mt-3 flex gap-2 rounded-xl bg-coral/10 px-3 py-2.5 text-xs leading-relaxed">
-            <span aria-hidden="true">🎉</span><span>{t.booking.promoNote}</span>
+            <span aria-hidden="true">🎉</span><span>{promoText?.note}</span>
           </p>
         )}
       </fieldset>
