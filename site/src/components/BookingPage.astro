@@ -233,7 +233,7 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
       <!-- Honeypot: hidden from humans, bots fill it in -->
       <div class="absolute -left-[9999px]" aria-hidden="true">
         <label for="website">Website</label>
-        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" readonly />
       </div>
 
       <p id="form-error" hidden class="rounded-2xl bg-coral/10 p-4 text-[15px] font-semibold text-coral-dark"></p>
@@ -398,6 +398,10 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
 
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
 
+    // Browser password/profile managers can still autofill off-screen fields.
+    // A real browser submission always clears this trap; direct bot POSTs remain caught server-side.
+    data.website = '';
+
     // Malaysian mobile: 01X-XXXXXXX, strip spaces/dashes before validating
     const phone = data.phone.replace(/[\s-]/g, '');
     if (!/^01[0-9]{8,9}$/.test(phone)) {
@@ -435,7 +439,7 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
         body: JSON.stringify(data),
       });
       const json = await res.json();
-      if (!json.ok) throw new Error(json.error || 'unknown');
+      if (!res.ok || json.ok !== true) throw new Error(json.error || 'unknown');
       sessionStorage.removeItem('badutmurah_pakej');
       form.hidden = true;
       successBox.hidden = false;

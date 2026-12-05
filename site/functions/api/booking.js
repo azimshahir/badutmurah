@@ -17,23 +17,6 @@ function sanitizeDiag(text) {
   return text.replace(/\s*[\r\n]+\s*/g, ' ').trim().slice(0, 160);
 }
 
-// Extract sanitized diagnostic text from a non-2xx response body: prefers the
-// named JSON field, falls back to the raw body when absent or not JSON.
-async function diagFromJson(res, field) {
-  let text;
-  try {
-    text = await res.text();
-  } catch {
-    return '';
-  }
-  try {
-    const value = JSON.parse(text)?.[field];
-    return typeof value === 'string' && value.trim() ? sanitizeDiag(value) : sanitizeDiag(text);
-  } catch {
-    return sanitizeDiag(text);
-  }
-}
-
 // Sanitized "type=…; server=…; cf-ray=…" suffix from response headers — helps
 // tell whether a request reached the origin app or was intercepted upstream
 // (e.g. by Cloudflare). Never includes request headers or secrets.
@@ -53,6 +36,10 @@ function describeHeaders(res) {
 // accepted. Failures are logged (never the secret or full payload) and the
 // raw error is never returned to the customer — returns true/false only.
 async function forwardToVps(env, payload) {
+  if (!env.RELAY || typeof env.RELAY.fetch !== 'function') {
+    console.error('website-lead forward skipped: RELAY binding not set');
+    return false;
+  }
   if (!env.WEBSITE_WEBHOOK_SECRET) {
     console.error('website-lead forward skipped: WEBSITE_WEBHOOK_SECRET not set');
     return false;
@@ -68,8 +55,20 @@ async function forwardToVps(env, payload) {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) {
-      const detail = await diagFromJson(res, 'error');
-      console.error(`website-lead forward failed: HTTP ${res.status}${detail ? `; ${detail}` : ''}${describeHeaders(res)}`);
+      // Do not log the body: relay errors may echo customer-supplied fields.
+      console.error(`website-lead forward failed: HTTP ${res.status}${describeHeaders(res)}`);
+      return false;
+    }
+
+    let result;
+    try {
+      result = await res.json();
+    } catch {
+      console.error(`website-lead forward failed: invalid JSON response${describeHeaders(res)}`);
+      return false;
+    }
+    if (result?.ok !== true) {
+      console.error(`website-lead forward failed: relay did not confirm acceptance${describeHeaders(res)}`);
       return false;
     }
     return true;
@@ -115,8 +114,10 @@ export async function onRequestPost({ request, env }) {
     return bad('Payload bukan JSON');
   }
 
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return bad('Payload tak sah');
+
   // Honeypot filled → bot. Reject silently (pretend success).
-  if (data.website) return Response.json({ ok: true });
+  if (typeof data.website === 'string' && data.website.trim()) return Response.json({ ok: true });
 
   for (const field of ['nama', 'phone', 'tarikh', 'masa', 'pakej', 'lokasi']) {
     if (!data[field] || typeof data[field] !== 'string' || !data[field].trim()) {
@@ -126,6 +127,7 @@ export async function onRequestPost({ request, env }) {
 
   const phone = data.phone.replace(/[\s-]/g, '');
   if (!/^01[0-9]{8,9}$/.test(phone)) return bad('Format no. telefon tak sah');
+  if (data.nota != null && typeof data.nota !== 'string') return bad('Nota tak sah');
 
   const pakejDef = pricing.pakej.find((p) => p.id === data.pakej);
   if (!pakejDef) return bad('Pakej tak sah');
@@ -153,7 +155,13 @@ export async function onRequestPost({ request, env }) {
   const minDate = new Date(Date.now() + 8 * 3600 * 1000);
   minDate.setUTCDate(minDate.getUTCDate() + 2);
   const minStr = minDate.toISOString().slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.tarikh) || data.tarikh < minStr) {
+  const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data.tarikh);
+  const validDate = dateMatch && (() => {
+    const [, year, month, day] = dateMatch.map(Number);
+    const parsed = new Date(Date.UTC(year, month - 1, day));
+    return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day;
+  })();
+  if (!validDate || data.tarikh < minStr) {
     return bad('Tarikh mesti sekurang-kurangnya 2 hari dari sekarang');
   }
 

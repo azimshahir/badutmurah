@@ -20,7 +20,7 @@
 | lokasi | text | ✅ | "Kawasan majlis (cth: Puchong, Bukit Jalil)" |
 | nota | textarea | ⬜ | Pre-filled template bold: "**Event:** / **Birthday Boy/Girl Name:** / **Theme:** / **Special Request:**" — customer boleh edit/padam |
 
-Honeypot field tersembunyi (`website`) untuk spam bot — jika terisi, reject senyap.
+Honeypot field tersembunyi (`website`) untuk spam bot. Field ini `readonly` dan frontend kosongkan nilainya sebelum submit supaya autofill browser tidak menghasilkan false positive. Direct POST yang mengisi field ini tetap direject senyap.
 
 Package selection dari homepage/`/package` disimpan dalam `sessionStorage` (`badutmurah_pakej`) dan auto-preselect bila customer sampai `/booking`.
 
@@ -47,7 +47,8 @@ Bawah form ada 2 CTA: **Send Booking** (submit form) dan **WhatsApp Now** (terus
 
 1. Validate: required fields ada, phone format ok, tarikh >= hari ini + 2, pakej ID + durasi (jika basic) + hadiah (jika Game Package) + prize (jika hadiah=tolong_belikan) wujud dalam pricing.json, honeypot kosong
 2. Resolve nama pakej + durasi + harga dari `pricing.json` (harga `null` untuk "Lebih 3 jam" → papar "Harga kena bincang" dalam mesej)
-3. Hantar mesej Telegram ke owner:
+3. Forward payload tervalidasi ke service binding Cloudflare `RELAY`, endpoint dalaman jim-relay `/api/website-lead`. Request menggunakan `X-Webhook-Secret`; jim-relay mesti return HTTP 2xx dengan JSON `{ "ok": true }` sebelum booking dianggap diterima.
+4. jim-relay simpan lead untuk pipeline VPS YAML + watcher. Watcher menghantar notification Telegram tunggal kepada owner dengan kandungan seperti berikut:
 
 ```
 🎈 BOOKING BARU: badutmurah.my
@@ -67,12 +68,11 @@ Bawah form ada 2 CTA: **Send Booking** (submit form) dan **WhatsApp Now** (terus
 Reply customer: wa.me/60123456789
 ```
 
-4. Return JSON `{ ok: true }` → frontend papar success message
-5. Jika gagal (Telegram down / validation fail) → `{ ok: false, error: "..." }` → frontend papar error message + fallback WhatsApp link
+5. Return JSON `{ ok: true }` hanya selepas jim-relay confirm acceptance → frontend papar success message
+6. Jika validation gagal, binding/secret tiada, relay gagal, response relay bukan JSON atau contract bukan `{ "ok": true }` → `{ ok: false, error: "..." }` → frontend papar error message + fallback WhatsApp link
 
-## Environment variables (Cloudflare dashboard, BUKAN dalam code)
-- `TELEGRAM_BOT_TOKEN` — dari @BotFather
-- `TELEGRAM_CHAT_ID` — chat ID owner
+## Cloudflare bindings
+- `RELAY` — service binding ke Worker `jim-relay`, dikonfigurasi dalam `wrangler.toml`
+- `WEBSITE_WEBHOOK_SECRET` — secret Cloudflare dashboard untuk authenticate request ke jim-relay. BUKAN dalam code atau `wrangler.toml`.
 
-## Telegram API call
-`POST https://api.telegram.org/bot{TOKEN}/sendMessage` dengan `chat_id` dan `text`.
+Credential dan penghantaran Telegram dimiliki oleh pipeline jim-relay/VPS watcher, bukan Pages Function website. Website tidak call Telegram Bot API secara direct untuk mengelakkan duplicate notification.
