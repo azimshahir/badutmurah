@@ -9,7 +9,7 @@ export default {
       'Kenali Badut Jim: 10 tahun pengalaman sejak 2011, ratusan majlis di seluruh KL & Selangor.',
     titleEdutainment: 'Projek Edutainment | Badut Jim, badutmurah.my',
     descriptionEdutainment:
-      'Lebih daripada badut: puppet show, magic show, face painting, mascot dan party games untuk majlis anda.',
+      'Projek interaktif yang seronok untuk kanak-kanak oleh team badutmurah.my.',
   },
   nav: {
     home: 'Home',
@@ -118,7 +118,7 @@ export default {
       {
         emoji: '🎭',
         q: 'Ada servis lain selain badut?',
-        a: 'Ada! Puppet show, magic show, face painting, mascot dan party games. WhatsApp kami untuk tanya.',
+        a: 'Kami fokus pada badut: balloon twisting unlimited, interaksi & lawak, dan games (Game Package). WhatsApp kami untuk tanya.',
       },
     ],
   },

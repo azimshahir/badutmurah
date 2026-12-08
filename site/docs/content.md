@@ -38,7 +38,7 @@
 - Intro + 3 seksyen cerita (lihat i18n ms.js `ourClown`)
 
 ## Page: Projek Edutainment (/edutainment) — DRAF, owner semak & confirm servis aktif
-- Puppet Show, Magic Show, Face Painting, Mascot, Party Games (lihat i18n ms.js `edutainment`)
+- (Tiada servis tambahan; Jim tak buat puppet/magic/face painting/mascot — 9 Dis 2026)
 
 ## Section: Gallery
 - **Heading:** Detik-Detik Ceria
@@ -56,7 +56,7 @@
 5. **Boleh buat event selain birthday?** Boleh! Badut Jim ada pengalaman majlis korporat, graduasi, kenduri kahwin, majlis politik bahkan majlis berkhatan. Kenduri arwah je belum.
 6. **Berapa awal saya perlu book?** Seawal yang boleh! Tarikh popular (cuti sekolah, hujung minggu) cepat penuh. First come first served, deposit RM100 kunci tarikh anda. *(baru, draf)*
 7. **Macam mana nak bayar deposit?** Deposit RM100 melalui transfer atau DuitNow selepas kami confirm availability. Baki dibayar selepas persembahan, cash atau transfer. *(baru, draf)*
-8. **Ada servis lain selain badut?** Ada! Puppet show, magic show, face painting, mascot dan party games. Tengok page Projek Edutainment kami atau WhatsApp untuk tanya. *(baru, draf)*
+8. **Ada servis lain selain badut?** Kami fokus pada badut: balloon twisting unlimited, interaksi & lawak, dan games (Game Package). Tengok page Projek Edutainment kami atau WhatsApp untuk tanya. *(baru, draf)*
 9. **Hadiah untuk games macam mana?** Untuk Game Package, pilih sama ada anda sediakan hadiah sendiri / tak perlu hadiah, atau kami belikan untuk anda. Kalau pilih kami belikan, ada pilihan nilai hadiah RM20 hingga RM500. *(baru)*
 
 ## Section: Booking Form

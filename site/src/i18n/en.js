@@ -9,7 +9,7 @@ export default {
       'Meet Badut Jim: 10 years of experience since 2011, hundreds of events across KL & Selangor.',
     titleEdutainment: 'Edutainment Projects | Badut Jim, badutmurah.my',
     descriptionEdutainment:
-      'More than a clown: puppet shows, magic shows, face painting, mascots and party games for your event.',
+      'Fun interactive projects for kids by the badutmurah.my team.',
   },
   nav: {
     home: 'Home',
@@ -118,7 +118,7 @@ export default {
       {
         emoji: '🎭',
         q: 'Do you offer anything besides the clown?',
-        a: 'Yes! Puppet shows, magic shows, face painting, mascots and party games. WhatsApp us to ask.',
+        a: 'We focus on the clown: unlimited balloon twisting, interaction & jokes, and games (Game Package). WhatsApp us to ask.',
       },
     ],
   },
