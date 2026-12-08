@@ -1,0 +1,76 @@
+---
+// /privacy and /data-deletion — required by Meta (Threads/Facebook App Review). Plain static text.
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import Footer from './Footer.astro';
+import { localePath } from '../i18n/index.js';
+
+const { locale = 'en', kind = 'privacy' } = Astro.props;
+const ms = locale === 'ms';
+const pathname = localePath(locale, kind === 'privacy' ? '/privacy' : '/data-deletion');
+const updated = '8 December 2026';
+const contact = { wa: 'https://wa.me/601167123473', waText: '011-6712 3473', email: 'badutjim@gmail.com' };
+
+const privacy = ms ? {
+  title: 'Dasar Privasi',
+  sections: [
+    ['Siapa kami', 'badutmurah.my (Badut Jim) menyediakan servis badut, belon dan aktiviti parti kanak-kanak di Kuala Lumpur dan Selangor, Malaysia.'],
+    ['Maklumat yang kami kumpul', 'Maklumat yang anda berikan semasa bertanya atau menempah (nama, nombor telefon, lokasi, tarikh dan masa majlis, pakej, permintaan khas). Apabila anda berinteraksi dengan akaun media sosial kami (Facebook, Instagram, Threads), kami boleh melihat nama pengguna, komen dan post awam yang berkaitan, termasuk post awam yang menyebut majlis atau parti kanak-kanak.'],
+    ['Cara kami guna maklumat', 'Untuk menjawab soalan, menyediakan sebut harga, mengurus tempahan dan pembayaran, serta membalas komen atau post awam yang bertanya tentang servis parti. Setiap balasan media sosial disemak dan diluluskan oleh pemilik perniagaan sebelum dihantar. Kami tidak menjual atau menyewakan maklumat anda.'],
+    ['Perkongsian', 'Maklumat hanya digunakan oleh badutmurah.my dan pembekal teknikal yang membantu kami beroperasi (contohnya pengehosan, pemesejan). Kami tidak berkongsi maklumat untuk iklan pihak ketiga.'],
+    ['Simpanan', 'Rekod tempahan disimpan selagi perlu untuk urusan dan rekod perniagaan. Data media sosial awam yang tidak digunakan dipadam dalam tempoh 90 hari.'],
+    ['Hak anda', 'Anda boleh meminta salinan, pembetulan atau pemadaman data anda pada bila-bila masa. Lihat halaman Padam Data.'],
+  ],
+} : {
+  title: 'Privacy Policy',
+  sections: [
+    ['Who we are', 'badutmurah.my (Badut Jim) provides clown, balloon and kids party entertainment in Kuala Lumpur and Selangor, Malaysia.'],
+    ['Information we collect', 'Information you give us when you enquire or book (name, phone number, location, event date and time, package, special requests). When you interact with our social media accounts (Facebook, Instagram, Threads) we can see your username and the related comments and public posts, including public posts that mention a kids party or event.'],
+    ['How we use it', 'To answer questions, prepare quotes, manage bookings and payments, and reply to comments or public posts asking about party services. Every social media reply is reviewed and approved by the business owner before it is sent. We never sell or rent your information.'],
+    ['Sharing', 'Information is used only by badutmurah.my and technical providers that help us operate (for example hosting and messaging). We do not share it for third-party advertising.'],
+    ['Retention', 'Booking records are kept as long as needed for the booking and business records. Unused public social media data is deleted within 90 days.'],
+    ['Your rights', 'You can ask for a copy, correction or deletion of your data at any time. See the Data Deletion page.'],
+  ],
+};
+
+const deletion = ms ? {
+  title: 'Permintaan Padam Data',
+  sections: [
+    ['Cara minta padam', `Hantar mesej WhatsApp ke ${contact.waText} atau emel ke ${contact.email} dengan tajuk "Padam Data", dan nyatakan nama, nombor telefon atau nama pengguna media sosial anda.`],
+    ['Apa yang dipadam', 'Semua maklumat peribadi berkaitan anda dalam sistem kami: rekod pertanyaan, nombor telefon, komen dan post media sosial yang disimpan, serta draf balasan.'],
+    ['Tempoh', 'Kami akan sahkan penerimaan dalam 3 hari bekerja dan selesaikan pemadaman dalam 30 hari. Rekod yang wajib disimpan untuk tujuan cukai/perakaunan akan dihadkan penggunaannya sahaja.'],
+    ['Aplikasi Meta', 'Jika anda membuang kebenaran aplikasi kami di Facebook, Instagram atau Threads, data yang diperoleh melalui aplikasi itu akan dipadam secara automatik dalam 30 hari.'],
+  ],
+} : {
+  title: 'Data Deletion Request',
+  sections: [
+    ['How to request', `Send a WhatsApp message to ${contact.waText} or email ${contact.email} with the subject "Data Deletion", stating your name, phone number or social media username.`],
+    ['What is deleted', 'All personal information about you in our systems: enquiry records, phone number, stored social media comments and posts, and reply drafts.'],
+    ['Timeline', 'We confirm receipt within 3 working days and complete deletion within 30 days. Records we must keep for tax/accounting are restricted to that use only.'],
+    ['Meta apps', 'If you remove our app permissions in Facebook, Instagram or Threads, data obtained through that app is deleted automatically within 30 days.'],
+  ],
+};
+
+const page = kind === 'privacy' ? privacy : deletion;
+---
+
+<Layout locale={locale} title={page.title + ' | badutmurah.my'} description={page.title + ' — badutmurah.my'} pathname={pathname}>
+  <Navbar locale={locale} pathname={pathname} />
+  <main class="mx-auto max-w-[760px] px-5 py-14 md:py-20">
+    <h1 class="squiggle mx-auto w-fit text-center text-3xl font-bold md:text-4xl">{page.title}</h1>
+    <p class="mt-4 text-center text-sm opacity-70">{ms ? 'Dikemas kini' : 'Last updated'}: {updated}</p>
+    <div class="mt-10 space-y-8 rounded-[40px] border border-navy/5 bg-white p-6 shadow-2xl md:p-10">
+      {page.sections.map(([h, p]) => (
+        <section>
+          <h2 class="text-xl font-bold">{h}</h2>
+          <p class="mt-2 leading-relaxed opacity-90">{p}</p>
+        </section>
+      ))}
+      <section>
+        <h2 class="text-xl font-bold">{ms ? 'Hubungi kami' : 'Contact'}</h2>
+        <p class="mt-2">WhatsApp: <a class="underline" href={contact.wa}>{contact.waText}</a> · Email: <a class="underline" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+      </section>
+    </div>
+  </main>
+  <Footer locale={locale} />
+</Layout>
