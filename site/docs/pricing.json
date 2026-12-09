@@ -100,7 +100,9 @@
    },
    "meriah": 300
   },
-  "banner": null
+  "banner": {
+   "desktop": "/images/owner-e0e53fce7794438d5a04af1ff1647b082afe9e21bec334fd40dc801ddb3af26d.jpg"
+  }
  },
  "travel": {
   "nota": "Harga pakej termasuk perjalanan ke seluruh KL & Selangor.",
