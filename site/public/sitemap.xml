@@ -2,37 +2,86 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://badutmurah.my/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/" />
     <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/" />
-  </url>
-  <url>
-    <loc>https://badutmurah.my/our-clown</loc>
-    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/our-clown" />
-  </url>
-  <url>
-    <loc>https://badutmurah.my/package</loc>
-    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/package" />
-  </url>
-  <url>
-    <loc>https://badutmurah.my/booking</loc>
-    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/booking" />
-  </url>
-  <url>
-    <loc>https://badutmurah.my/edutainment</loc>
-    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/edutainment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/" />
   </url>
   <url>
     <loc>https://badutmurah.my/ms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/" />
   </url>
   <url>
-    <loc>https://badutmurah.my/ms/our-clown</loc>
+    <loc>https://badutmurah.my/our-clown/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/our-clown/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/our-clown/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/our-clown/" />
   </url>
   <url>
-    <loc>https://badutmurah.my/ms/package</loc>
+    <loc>https://badutmurah.my/ms/our-clown/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/our-clown/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/our-clown/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/our-clown/" />
   </url>
   <url>
-    <loc>https://badutmurah.my/ms/booking</loc>
+    <loc>https://badutmurah.my/package/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/package/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/package/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/package/" />
   </url>
   <url>
-    <loc>https://badutmurah.my/ms/edutainment</loc>
+    <loc>https://badutmurah.my/ms/package/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/package/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/package/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/package/" />
+  </url>
+  <url>
+    <loc>https://badutmurah.my/booking/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/booking/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/booking/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/booking/" />
+  </url>
+  <url>
+    <loc>https://badutmurah.my/ms/booking/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/booking/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/booking/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/booking/" />
+  </url>
+  <url>
+    <loc>https://badutmurah.my/edutainment/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/edutainment/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/edutainment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/edutainment/" />
+  </url>
+  <url>
+    <loc>https://badutmurah.my/ms/edutainment/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/edutainment/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/edutainment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/edutainment/" />
+  </url>
+  <url>
+    <loc>https://badutmurah.my/gallery/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/gallery/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/gallery/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/gallery/" />
+  </url>
+  <url>
+    <loc>https://badutmurah.my/ms/gallery/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/gallery/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/gallery/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/gallery/" />
+  </url>
+  <url>
+    <loc>https://badutmurah.my/price-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/price-guide/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/price-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/price-guide/" />
+  </url>
+  <url>
+    <loc>https://badutmurah.my/ms/price-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://badutmurah.my/price-guide/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://badutmurah.my/ms/price-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://badutmurah.my/price-guide/" />
   </url>
 </urlset>

@@ -5,8 +5,8 @@
 > Website default English, BM di /ms. `[TODO: ...]` = tanya owner, jangan reka.
 
 ## Meta / SEO (BM; EN version dalam en.js)
-- **Title:** Badut Murah KL & Selangor | Badut Jim, Book Online dari RM250
-- **Description:** Servis badut profesional untuk birthday party & event di KL dan Selangor. 10 tahun pengalaman sejak 2011. Harga jelas dari RM250. Semak pakej & book online sekarang.
+- **Title:** Badut Murah KL & Selangor | Badut Jim, Tempah Online
+- **Description:** Servis badut profesional untuk birthday party & event di KL dan Selangor. 10 tahun pengalaman sejak 2011. Harga pakej jelas. Semak pakej & book online sekarang.
 - **OG image:** gambar hero
 
 ## Navbar
@@ -17,15 +17,15 @@
 ## Hero
 - **Headline:** Badut Profesional Untuk Birthday Party Anak Anda
 - **Subheadline:** 10 tahun pengalaman menghiburkan kanak-kanak di seluruh KL & Selangor. Harga jelas, book online dalam 2 minit, macam book hotel.
-- **Trust badges:** ✓ 10 Tahun Pengalaman · ✓ 500+ Majlis · ✓ Free Travel KL & Selangor
+- **Trust badges:** ✓ 10 Tahun Pengalaman · ✓ 500+ Majlis · ✓ Perjalanan percuma dalam Lembah Klang
 - **CTA pills (4):** Pakej · WhatsApp Sekarang · Gallery · FAQ
 - Photo marquee auto-scroll ke kanan.
 
 ## Section: Pakej
 - **Heading:** Pilih Pakej Anda
-- **Subheading:** Harga jelas, takde hidden charges. Semua pakej termasuk perjalanan dalam KL & Selangor.
+- **Subheading:** Dalam Lembah Klang: percuma. Luar Lembah Klang tetapi dalam KL & Selangor: tambah RM30. Luar KL & Selangor: tambah RM50, atau bincang masa booking.
 - (Kad pakej: render dari pricing.json; termasuk "Unlimited balloon twisting")
-- **Nota bawah pakej:** Deposit RM100 untuk kunci tarikh. Baki selepas persembahan. Luar KL & Selangor? Tambahan RM50, atau bincang dulu masa booking.
+- **Nota bawah pakej:** Deposit RM100 untuk kunci tarikh. Baki selepas persembahan.
 
 ## Section: Tentang Badut Kami (dulu "Kenapa Badut Jim?")
 - Subheading: Kenali Jim, badut di sebalik badutmurah.my.
@@ -49,7 +49,7 @@
 - [TODO: testimoni sebenar. JANGAN guna testimoni rekaan.]
 
 ## Section: FAQ (8 soalan)
-1. **Kawasan mana yang anda cover?** Dalam Lembah Klang: percuma. Luar Lembah Klang: tambahan RM30. Luar KL & Selangor: tambahan RM50, bincang dulu masa booking.
+1. **Kawasan mana yang anda cover?** Dalam Lembah Klang: percuma. Luar Lembah Klang tetapi dalam KL & Selangor: tambah RM30. Luar KL & Selangor: tambah RM50, atau bincang masa booking.
 2. **Apa yang saya perlu sediakan?** Ruang untuk aktiviti (ruang tamu pun cukup) dan parking berdekatan. Selebihnya kami uruskan.
 3. **Kalau nak tukar tarikh macam mana?** Percuma jika dimaklumkan sekurang-kurangnya 3 hari sebelum majlis, tertakluk kepada availability. Pembatalan saat akhir: deposit tidak dikembalikan.
 4. **Balloon twisting tu untuk semua budak ke?** Ya! Stok balloon kami unlimited. Setiap kanak-kanak dapat, mak budak nak sekali pun boleh.
@@ -85,3 +85,8 @@
 
 ## Nota gaya
 - JANGAN guna em dash dalam copy customer-facing. Guna koma atau ayat pendek.
+
+## Panduan harga / Price guide (Sprint 1)
+- Harga biasa dan promosi daripada pricing.json; promosi untuk tarikh event yang layak sahaja.
+- Public travel copy disahkan owner pada 22 Dis 2026, centralized di src/lib/travel.js. Fail pricing.json dijana VPS; owner perlu sync polisi perjalanan ke konfigurasi asal sebelum ubah logik billing.
+- Tiada magic show, puppet show, face painting atau mascot; jangan imply servis melalui foto.

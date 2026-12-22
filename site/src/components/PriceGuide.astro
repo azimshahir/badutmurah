@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import Footer from './Footer.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+import pricing from '../../docs/pricing.json';
+import { localePath } from '../i18n/index.js';
+import { travel } from '../lib/travel.js';
+import { SOCIALS, WHATSAPP_NUMBER } from '../lib/site.js';
+import { promoCopy } from '../lib/promo.js';
+const { locale = 'en' } = Astro.props;
+const ms = locale === 'ms';
+const pathname = localePath(locale, '/price-guide');
+const title = ms ? 'Panduan Harga Badut KL & Selangor | Badut Jim' : 'Clown Price Guide KL & Selangor | Badut Jim';
+const description = ms ? 'Harga biasa Badut Jim, pilihan pakej, syarat promosi, caj perjalanan dan deposit.' : 'Badut Jim regular prices, packages, event-date promotions, travel charges and deposit.';
+const basic = pricing.pakej.find(p => p.id === 'basic');
+const game = pricing.pakej.find(p => p.id === 'meriah');
+const money = n => `${pricing.currency}${n}`;
+const rows = [
+  ...basic.durasi.filter(d => d.harga !== null).map(d => ({
+    name: ms ? basic.nama : basic.nama_en, duration: ms ? d.durasi : d.durasi_en,
+    regular: d.harga, promo: pricing.promo?.harga?.basic?.[d.id]
+  })),
+  { name: ms ? game.nama : game.nama_en, duration: ms ? game.durasi_tetap : game.durasi_tetap_en,
+    regular: game.harga, promo: pricing.promo?.harga?.meriah }
+];
+const today = new Intl.DateTimeFormat('en-CA',{ timeZone:'Asia/Kuala_Lumpur', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+const hasPromo = pricing.promo?.aktif && pricing.promo.tamat >= today;
+const promoText = hasPromo ? promoCopy(locale) : null;
+const regularText = rows.map(r => `${r.name} (${r.duration}): ${money(r.regular)}`).join('; ');
+const organization = {
+  '@type': 'Organization', '@id': 'https://badutmurah.my/#organization', name: 'Badut Jim | badutmurah.my',
+  url:'https://badutmurah.my/', telephone: '+'+WHATSAPP_NUMBER, sameAs: Object.values(SOCIALS)
+};
+const data = {
+  '@context':'https://schema.org',
+  '@graph':[organization,{
+    '@type':'Service', '@id':'https://badutmurah.my/#clown-service',
+    name:ms?'Perkhidmatan Badut Jim':'Badut Jim clown entertainment',
+    description:ms?'Balloon twisting, interaksi, lawak dan permainan dalam Game Package.':'Balloon twisting, interaction, jokes, and games in the Game Package.',
+    provider:{'@id':organization['@id']},
+    areaServed:['Kuala Lumpur','Selangor'],
+    offers:rows.map(r=>({'@type':'Offer',name:`${r.name} (${r.duration})`,price:r.regular,priceCurrency:'MYR',description:ms?'Harga biasa, tidak termasuk caj perjalanan tambahan jika berkenaan.':'Regular package rate; additional travel charges may apply.',url:'https://badutmurah.my'+pathname+'/'}))
+  }]
+};
+---
+<Layout locale={locale} {title} {description} {pathname} structuredData={data}>
+  <Navbar {locale} {pathname} />
+  <main class="mx-auto max-w-[900px] px-4 py-12 sm:px-5 md:py-20">
+    <h1 class="squiggle w-fit text-3xl font-bold md:text-5xl">{title.split(' | ')[0]}</h1>
+    <p class="mt-5 text-lg">{ms?'Harga biasa pakej Badut Jim':'Badut Jim regular package prices'}: {regularText}.</p>
+    <p class="mt-3">{travel[locale].detail}</p>
+    <section class="mt-10">
+      <h2 class="text-2xl font-bold">{ms?'Jadual pakej dan harga':'Package and price comparison'}</h2>
+      {promoText && <p class="mt-3 rounded-xl bg-sunny/30 p-4 font-bold">{promoText.note}</p>}
+      <div class="mt-4 overflow-x-auto rounded-xl bg-white shadow-sm">
+        <table class="w-full text-left text-sm sm:text-base">
+          <thead><tr class="border-b border-navy/10"><th scope="col" class="p-3">{ms?'Pakej':'Package'}</th><th scope="col" class="p-3">{ms?'Tempoh':'Duration'}</th><th scope="col" class="p-3">{ms?'Harga biasa':'Regular price'}</th>{promoText && <th scope="col" class="p-3">{ms?'Harga promosi':'Promo price'}</th>}</tr></thead>
+          <tbody>{rows.map(r=><tr class="border-b border-navy/10"><th scope="row" class="p-3">{r.name}</th><td class="p-3">{r.duration}</td><td class="p-3">{money(r.regular)}</td>{promoText && <td class="p-3">{r.promo != null ? money(r.promo) : '—'}</td>}</tr>)}</tbody>
+        </table>
+      </div>
+      <p class="mt-3">{ms?'Lebih 3 jam: hubungi Jim untuk sebut harga.':'More than 3 hours: contact Jim for a quotation.'}</p>
+    </section>
+    <section class="mt-10 space-y-5">
+      <h2 class="text-2xl font-bold">{ms?'Soalan lazim tentang tempahan badut':'Clown booking questions'}</h2>
+      <article><h3 class="text-xl font-bold">{ms?'Apa beza Basic Package dan Game Package?':'What is the difference between Basic Package and Game Package?'}</h3>
+        <p>{ms?'Basic Package merangkumi balloon twisting, interaksi dan lawak jenaka. Game Package turut merangkumi games dan aktiviti interaktif.':'Basic Package includes balloon twisting, interaction and jokes. Game Package also includes games and interactive activities.'}</p></article>
+      <article><h3 class="text-xl font-bold">{ms?'Berapa lama sesuai untuk majlis hari jadi atau tadika?':'How long is suitable for a birthday party or preschool event?'}</h3>
+        <p>{ms?'Basic Package 1 jam sesuai untuk majlis kecil atau sekolah; Game Package 90 minit sesuai jika mahu permainan interaktif.':'The one-hour Basic Package suits small or school events; the 90-minute Game Package is an option for interactive games.'}</p></article>
+      <article><h3 class="text-xl font-bold">{ms?'Ada caj perjalanan?':'Are there travel charges?'}</h3><p>{travel[locale].detail}</p></article>
+      <article><h3 class="text-xl font-bold">{ms?'Berapa deposit?':'How much is the deposit?'}</h3>
+        <p>{ms?'Deposit':'Deposit'} {money(pricing.deposit.jumlah)} {ms?'dibayar selepas availability disahkan. Baki dibayar selepas persembahan.':'is payable after availability is confirmed. The balance is paid after the show.'}</p></article>
+      <article><h3 class="text-xl font-bold">{ms?'Ada magic show, puppet show, face painting atau mascot?':'Do you provide magic shows, puppet shows, face painting or mascots?'}</h3><p>{ms?'Tidak. Badut Jim fokus pada balloon twisting, interaksi, lawak dan permainan dalam Game Package.':'No. Badut Jim focuses on balloon twisting, interaction, jokes and games in the Game Package.'}</p></article>
+    </section>
+    <a class="pop gradient-pink mt-10 inline-block rounded-full px-6 py-3 font-bold text-white" href={localePath(locale,'/booking')}>{ms?'Semak tarikh dan tempah':'Check dates and book'}</a>
+  </main>
+  <Footer {locale} />
+  <WhatsAppButton {locale} />
+</Layout>

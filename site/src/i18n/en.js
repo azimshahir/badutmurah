@@ -1,9 +1,11 @@
 // English copy (default locale). BM pair: ms.js
+import { travel } from '../lib/travel.js';
+
 export default {
   meta: {
-    title: 'Affordable Clown KL & Selangor | Badut Jim, Book Online from RM250',
+    title: 'Affordable Clown KL & Selangor | Badut Jim, Book Online',
     description:
-      'Professional clown service for birthday parties & events in KL and Selangor. 10 years of experience since 2011. Transparent prices from RM250. Check packages & book online now.',
+      'Professional clown service for birthday parties & events in KL and Selangor. 10 years of experience since 2011. Transparent package prices. Check packages & book online now.',
     titleOurClown: 'Our Clown | Badut Jim, badutmurah.my',
     descriptionOurClown:
       'Meet Badut Jim: 10 years of experience since 2011, hundreds of events across KL & Selangor.',
@@ -27,7 +29,7 @@ export default {
     badge: 'Badut Jim · KL & Selangor',
     headline: 'A Professional Clown For Your Kid’s Birthday Party',
     sub: '10 years of experience entertaining children across KL & Selangor. Clear prices, book online in 2 minutes, just like booking a hotel.',
-    trust: ['10 Years of Experience', '500+ Events', 'Free Travel in KL & Selangor'],
+    trust: ['10 Years of Experience', '500+ Events', travel.en.short],
     expertise: 'Expertise: Balloon Sculpture',
     ctaBook: 'Book Now',
     ctaPakej: 'Package',
@@ -38,8 +40,8 @@ export default {
   },
   pakej: {
     heading: 'Choose Your Package',
-    sub: 'Clear prices, no hidden charges. All packages include travel within KL & Selangor.',
-    nota: 'RM100 deposit to lock your date. Balance after the show. Outside KL & Selangor? Add RM50, or discuss with us when booking.',
+    sub: travel.en.detail,
+    nota: 'RM100 deposit to lock your date. Balance after the show.',
     book: 'Book This Package',
     nameKey: 'nama_en',
     durasiKey: 'durasi_en',
@@ -83,7 +85,7 @@ export default {
       {
         emoji: '📍',
         q: 'Which areas do you cover?',
-        a: 'Within Klang Valley: free. Outside Klang Valley: add RM30. Outside KL & Selangor: add RM50, discuss with us when booking.',
+        a: travel.en.detail,
       },
       {
         emoji: '🏠',
@@ -134,11 +136,6 @@ export default {
     masaPlaceholder: 'e.g. 1:30pm, 8:00pm...',
     masaHint: '(any time works!)',
     masaTip: "Tip: book Jim's slot 30 minutes – 1 hour after your event starts, so everyone's arrived and can enjoy the show together.",
-    promoTitle: '🎉 HARI MALAYSIA DEAL — Book now for September 2026 events!',
-    promoSub: 'Promo pricing for September 2026 events only',
-    promoBadge: 'PROMO OCTOBER',
-    promoNote: 'September promo — prices return to normal in October 2026.',
-    promoNotaLine: 'September Hari Malaysia Deal applied',
     promoWas: 'normal price',
     pilihPakej: 'Choose a package',
     pilihDurasi: 'Choose duration',

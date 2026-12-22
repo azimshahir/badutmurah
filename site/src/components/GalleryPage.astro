@@ -17,6 +17,21 @@ const pathname = localePath(locale, '/gallery');
     <h1 class="squiggle mx-auto w-fit text-center text-3xl font-bold sm:text-4xl md:text-5xl">{t.gallery.heading}</h1>
     <p class="mx-auto mt-4 max-w-xl text-center text-base opacity-90 sm:text-lg">{t.gallery.sub}</p>
 
+    <section aria-labelledby="featured-heading" class="mt-10">
+      <h2 id="featured-heading" class="text-center text-2xl font-bold">{locale === 'ms' ? 'Detik bersama Badut Jim' : 'Moments with Badut Jim'}</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-3">
+        {[
+          { src: '/images/gallery-1.webp', ms: 'Badut Jim membuat belon di sebuah majlis.', en: 'Badut Jim balloon twisting at an event.' },
+          { src: '/images/gallery-4.webp', ms: 'Badut Jim dalam kostum badut.', en: 'Badut Jim in clown costume.' },
+          { src: '/images/gallery-5.webp', ms: 'Badut Jim bersama belon di sebuah majlis.', en: 'Badut Jim with balloons at an event.' },
+        ].map(photo => (
+          <figure class="polaroid rounded-xl bg-white p-3">
+            <img src={photo.src} alt={photo[locale === 'ms' ? 'ms' : 'en']} width="400" height="300" loading="lazy" decoding="async" class="aspect-[4/3] w-full rounded-lg object-cover" />
+            <figcaption class="mt-3 text-sm">{photo[locale === 'ms' ? 'ms' : 'en']}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
     <div id="gallery-root" class="mt-10 space-y-10 sm:mt-14 sm:space-y-14">
       <p class="w-full text-center opacity-70" data-state="loading">{t.gallery.loading}</p>
     </div>

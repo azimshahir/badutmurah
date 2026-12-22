@@ -1,9 +1,11 @@
 // Bahasa Malaysia copy. Source of truth: docs/content.md (BM). EN pair: en.js
+import { travel } from '../lib/travel.js';
+
 export default {
   meta: {
-    title: 'Badut Murah KL & Selangor | Badut Jim, Book Online dari RM250',
+    title: 'Badut Murah KL & Selangor | Badut Jim, Tempah Online',
     description:
-      'Servis badut profesional untuk birthday party & event di KL dan Selangor. 10 tahun pengalaman sejak 2011. Harga jelas dari RM250. Semak pakej & book online sekarang.',
+      'Servis badut profesional untuk birthday party & event di KL dan Selangor. 10 tahun pengalaman sejak 2011. Harga pakej jelas. Semak pakej & book online sekarang.',
     titleOurClown: 'Badut Kami | Badut Jim, badutmurah.my',
     descriptionOurClown:
       'Kenali Badut Jim: 10 tahun pengalaman sejak 2011, ratusan majlis di seluruh KL & Selangor.',
@@ -27,7 +29,7 @@ export default {
     badge: 'Badut Jim · KL & Selangor',
     headline: 'Badut Profesional Untuk Birthday Party Anak Anda',
     sub: '10 tahun pengalaman menghiburkan kanak-kanak di seluruh KL & Selangor. Harga jelas, book online dalam 2 minit, macam book hotel.',
-    trust: ['10 Tahun Pengalaman', '500+ Majlis', 'Free Travel KL & Selangor'],
+    trust: ['10 Tahun Pengalaman', '500+ Majlis', travel.ms.short],
     expertise: 'Kepakaran: Balloon Sculpture',
     ctaBook: 'Book Sekarang',
     ctaPakej: 'Pakej',
@@ -38,8 +40,8 @@ export default {
   },
   pakej: {
     heading: 'Pilih Pakej Anda',
-    sub: 'Harga jelas, takde hidden charges. Semua pakej termasuk perjalanan dalam KL & Selangor.',
-    nota: 'Deposit RM100 untuk kunci tarikh. Baki selepas persembahan. Luar KL & Selangor? Tambahan RM50, atau bincang dulu masa booking.',
+    sub: travel.ms.detail,
+    nota: 'Deposit RM100 untuk kunci tarikh. Baki selepas persembahan.',
     book: 'Book Pakej Ini',
     nameKey: 'nama',
     durasiKey: 'durasi',
@@ -83,7 +85,7 @@ export default {
       {
         emoji: '📍',
         q: 'Kawasan mana yang anda cover?',
-        a: 'Dalam Lembah Klang: percuma. Luar Lembah Klang: tambahan RM30. Luar KL & Selangor: tambahan RM50, bincang dulu masa booking.',
+        a: travel.ms.detail,
       },
       {
         emoji: '🏠',
@@ -134,11 +136,6 @@ export default {
     masaPlaceholder: 'cth: 1.30 petang, 8.00 malam...',
     masaHint: '(bila-bila masa pun boleh!)',
     masaTip: 'Tips: book slot Jim 30 minit – 1 jam lepas majlis bermula, supaya semua tetamu dah sampai dan boleh enjoy sekali.',
-    promoTitle: '🎉 HARI MALAYSIA DEAL — Book untuk event September 2026!',
-    promoSub: 'Harga promosi untuk event September 2026 sahaja',
-    promoBadge: 'PROMO OCTOBER',
-    promoNote: 'Promosi September — harga akan kembali asal Oktober 2026.',
-    promoNotaLine: 'Promosi September Hari Malaysia Deal applied',
     promoWas: 'harga asal',
     pilihPakej: 'Pilih pakej',
     pilihDurasi: 'Pilih tempoh',
