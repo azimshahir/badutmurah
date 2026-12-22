@@ -105,15 +105,26 @@
   }
  },
  "travel": {
-  "nota": "Harga pakej termasuk perjalanan ke seluruh KL & Selangor.",
+  "nota": "Perjalanan percuma dalam Lembah Klang. Caj tambahan di luar Lembah Klang tertakluk kepada kawasan dan pengesahan ketika tempahan.",
   "zon": [
    {
-    "kawasan": "Kuala Lumpur & Selangor",
+    "id": "klang-valley",
+    "kawasan": "Lembah Klang",
+    "kawasan_en": "Klang Valley",
     "caj": 0,
     "label": "Percuma"
    },
    {
+    "id": "outside-klang-valley-within-kl-selangor",
+    "kawasan": "Luar Lembah Klang tetapi dalam KL & Selangor",
+    "kawasan_en": "Outside Klang Valley but within KL & Selangor",
+    "caj": 30,
+    "label": "+RM30"
+   },
+   {
+    "id": "outside-kl-selangor",
     "kawasan": "Luar KL & Selangor",
+    "kawasan_en": "Outside KL & Selangor",
     "caj": 50,
     "label": "+RM50 atau bincang masa booking"
    }

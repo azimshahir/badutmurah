@@ -7,6 +7,9 @@ import ms from '../src/i18n/ms.js';
 const read = name => readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const pricing=JSON.parse(read('docs/pricing.json'));
 test('public travel copy is identical in hero, packages and FAQ',()=>{
+ assert.deepEqual(pricing.travel.zon.map(z=>[z.id,z.caj]),[
+  ['klang-valley',0],['outside-klang-valley-within-kl-selangor',30],['outside-kl-selangor',50]
+ ]);
  for(const [lang,dict] of Object.entries({en,ms})){
   assert.equal(dict.pakej.sub,travel[lang].detail);
   assert.ok(dict.hero.trust.includes(travel[lang].short));

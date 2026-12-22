@@ -88,5 +88,5 @@
 
 ## Panduan harga / Price guide (Sprint 1)
 - Harga biasa dan promosi daripada pricing.json; promosi untuk tarikh event yang layak sahaja.
-- Public travel copy disahkan owner pada 22 Dis 2026, centralized di src/lib/travel.js. Fail pricing.json dijana VPS; owner perlu sync polisi perjalanan ke konfigurasi asal sebelum ubah logik billing.
+- Public travel copy disahkan owner pada 22 Dis 2026. Zon dan caj dalam bahagian travel di pricing.json (VPS promo sync mengekalkan bahagian ini); src/lib/travel.js render copy BM/EN daripada zon tersebut. Caj sebenar setiap booking kekal owner-confirmed; jangan auto-price alamat atau mengubah billing.
 - Tiada magic show, puppet show, face painting atau mascot; jangan imply servis melalui foto.
