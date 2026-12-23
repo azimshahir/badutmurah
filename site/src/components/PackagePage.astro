@@ -5,7 +5,7 @@ import Navbar from './Navbar.astro';
 import Footer from './Footer.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
 import Pakej from './Pakej.astro';
-import UpcomingPromo from './UpcomingPromo.astro';
+import PromoBanner from './PromoBanner.astro';
 import { getT, localePath } from '../i18n/index.js';
 
 const { locale = 'en' } = Astro.props;
@@ -19,7 +19,7 @@ const pathname = localePath(locale, '/package');
     <div class="mx-auto max-w-[900px] px-4 sm:px-5">
       <h1 class="squiggle mx-auto w-fit text-center text-3xl font-bold sm:text-4xl md:text-5xl">{t.pakej.heading}</h1>
       <p class="mx-auto mt-4 max-w-xl text-center text-base opacity-90 sm:text-lg">{t.pakej.sub}</p>
-      <div class="mt-6"><UpcomingPromo {locale} artwork={false} /></div>
+      <div class="mt-6"><PromoBanner {locale} /></div>
     </div>
     <Pakej locale={locale} standalone={true} />
   </main>

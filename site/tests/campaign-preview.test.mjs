@@ -16,7 +16,7 @@ test('upcoming January is separate from December and expires at Malaysian midnig
   assert.equal(safePromoArtwork({...dec,banner:{desktop:'/images/owner-e0e53fce7794438d5a04af1ff1647b082afe9e21bec334fd40dc801ddb3af26d.jpg'}}),null);
 });
 
-test('all bilingual sales pages show correct early January text and WhatsApp link, not old artwork', () => {
+test('all bilingual sales pages show compact January artwork or price-guide text without duplicate promo banner', () => {
   if (!upcomingCampaign(pricing.promo)) return;
   for (const prefix of ['', 'ms/']) {
     for (const route of ['', 'booking/', 'package/', 'price-guide/']) {
@@ -24,11 +24,15 @@ test('all bilingual sales pages show correct early January text and WhatsApp lin
       assert.ok(html.includes('data-promo-preview="JANUARY_2027"'));
       for (const rate of ['RM200','RM340','RM300']) assert.ok(html.includes(rate));
       assert.match(html,/1–31 (Januari|January) 2027/);
-      assert.ok(html.includes('https://wa.me/'));
+      assert.ok(!html.includes('Tanya promo Januari di WhatsApp'));
+      assert.ok(!html.includes('Ask about January promo on WhatsApp'));
+      assert.ok(!html.includes('Book the January offer via WhatsApp'));
+      assert.ok(!html.includes('Tempah promo Januari melalui WhatsApp'));
       assert.ok(!html.includes('/images/owner-e0e53fce7794438d5a04af1ff1647b082afe9e21bec334fd40dc801ddb3af26d.jpg'));
-      if (route==='' || route==='booking/') {
+      if (route!=='price-guide/') {
         assert.ok(html.includes(preview.banner.desktop));
-        if (pricing.promo.id==='DECEMBER_2026') assert.ok(html.includes('RM330'));
+        assert.match(html,/max-w-xl[^>]*data-promo-preview/);
+        assert.ok(!html.includes('class="promo-banner'));
       }
     }
   }
