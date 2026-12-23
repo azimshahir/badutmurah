@@ -66,3 +66,16 @@ All eighteen Year 1/2 games now support pointer drag or direct movement.
 - Year 2 place-value blocks, number/operator tiles, money cards, word blanks, English evidence and animal categories are genuine drop targets. The analog clock hands can be moved directly during setting tasks.
 - Native buttons/tap and keyboard remain equivalent alternatives (including controls for students who cannot drag); touch-action is disabled only on drag handles. A small ghost follows the pointer; correct checking and hints remain unchanged.
 - Original local synthesized background loop starts only when the user enables sound. Visible mute and volume settings; navigation/route disposal stops the audio, and every new game defaults silent. No external assets or permissions.
+
+## Year 3 creative mini-worlds (KSSR Semakan 2017)
+Nine further bilingual game previews; 27/72 playable preview entries and 45 planned. The published KPM DPK Edisi 3 and original DSKP document copies provide the referenced learning standards. This is independent guided practice, not an official KPM assessment or endorsement.
+- Kilang: DPK Matematik 2.2.1; group/redistribute packs on the factory conveyor, including groups of 10 and 100.
+- Pizza: DPK 3.1.1 and 3.1.3; partition equal sectors and directly select/paint slices with a pointer sweep; equivalent fractions plus same-denominator arithmetic. Native slice controls/keyboard equivalent.
+- Tempoh: DPK 5.1.1 and 5.2.1; move a timeline marker across hour boundaries and add/subtract elapsed minutes, including combined durations. A range input handles pointer/keyboard.
+- Runcit: DPK 4.1.1/4.1.2; choose goods and quantities, total the basket, subtract fixed discount and make change in integer sen.
+- Petunjuk: original DSKP BM SK 2.2.1; reveal scene clues, collect evidence and identify main idea. Malay text intentionally retained even in English interface.
+- Builder: DPK English SK 4.3.1/4.3.3 guided sentence construction; rearrange train wagons and punctuation. Not handwriting or independent writing assessment.
+- Apung: DPK Sains 7.1.1, original DSKP 7.1.2 contextual link; predict, simulate testing in freshwater and compare observations. Named material objects, not universal claims about all shapes/materials. This is a simple rule-based digital simulation, not measured physics.
+- Kolaj: original DSKP PSV 2.1.1(iii); free-position virtual cut-paper collage with rotation/layering and movement controls. No aesthetic score.
+- Padanan: Jawi practice draft pending exact standard and spelling review; move RTL signs to Rumi meaning posts.
+These worlds preserve site navigation, existing Year 1/2 activities, local audio defaults, reduced motion, keyboard/tap alternatives, no account/analytics/persistence/external requests. Review branch only.

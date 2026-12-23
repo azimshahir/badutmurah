@@ -24,13 +24,13 @@ export function installTactile(board,onDrop,onClock){
   if(target!==drag.target){drag.target?.classList.remove('drag-over');target?.classList.add('drag-over');drag.target=target;}
  }
  function end(e){
-  if(tapTarget&&tapTarget.id===e.pointerId){const p=tapTarget;tapTarget=null;if(pending&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8){const pick=pending;unpick();e.preventDefault();suppress=true;onDrop?.(pick.kind,pick.value,p.target.dataset.drop,p.target.dataset.dropValue||'');setTimeout(()=>{suppress=false;},150);}return;}
+  if(tapTarget&&tapTarget.id===e.pointerId){const p=tapTarget;tapTarget=null;if(pending&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8){const pick=pending;unpick();e.preventDefault();suppress=true;onDrop?.(pick.kind,pick.value,p.target.dataset.drop,p.target.dataset.dropValue||'',e.clientX,e.clientY);setTimeout(()=>{suppress=false;},150);}return;}
   if(!drag||drag.id!==e.pointerId)return;const d=drag;
   if(!d.started&&!d.hand&&!d.source.closest('button')){
     if(pending?.source===d.source)unpick();else {unpick();pending={source:d.source,kind:d.kind,value:d.value};d.source.classList.add('tap-armed');}
     suppress=true;e.preventDefault();setTimeout(()=>{suppress=false;},150);clear();return;
   }
-  if(d.started){suppress=true;e.preventDefault();if(d.hand)onClock?.(d.hand,e.clientX,e.clientY,true);else{const target=hit(e.clientX,e.clientY);if(target&&board.contains(target))onDrop?.(d.kind,d.value,target.dataset.drop,target.dataset.dropValue||'');}
+  if(d.started){suppress=true;e.preventDefault();if(d.hand)onClock?.(d.hand,e.clientX,e.clientY,true);else{const target=hit(e.clientX,e.clientY);if(target&&board.contains(target))onDrop?.(d.kind,d.value,target.dataset.drop,target.dataset.dropValue||'',e.clientX,e.clientY);}
     setTimeout(()=>{suppress=false;},350);}
   clear();
  }

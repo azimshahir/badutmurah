@@ -65,15 +65,15 @@ row('Wau','art','Corak berulang','Repeating patterns','🪁','Cipta corak wau.',
 row('Eja','jawi','Perkataan Jawi','Jawi words','ج','Susun huruf jadi perkataan.','Arrange letters into words.',draft)
 ]),
 stage('year-3','Tahun 3','Year 3','9','KSSR Semakan 2017','KSSR Revised 2017','🍕',[
-row('Kilang','math','Darab dan bahagi','Multiply and divide','🎈','Isi tempahan belon.','Fill balloon orders.'),
-row('Pizza','math','Pecahan','Fractions','🍕','Bahagi pizza sama rata.','Share pizzas equally.'),
-row('Tempoh','math','Tempoh masa','Elapsed time','🕓','Susun aktiviti majlis.','Schedule party activities.'),
-row('Runcit','math','Operasi wang','Money operations','🛒','Selesaikan transaksi.','Complete shop transactions.'),
-row('Petunjuk','bm','Kefahaman','Comprehension','🔍','Cari petunjuk cerita.','Find clues in Malay stories.'),
-row('Builder','en','Bina ayat','Sentence building','🧩','Susun perkataan.','Arrange English words.'),
-row('Apung','sci','Ketumpatan','Density','⛵','Ramal objek timbul atau tenggelam.','Predict whether objects float.'),
-row('Kolaj','art','Bentuk dan tekstur','Shape and texture','🖼️','Bina kolaj pelbagai bentuk.','Make a collage from shapes.'),
-row('Padanan','jawi','Ayat mudah','Simple sentences','ب','Padankan ayat dan maksud.','Match sentences to meanings.')
+row('Kilang','math','Darab dan bahagi','Multiply and divide','🎈','Isi tempahan belon.','Fill balloon orders.',y2std('2.2.1','https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf#page=46',null)),
+row('Pizza','math','Pecahan','Fractions','🍕','Bahagi pizza sama rata.','Share pizzas equally.',y2std('3.1.1 / 3.1.3','https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf#page=47',null)),
+row('Tempoh','math','Tempoh masa','Elapsed time','🕓','Susun aktiviti majlis.','Schedule party activities.',y2std('5.1.1 / 5.2.1','https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf#page=53',null)),
+row('Runcit','math','Operasi wang','Money operations','🛒','Selesaikan transaksi.','Complete shop transactions.',y2std('4.1.1 / 4.1.2','https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf#page=51',null)),
+row('Petunjuk','bm','Kefahaman','Comprehension','🔍','Cari petunjuk cerita.','Find clues in Malay stories.',y2std('2.2.1','https://asiemodel.net/wp-content/uploads/2022/08/001-DSKP-KSSR-SEMAKAN-2017-BAHASA-MELAYU-TAHUN-3-1.pdf#page=44',null,'DSKP KSSR')),
+row('Builder','en','Bina ayat','Sentence building','🧩','Susun perkataan.','Arrange English words.',y2std('4.3.1 / 4.3.3','https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN-KSSR-BAHASA-INGGERIS-TAHAP-I_EDISI-3.pdf#page=34','https://fliphtml5.com/ubcth/gbpe/DSKP_KSSR_Semakan_2017_Bahasa_Inggeris_SK_Tahun_3/49/')),
+row('Apung','sci','Ketumpatan','Density','⛵','Ramal objek timbul atau tenggelam.','Predict whether objects float.',y2std('7.1.1','https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-SAINS-TAHAP-1_EDISI-3.pdf#page=31','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-SAINS-TAHUN-3.pdf#page=76')),
+row('Kolaj','art','Bentuk dan tekstur','Shape and texture','🖼️','Bina kolaj pelbagai bentuk.','Make a collage from shapes.',y2std('2.1.1(iii)','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-Semakan-2017-PSV-Tahun-3.pdf#page=34',null,'DSKP KSSR')),
+row('Padanan','jawi','Ayat mudah','Simple sentences','ب','Padankan ayat dan maksud.','Match sentences to meanings.',draft)
 ]),
 stage('year-4','Tahun 4','Year 4','10','KSSR Semakan 2017','KSSR Revised 2017','🏗️',[
 row('Pasar','math','Perpuluhan dan wang','Decimals and money','🛍️','Urus jualan pasar Jim.','Manage sales at Jim’s market.'),
@@ -112,7 +112,8 @@ row('Jelajah','jawi','Teks dan ejaan','Reading and spelling','م','Fahami teks d
 export const year1 = stages.find(s=>s.id==='year-1');
 export const year2 = stages.find(s=>s.id==='year-2');
 for(const stage of stages)for(const activity of stage.activities){activity.stageId=stage.id;activity.stageLabel=stage.label;activity.framework??=stage.id==='year-1'?'KP2027':'KSSR';}
-export const playable = [...year1.activities,...year2.activities];
+export const year3=stages.find(s=>s.id==='year-3');
+export const playable = [...year1.activities,...year2.activities,...year3.activities];
 export const getActivity = id => playable.find(a=>a.id===id);
 export const pathTo = (loc,path='') => (loc==='ms'?'/ms':'')+'/edutainment/'+path;
 export const labels = (loc='ms')=>loc==='ms'?{
