@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
+import {BOOTH_POSES} from '../src/edutainment/fun-booth.mjs';
 import {funActivities} from '../src/edutainment/fun-catalog.mjs';
 import {twistModels,balloonGeometry} from '../src/edutainment/fun-twist.mjs';
 test('separate Fun Zone contains five unique experiences and no curriculum claims',()=>{
@@ -32,3 +33,5 @@ test('all five bilingual routes are linked and have isolated runtime, no remote 
   for(const a of funActivities){const path=prefix+'/edutainment/'+a.id+'/';assert.ok(hub.includes(path));const html=readFileSync('dist'+path+'index.html','utf8');assert.match(html,new RegExp('data-fun="'+a.id+'"'));assert.doesNotMatch(html,/<(?:script|img|iframe)[^>]+src="https?:\/\//i);assert.doesNotMatch(html,/google-analytics|googletagmanager|wa\.me/);}
  }
 });
+
+test('Booth offers six independent pose choices per character and style',()=>{assert.deepEqual(BOOTH_POSES,['original','peace','wave','thumbs','celebrate','lean']);});

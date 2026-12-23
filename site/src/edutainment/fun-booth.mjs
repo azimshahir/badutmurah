@@ -1,3 +1,4 @@
+export const BOOTH_POSES=['original','peace','wave','thumbs','celebrate','lean'];
 /** Local, offline photo composition. No camera, remote images, network, uploads or persistence. */
 export function mountBooth(root,locale='ms',boothAssets={}){
  if(!root)return ()=>{};
@@ -5,7 +6,7 @@ export function mountBooth(root,locale='ms',boothAssets={}){
  const strings={
  title:t('Studio foto','Photo studio'),subtitle:t('Cipta gambar kenangan dengan latar, watak dan prop.','Create a keepsake with backgrounds, characters and props.'),
  privacy:t('Gambar yang anda pilih kekal pada peranti ini sahaja. Gambar tersebut tidak dihantar, tidak disimpan secara kekal dalam pelayar dan tidak diproses oleh AI. Muat turun hanya apabila anda memilihnya.','Your chosen photo stays on this device. It is not sent, persistently stored in the browser or processed by AI. Download only when you choose.'),
- poseNote:t('Pose peace dan lambai ialah variasi yang disunting daripada foto rujukan. Tiada kamera langsung atau penjanaan AI di studio ini.','Peace and wave poses are edited variations of reference photos. There is no live camera or AI generation in this studio.'),
+ poseNote:t('Pose tambahan ialah variasi yang disunting daripada foto rujukan. Tiada kamera langsung atau penjanaan AI di studio ini.','Additional poses are edited variations of reference photos. There is no live camera or AI generation in this studio.'),
  parent:t('Minta izin penjaga sebelum memilih gambar. Pilih gambar yang anda dibenarkan guna.','Ask a caregiver before choosing a photo. Choose an image you have permission to use.'),
  background:t('Latar','Background'),characters:t('Watak','Characters'),props:t('Prop','Props'),photo:t('Gambar sendiri','Your photo'),
  frame:t('Bingkai foto','Photo frame'),original:t('Imej asal','Original image'),removePhoto:t('Buang gambar sendiri','Remove my photo'),
@@ -13,14 +14,14 @@ export function mountBooth(root,locale='ms',boothAssets={}){
  move:t('Gerakkan','Move'),resize:t('Saiz','Size'),rotate:t('Putar','Rotate'),front:t('Ke hadapan','Bring forward'),back:t('Ke belakang','Send backward'),remove:t('Buang lapisan','Remove layer'),clear:t('Kosongkan studio','Clear studio'),
  undo:t('Susun semula','Reset position'),download:t('Simpan PNG','Download PNG'),upload:t('Pilih gambar dari peranti','Choose photo from device'),
  noLayer:t('Tiada lapisan dipilih.','No layer selected.'),help:t('Seret objek untuk mengubah kedudukan. Gunakan butang arah atau kekunci anak panah.','Drag objects to reposition them. Use the arrow buttons or keyboard arrows.'),
- none:t('Tiada','None'),both:t('Jim & Is','Jim & Is'),real:t('Foto olahan','Edited photo'),cartoon:t('Kartun','Cartoon'),pose:t('Gaya pose','Pose'),originalPose:t('Asal','Original'),peace:t('Isyarat peace','Peace sign'),wave:t('Lambai tangan','Wave'),styleBoth:t('Gaya kedua-duanya','Both styles'),style:t('Gaya','Style'),mixed:t('Campuran','Mixed'),
+ none:t('Tiada','None'),both:t('Jim & Is','Jim & Is'),real:t('Foto olahan','Edited photo'),cartoon:t('Kartun','Cartoon'),pose:t('Gaya pose','Pose'),originalPose:t('Asal','Original'),peace:t('Peace','Peace sign'),wave:t('Lambai','Wave'),thumbs:t('Ibu jari','Thumbs-up'),celebrate:t('Ceria','Celebrate'),lean:t('Gaya santai','Side lean'),styleBoth:t('Gaya kedua-duanya','Both styles'),style:t('Gaya','Style'),mixed:t('Campuran','Mixed'),
  unavailable:t('Aset watak ini belum tersedia dalam pratonton. Tiada gambar pengganti digunakan.','This character asset is not available in this preview. No substitute photo is used.'),
  badFile:t('Pilih gambar PNG, JPEG, WebP, GIF atau AVIF di bawah 15 MB.','Choose a PNG, JPEG, WebP, GIF or AVIF image under 15 MB.'),
  photoError:t('Gambar tidak dapat dibuka. Cuba fail lain.','This photo could not be opened. Try another file.'),
  done:t('PNG disediakan.','PNG prepared.'),failure:t('PNG gagal disediakan. Cuba semula.','Could not prepare PNG. Try again.')
  };
  const styles=[['real',strings.real],['cartoon',strings.cartoon]];
- const poses=[['original',strings.originalPose],['peace',strings.peace],['wave',strings.wave]];
+ const poses=BOOTH_POSES.map(key=>[key,strings[key==='original'?'originalPose':key]]);
  const backgrounds=[['birthday',t('Hari jadi','Birthday')],['playground',t('Taman permainan','Playground')],['carnival',t('Karnival','Carnival')],['garden',t('Taman bunga','Garden')]];
  const propDefs=[['crown',t('Mahkota','Crown'),'👑'],['glasses',t('Cermin mata','Glasses'),'🕶️'],['balloons',t('Belon','Balloons'),'🎈'],['cake',t('Kek','Cake'),'🎂'],['star',t('Bintang','Star'),'⭐'],['confetti',t('Konfeti','Confetti'),'🎊']];
  const htmlEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
