@@ -1,3 +1,4 @@
+import {year2Content} from './year2-content.mjs';
 // Original exercise bank. UI text is bilingual; solutions use a single canonical key.
 const l=(ms,en)=>({ms,en});
 export const queueRounds=[
@@ -84,6 +85,7 @@ const jawi=[
  choice(l('Cari bentuk nun pada akhir sambungan.','Find the final joining form of nun.'),[opt('a','ـب','ـب'),opt('b','ـت','ـت'),opt('c','ـن','ـن')],'c',l('Cari satu titik di atas.','Look for one dot above.'),l('ن berubah bentuk kepada ـن pada akhir sambungan.','ن becomes ـن in final connected position.'),'jawi','rtl')
 ];
 export const activityContent={
+ ...year2Content,
  barisan:{type:'queue',rounds:queueRounds,goal:l('Kenal kedudukan pertama hingga kesepuluh dari arah hadapan barisan.','Identify first to tenth from the front of a line.')},
  cukup:{type:'bond',rounds:bondRounds,goal:l('Bina nombor satu digit melalui dua bahagian dan cari pasangan berbeza.','Build one-digit numbers from two parts and find a different pair.')},
  syiling:{type:'choice',rounds:coins,goal:l('Kenal denominasi wang Malaysia berdasarkan nilai dan unit. Kad permainan ini bukan rupa wang sebenar.','Recognise Malaysian money denominations by value and unit. These are play cards, not reproductions of real money.')},

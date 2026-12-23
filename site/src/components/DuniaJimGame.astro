@@ -10,10 +10,10 @@ const ms=locale==='ms';
   <main id="main" class="dj-wrap game-shell" data-game={activity.id} data-locale={locale}>
     <div class="game-intro">
       <div>
-        <div class="game-breadcrumb">{ms?'Tahun 1':'Year 1'} <span aria-hidden="true">›</span> {activity.subject[locale]} <span aria-hidden="true">›</span> {activity.topic[locale]}</div>
+        <div class="game-breadcrumb">{activity.stageLabel[locale]} <span aria-hidden="true">›</span> {activity.subject[locale]} <span aria-hidden="true">›</span> {activity.topic[locale]}</div>
         <h1>{activity.name}<span class="hero-dot">.</span></h1>
         <p>{content.goal[locale]}</p>
-        <span class:list={['chip',activity.status==='draft'?'draft-chip':'live-chip']}>{activity.status==='draft'?t.draft:('KP2027 · '+activity.code)}</span>
+        <span class:list={['chip',activity.status==='draft'?'draft-chip':'live-chip']}>{activity.status==='draft'?t.draft:(activity.framework+' · '+activity.code)}</span>
       </div>
       <div class="game-title-icon" aria-hidden="true">{activity.icon}<span>✦</span></div>
     </div>
@@ -40,7 +40,7 @@ const ms=locale==='ms';
           <svg viewBox="0 0 100 100"><circle cx="50" cy="51" r="39" fill="#fff2c8"/><path d="M24 80Q50 57 76 80V90H24Z" fill="#f48db8" stroke="#263557" stroke-width="3"/><circle cx="50" cy="48" r="27" fill="#ffdea8" stroke="#263557" stroke-width="3"/><path d="M24 48Q7 34 23 25Q17 9 35 12Q46 0 58 13Q78 6 80 26Q94 37 77 48L71 35Q61 43 50 29Q41 42 30 35Z" fill="#f275a5" stroke="#263557" stroke-width="3"/><circle cx="39" cy="48" r="2.7" fill="#263557"/><circle cx="61" cy="48" r="2.7" fill="#263557"/><circle cx="50" cy="56" r="6" fill="#ef5276"/><path d="M40 64q10 11 20 0" fill="none" stroke="#263557" stroke-width="2.5" stroke-linecap="round"/><path d="M50 78l-13-5v12l13-5 13 5V73z" fill="#8b80ea" stroke="#263557" stroke-width="2"/></svg>
         </div><h3>{ms?'Jim bersama kamu':'Jim is here with you'}</h3><p>{ms?'Tak perlu berlumba. Cuba, fikir, dan semak. Petunjuk sentiasa ada!':'No rush. Try, think, and check. Hints are always available!'}</p></div>
         <div class="side-notes"><h3>{ms?'Cara bermain':'How to play'}</h3><ul><li>{ms?'Gunakan klik, sentuh atau papan kekunci.':'Click, tap or use your keyboard.'}</li><li>{ms?'Semak jawapan; jika belum tepat, cuba lagi.':'Check your answer and try again if needed.'}</li><li>{ms?'Kemajuan hanya untuk sesi ini.':'Progress stays in this session only.'}</li></ul></div>
-        <details class="curriculum-details"><summary>{ms?'Untuk ibu bapa & guru':'For parents & teachers'}</summary><p>{content.goal[locale]}</p>{activity.source?<p><a href={activity.source} target="_blank" rel="noopener noreferrer">{ms?'Rujukan dokumen kurikulum':'Curriculum document reference'} ↗</a></p>:<p>{t.draftNote}</p>}<p>{ms?'Pratonton bebas; tidak diterbitkan atau diperakui KPM.':'Independent preview; not published or endorsed by KPM.'}</p></details>
+        <details class="curriculum-details"><summary>{ms?'Untuk ibu bapa & guru':'For parents & teachers'}</summary><p>{content.goal[locale]}</p>{activity.originalSource&&<p><a href={activity.originalSource} target="_blank" rel="noopener noreferrer">{ms?'DSKP asal':'Original DSKP'} ↗</a></p>}{activity.source?<p><a href={activity.source} target="_blank" rel="noopener noreferrer">{ms?'Rujukan dokumen kurikulum':'Curriculum document reference'} ↗</a></p>:<p>{t.draftNote}</p>}<p>{ms?'Pratonton bebas; tidak diterbitkan atau diperakui KPM.':'Independent preview; not published or endorsed by KPM.'}</p></details>
       </aside>
     </div>
     <a class="text-back" href={pathTo(locale)}>← {t.back}</a>

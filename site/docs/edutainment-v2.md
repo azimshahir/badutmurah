@@ -48,3 +48,14 @@ The automated static/content suite checks 72 entries and one-word names, mapping
 status, queue direction/positions, number-bond constraints, answer keys,
 all 18 game locale routes, and no remote resource tags or messaging widgets.
 The existing sales site/regression tests must remain green.
+
+## Year 2 review (KSSR Semakan 2017)
+Year 2 has nine more real playable previews, bringing the total to 18; the remaining 54 catalogue entries are planned. Maths mappings follow the KPM Dokumen Penjajaran KSSR Edisi 3 and preserve original DSKP links for comparison.
+- Ribuan: DPK 1.2.1, DSKP 1.4.1/1.4.2. Interactive 100/10/1 blocks and value of highlighted digits; maximum 1,000.
+- Pesanan: DPK 2.1.1/2.2.1, original DSKP 2.1.1/2.2.1 and two-operand daily-context 2.5.2. Choose operations and compute answers; DPK supports up to three operands, results ≤1,000.
+- Juruwang: DPK 4.3.1 and original DSKP 4.3.1. Assemble change using integer-sen play-money denominations, maximum RM100.
+- Jam: DPK 5.1.1/5.1.2; original DSKP 5.1.1–5.1.4. Hand setting and analog reading at five-minute increments.
+- Haiwan: original DSKP Sains 4.1.1; sort eggs/live birth.
+- Wau: original DSKP PSV 1.1.2/3.1.1; freely select contrasting colours, repeat motifs, select tail. No aesthetic grading.
+- Lengkap, Quest and Eja: practice previews pending exact year-specific standard verification and language review; no claim of official KPM alignment.
+All missions have no account, storage, analytics, external resource requests, ads or data collection. Existing site design, Year 1 games and unrelated pages preserved. No production publish.

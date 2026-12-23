@@ -1,10 +1,11 @@
+import {mountYear2} from './year2-ui.mjs';
 import {getActivity,pathTo} from './catalog.mjs';
 import {getContent,queueNames,queueAnswers,bondCorrect,orderCorrect} from './game-content.mjs';
 const root=document.querySelector('[data-game]');
 if(root){
  const locale=root.dataset.locale==='ms'?'ms':'en', isMs=locale==='ms', game=root.dataset.game;
  const activity=getActivity(game), content=getContent(game);
- if(activity&&content) mount(root,activity,content,locale,isMs);
+ if(activity&&content){if(activity.stageId==='year-2')mountYear2(root,activity,content,locale);else mount(root,activity,content,locale,isMs);}
 }
 function mount(root,activity,content,locale,ms){
  const board=root.querySelector('#game-board'), prompt=root.querySelector('#prompt'), feedback=root.querySelector('#game-feedback'),

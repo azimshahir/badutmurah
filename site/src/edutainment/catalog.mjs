@@ -17,6 +17,7 @@ const BM='https://gurubesar.my/wp-content/uploads/2026/11/1.-DK-BAHASA-MELAYU-SK
 const WORLD='https://gurubesar.my/wp-content/uploads/2026/11/4.-DK-ALAM-DAN-MANUSIA-PEMBELAJARAN-BERSEPADU-TAHUN-1_ISBN.pdf';
 const standard=(code,source)=>({status:'playable',code,source});
 const draft={status:'draft'};
+const y2std=(code,source,originalSource,framework='DPK Edisi 3')=>({status:'playable',code,source,originalSource,framework});
 const stage=(id,ms,en,age,schoolMs,schoolEn,emoji,activities)=>({id,label:{ms,en},age,school:{ms:schoolMs,en:schoolEn},emoji,activities});
 export const stages = [
 stage('early','Umur 1–3','Ages 1–3','1–3','Bermain bersama penjaga','Play with a caregiver','🌱',[
@@ -53,15 +54,15 @@ row('Alam','world','Alam hidup dan keperluan asas','Living things and basic need
 row('Sambung','jawi','Bentuk sambungan huruf','Joining letter shapes','ب','Kenal huruf Jawi dalam bentuk bersambung.','Recognise Jawi letters in their joined forms.',draft)
 ]),
 stage('year-2','Tahun 2','Year 2','8','KSSR Semakan 2017','KSSR Revised 2017','🚀',[
-row('Ribuan','math','Nilai tempat','Place value','🧮','Bina nombor dengan blok nilai tempat.','Build numbers with place-value blocks.'),
-row('Pesanan','math','Tambah dan tolak','Add and subtract','🛍️','Selesaikan pesanan di kedai.','Complete orders at the shop.'),
-row('Juruwang','math','Wang dan baki','Money and change','💵','Kira baki sebagai juruwang.','Calculate change at the till.'),
-row('Jam','math','Masa','Time','⏰','Susun jadual harian.','Build a daily schedule.'),
-row('Lengkap','bm','Tatabahasa','Grammar','📝','Lengkapkan ayat.','Complete a Malay sentence.'),
-row('Quest','en','Reading','Reading','📖','Cari petunjuk dalam cerita.','Find clues in a story.'),
-row('Haiwan','sci','Haiwan dan pembiakan','Animals and reproduction','🐣','Padankan haiwan dengan cara membiak.','Match animals to their reproduction.'),
-row('Wau','art','Corak berulang','Repeating patterns','🪁','Cipta corak wau.','Design repeating kite patterns.'),
-row('Eja','jawi','Perkataan Jawi','Jawi words','ج','Susun huruf jadi perkataan.','Arrange letters into words.')
+row('Ribuan','math','Nilai tempat','Place value','🧮','Bina nombor dengan blok nilai tempat.','Build numbers with place-value blocks.',y2std('1.2.1','https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf','https://skpktaiping.home.blog/wp-content/uploads/2019/02/05-dskp-kssr-semakan-2017-matematik-tahun-2-v2.pdf')),
+row('Pesanan','math','Tambah dan tolak','Add and subtract','🛍️','Selesaikan pesanan di kedai.','Complete orders at the shop.',y2std('2.1.1 / 2.2.1','https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf','https://skpktaiping.home.blog/wp-content/uploads/2019/02/05-dskp-kssr-semakan-2017-matematik-tahun-2-v2.pdf')),
+row('Juruwang','math','Wang dan baki','Money and change','💵','Kira baki sebagai juruwang.','Calculate change at the till.',y2std('4.3.1','https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf','https://skpktaiping.home.blog/wp-content/uploads/2019/02/05-dskp-kssr-semakan-2017-matematik-tahun-2-v2.pdf')),
+row('Jam','math','Masa','Time','⏰','Susun jadual harian.','Build a daily schedule.',y2std('5.1.1 / 5.1.2','https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf','https://skpktaiping.home.blog/wp-content/uploads/2019/02/05-dskp-kssr-semakan-2017-matematik-tahun-2-v2.pdf')),
+row('Lengkap','bm','Tatabahasa','Grammar','📝','Lengkapkan ayat.','Complete a Malay sentence.',draft),
+row('Quest','en','Reading','Reading','📖','Cari petunjuk dalam cerita.','Find clues in a story.',draft),
+row('Haiwan','sci','Haiwan dan pembiakan','Animals and reproduction','🐣','Padankan haiwan dengan cara membiak.','Match animals to their reproduction.',y2std('4.1.1','https://anyflip.com/ittl/pkii/basic/51-80',null,'DSKP KSSR')),
+row('Wau','art','Corak berulang','Repeating patterns','🪁','Cipta corak wau.','Design repeating kite patterns.',y2std('1.1.2 / 3.1.1','https://fliphtml5.com/dsymy/gyqb/DSKP_KSSR_Semakan_2017_PSV_Tahun_2/',null,'DSKP KSSR')),
+row('Eja','jawi','Perkataan Jawi','Jawi words','ج','Susun huruf jadi perkataan.','Arrange letters into words.',draft)
 ]),
 stage('year-3','Tahun 3','Year 3','9','KSSR Semakan 2017','KSSR Revised 2017','🍕',[
 row('Kilang','math','Darab dan bahagi','Multiply and divide','🎈','Isi tempahan belon.','Fill balloon orders.'),
@@ -109,7 +110,9 @@ row('Jelajah','jawi','Teks dan ejaan','Reading and spelling','م','Fahami teks d
 ])
 ];
 export const year1 = stages.find(s=>s.id==='year-1');
-export const playable = year1.activities;
+export const year2 = stages.find(s=>s.id==='year-2');
+for(const stage of stages)for(const activity of stage.activities){activity.stageId=stage.id;activity.stageLabel=stage.label;activity.framework??=stage.id==='year-1'?'KP2027':'KSSR';}
+export const playable = [...year1.activities,...year2.activities];
 export const getActivity = id => playable.find(a=>a.id===id);
 export const pathTo = (loc,path='') => (loc==='ms'?'/ms':'')+'/edutainment/'+path;
 export const labels = (loc='ms')=>loc==='ms'?{
@@ -117,11 +120,11 @@ export const labels = (loc='ms')=>loc==='ms'?{
   site:'Laman Badutmurah.my',language:'EN',year:'Pilih tahap',planned:'Dalam perancangan',draft:'Pratonton latihan',ready:'Boleh main',play:'Main sekarang',
   caregiver:'Aktiviti bersama penjaga. Bukan permainan skrin; buat di dunia sebenar.',school:'Sumber kurikulum',all:'Semua subjek',preview:'Pratonton Tahun 1',mission:'Misi',status:'Status',
   safe:'Tiada akaun, iklan atau pengumpulan data.',back:'Kembali ke permainan',nojs:'Hidupkan JavaScript untuk bermain. Katalog masih boleh dibaca tanpa JavaScript.',
-  draftNote:'Pratonton latihan; padanan kod KP2027 belum disahkan. Bukan kandungan rasmi KPM.',plannedNote:'Aktiviti lain ialah cadangan skop; kod pembelajaran akan disemak sebelum diterbitkan.'
+  draftNote:'Pratonton latihan; padanan kod kurikulum belum disahkan. Bukan kandungan rasmi KPM.',plannedNote:'Aktiviti lain ialah cadangan skop; kod pembelajaran akan disemak sebelum diterbitkan.'
 }:{
   hub:'Edutainment',title:'Learn through an adventure',lead:'Eight worlds, 72 planned activities. Choose your school year, subject and mission. Every challenge includes hints and another chance.',
   site:'Badutmurah.my website',language:'BM',year:'Choose a stage',planned:'Planned',draft:'Practice preview',ready:'Play now',play:'Play now',
   caregiver:'Caregiver activities. Not screen games; play in the real world.',school:'Curriculum source',all:'All subjects',preview:'Year 1 preview',mission:'Mission',status:'Status',
   safe:'No accounts, ads or data collection.',back:'Back to games',nojs:'Enable JavaScript to play. You can still read the catalogue without JavaScript.',
-  draftNote:'Practice preview; KP2027 standard mapping is not confirmed. Not official KPM content.',plannedNote:'Other activities are planned; learning standards will be checked before publication.'
+  draftNote:'Practice preview; Curriculum standard mapping is not confirmed. Not official KPM content.',plannedNote:'Other activities are planned; learning standards will be checked before publication.'
 };
