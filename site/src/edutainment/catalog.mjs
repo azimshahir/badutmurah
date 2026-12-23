@@ -76,15 +76,15 @@ row('Kolaj','art','Bentuk dan tekstur','Shape and texture','🖼️','Bina kolaj
 row('Padanan','jawi','Ayat mudah','Simple sentences','ب','Padankan ayat dan maksud.','Match sentences to meanings.',draft)
 ]),
 stage('year-4','Tahun 4','Year 4','10','KSSR Semakan 2017','KSSR Revised 2017','🏗️',[
-row('Pasar','math','Perpuluhan dan wang','Decimals and money','🛍️','Urus jualan pasar Jim.','Manage sales at Jim’s market.'),
-row('Arkitek','math','Perimeter dan luas','Perimeter and area','📐','Bina pelan ruang pesta.','Design a party floor plan.'),
-row('Resipi','math','Pecahan','Fractions','🥣','Ubah sukatan resipi.','Adjust recipe quantities.'),
-row('Sifat','bm','Kata adjektif','Adjectives','💬','Pilih perkataan untuk watak.','Describe a character.'),
-row('Detective','en','Kefahaman','Reading comprehension','🔎','Selesaikan kes detektif.','Solve a detective case.'),
-row('Bayang','sci','Cahaya dan bayang','Light and shadow','🌤️','Eksperimen dengan bayang.','Experiment with shadows.'),
-row('Tenaga','sci','Sumber tenaga','Energy sources','⚡','Pilih sumber tenaga.','Match energy sources to uses.'),
-row('Poster','art','Poster','Poster design','🖌️','Reka poster majlis.','Design a party poster.'),
-row('Rangkai','jawi','Ayat Jawi','Jawi sentences','ن','Bina ayat ringkas.','Build simple sentences.')
+row('Pasar','math','Perpuluhan dan wang','Decimals and money','🛍️','Urus jualan pasar Jim.','Manage sales at Jim’s market.',y2std('3.1.1 / 3.1.2','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-MATEMATIK-TAHUN-4.pdf#page=56',null,'DSKP KSSR')),
+row('Arkitek','math','Perimeter dan luas','Perimeter and area','📐','Bina pelan ruang pesta.','Design a party floor plan.',y2std('6.3.1 / 6.3.2','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-MATEMATIK-TAHUN-4.pdf#page=70',null,'DSKP KSSR')),
+row('Resipi','math','Pecahan','Fractions','🥣','Ubah sukatan resipi.','Adjust recipe quantities.',y2std('2.1.1 / 2.1.2 / 2.1.3 / 2.1.5','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-MATEMATIK-TAHUN-4.pdf#page=52',null,'DSKP KSSR')),
+row('Sifat','bm','Kata adjektif','Adjectives','💬','Pilih perkataan untuk watak.','Describe a character.',y2std('5.1.3','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-BM-TAHUN-4-SK_LATEST.pdf#page=53',null,'DSKP KSSR')),
+row('Detective','en','Kefahaman','Reading comprehension','🔎','Selesaikan kes detektif.','Solve a detective case.',y2std('3.2.1 / 3.2.2','https://asiemodel.net/wp-content/uploads/2022/08/003_DSKP_KSSR_Semakan_2017_BI_SK_Thn4-print.pdf#page=45',null,'DSKP KSSR')),
+row('Bayang','sci','Cahaya dan bayang','Light and shadow','🌤️','Eksperimen dengan bayang.','Experiment with shadows.',y2std('5.1.2 / 5.1.3','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-SAINS-TAHUN-4-V2.pdf#page=68',null,'DSKP KSSR')),
+row('Tenaga','sci','Sumber tenaga','Energy sources','⚡','Pilih sumber tenaga.','Match energy sources to uses.',y2std('7.1.3 / 7.1.4','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-SAINS-TAHUN-4-V2.pdf#page=73',null,'DSKP KSSR')),
+row('Poster','art','Poster','Poster design','🖌️','Reka poster majlis.','Design a party poster.',y2std('2.1.3','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-Semakan-2017-PSV-Tahun-4.pdf#page=34',null,'DSKP KSSR')),
+row('Rangkai','jawi','Ayat Jawi','Jawi sentences','ن','Bina ayat ringkas.','Build simple sentences.',draft)
 ]),
 stage('year-5','Tahun 5','Year 5','11','KSSR Semakan 2017','KSSR Revised 2017','🎡',[
 row('Karnival','math','Operasi wang','Money operations','🎡','Urus bajet karnival.','Manage a carnival budget.'),
@@ -113,7 +113,8 @@ export const year1 = stages.find(s=>s.id==='year-1');
 export const year2 = stages.find(s=>s.id==='year-2');
 for(const stage of stages)for(const activity of stage.activities){activity.stageId=stage.id;activity.stageLabel=stage.label;activity.framework??=stage.id==='year-1'?'KP2027':'KSSR';}
 export const year3=stages.find(s=>s.id==='year-3');
-export const playable = [...year1.activities,...year2.activities,...year3.activities];
+export const year4=stages.find(s=>s.id==='year-4');
+export const playable = [...year1.activities,...year2.activities,...year3.activities,...year4.activities];
 export const getActivity = id => playable.find(a=>a.id===id);
 export const pathTo = (loc,path='') => (loc==='ms'?'/ms':'')+'/edutainment/'+path;
 export const labels = (loc='ms')=>loc==='ms'?{

@@ -1,3 +1,4 @@
+import {year4Content} from './year4-content.mjs';
 import {year3Content} from './year3-content.mjs';
 import {year2Content} from './year2-content.mjs';
 // Original exercise bank. UI text is bilingual; solutions use a single canonical key.
@@ -86,6 +87,7 @@ const jawi=[
  choice(l('Cari bentuk nun pada akhir sambungan.','Find the final joining form of nun.'),[opt('a','ـب','ـب'),opt('b','ـت','ـت'),opt('c','ـن','ـن')],'c',l('Cari satu titik di atas.','Look for one dot above.'),l('ن berubah bentuk kepada ـن pada akhir sambungan.','ن becomes ـن in final connected position.'),'jawi','rtl')
 ];
 export const activityContent={
+ ...year4Content,
  ...year3Content,
  ...year2Content,
  barisan:{type:'queue',rounds:queueRounds,goal:l('Kenal kedudukan pertama hingga kesepuluh dari arah hadapan barisan.','Identify first to tenth from the front of a line.')},

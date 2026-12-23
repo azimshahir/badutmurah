@@ -79,3 +79,15 @@ Nine further bilingual game previews; 27/72 playable preview entries and 45 plan
 - Kolaj: original DSKP PSV 2.1.1(iii); free-position virtual cut-paper collage with rotation/layering and movement controls. No aesthetic score.
 - Padanan: Jawi practice draft pending exact standard and spelling review; move RTL signs to Rumi meaning posts.
 These worlds preserve site navigation, existing Year 1/2 activities, local audio defaults, reduced motion, keyboard/tap alternatives, no account/analytics/persistence/external requests. Review branch only.
+
+## Year 4 creative mini-worlds
+Nine additional bilingual play previews; 36/72 entries playable and 36 planned. Year 4 KSSR Semakan 2017 primary-standard document copies linked per activity. These are independent guided practices, not official assessments.
+- Pasar: DSKP 3.1.1/3.1.2; sort receipt slips as income/expense, calculate closing balance exactly using integer sen.
+- Arkitek: DSKP 6.3.1/6.3.2; paint and erase unit-grid rectangles, compute area and exposed perimeter edges, compare required dimensions. Restricts area challenge to filled rectangles.
+- Resipi: DSKP 2.1.1/2.1.2/2.1.3/2.1.5; fraction scoops measure actual equivalent/mixed cup amounts and values of quantities. Integer twelfths, no floating point.
+- Sifat: DSKP BM 5.1.3; contextual adjective categories and visible colour/shape/size illustration. Malay subject text retained in EN interface.
+- Detective: DSKP English 3.2.1/3.2.2; read two paragraphs, place a pin on the correct map location, identify main idea.
+- Bayang: DSKP Sains 5.1.2/5.1.3; interactive point-light geometry and material comparison, relative modeled shadow size, not measured physics experiment.
+- Tenaga: DSKP Sains 7.1.3/7.1.4; build energy transformation chains, animation when correct; notes acknowledge useful output and waste heat/sound, not total energy balance.
+- Poster: DSKP PSV 2.1.3; digital composition using illustrations and predefined text, adjustable position, layer, foreground/background and size. No personal data or aesthetic score.
+- Rangkai: Jawi sentence ordering draft pending exact standard/spelling review, right-to-left. No religious recitation, no personal data.

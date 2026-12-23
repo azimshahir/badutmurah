@@ -19,11 +19,11 @@ const pathname=localePath(locale,'/edutainment');
     <section id="missions" class="mission-catalog" aria-label={t.year}>
       <div class="section-heading"><h2>{t.year}</h2></div>
       <div class="stage-selector" role="group" aria-label={t.year}>
-        {stages.map((stage)=><button type="button" class:list={['stage-button',stage.id===selected&&'active']} data-stage={stage.id} aria-pressed={stage.id===selected} aria-controls={'panel-'+stage.id}><span class="stage-icon" aria-hidden="true">{stage.emoji}</span><strong>{stage.label[locale]}</strong><small>{stage.age} {ms?'tahun':'yrs'} · {['year-1','year-2','year-3'].includes(stage.id)?(ms?'Pratonton':'Preview'):t.planned}</small></button>)}
+        {stages.map((stage)=><button type="button" class:list={['stage-button',stage.id===selected&&'active']} data-stage={stage.id} aria-pressed={stage.id===selected} aria-controls={'panel-'+stage.id}><span class="stage-icon" aria-hidden="true">{stage.emoji}</span><strong>{stage.label[locale]}</strong><small>{stage.age} {ms?'tahun':'yrs'} · {['year-1','year-2','year-3','year-4'].includes(stage.id)?(ms?'Pratonton':'Preview'):t.planned}</small></button>)}
       </div>
       {stages.map(stage=><section id={'panel-'+stage.id} class="stage-panel" data-panel={stage.id}>
         <div class="stage-panel-heading">
-          <div><span class:list={['chip',['year-1','year-2','year-3'].includes(stage.id)?'live-chip':'planned-chip']}>{stage.school[locale]}</span><h2>{stage.label[locale]} <span>· 9 {ms?'aktiviti':'activities'}</span></h2></div>
+          <div><span class:list={['chip',['year-1','year-2','year-3','year-4'].includes(stage.id)?'live-chip':'planned-chip']}>{stage.school[locale]}</span><h2>{stage.label[locale]} <span>· 9 {ms?'aktiviti':'activities'}</span></h2></div>
           <label class="subject-control">{ms?'Subjek':'Subject'} <select data-filter={stage.id}><option value="all">{t.all}</option>{[...new Set(stage.activities.map(a=>a.subject[locale]))].map(subject=><option value={subject}>{subject}</option>)}</select></label>
         </div>
         {stage.id==='early' && <p class="caregiver-notice">{t.caregiver}</p>}
