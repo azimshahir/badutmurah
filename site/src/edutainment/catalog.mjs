@@ -87,15 +87,15 @@ row('Poster','art','Poster','Poster design','🖌️','Reka poster majlis.','Des
 row('Rangkai','jawi','Ayat Jawi','Jawi sentences','ن','Bina ayat ringkas.','Build simple sentences.',draft)
 ]),
 stage('year-5','Tahun 5','Year 5','11','KSSR Semakan 2017','KSSR Revised 2017','🎡',[
-row('Karnival','math','Operasi wang','Money operations','🎡','Urus bajet karnival.','Manage a carnival budget.'),
-row('Graf','math','Data','Data','📊','Bina graf tiket.','Chart ticket sales.'),
-row('Sukatan','math','Ukuran, jisim dan isipadu','Length, mass and volume','📏','Pilih sukatan untuk misi.','Choose measurements for a mission.'),
-row('Bahagi','math','Pecahan','Fractions','🍰','Bahagi bahan mengikut kuantiti.','Divide ingredients into quantities.'),
-row('Reporter','bm','Ringkasan','Summary','📰','Cari isi penting.','Find key points.'),
-row('Escape','en','Arahan','Instructions','🔑','Selesaikan misi berasaskan arahan.','Follow instructions to solve a puzzle.'),
-row('Litar','sci','Elektrik','Electricity','💡','Bina litar digital selamat.','Build safe virtual circuits.'),
-row('Motif','art','Reka bentuk','Design','🎨','Cipta motif hiasan.','Design a decorative motif.'),
-row('Petikan','jawi','Petikan Jawi','Jawi passages','ك','Fahami petikan pendek.','Interpret a short passage.')
+row('Karnival','math','Operasi wang','Money operations','🎡','Urus bajet karnival.','Manage a carnival budget.',y2std('3.1.1 / 3.1.2 / 3.5.1','https://fliphtml5.com/ubcth/oiql/DSKP_KSSR_Semakan_2017_Matematik_Tahun_5/',null,'DSKP KSSR')),
+row('Graf','math','Data','Data','📊','Bina graf tiket.','Chart ticket sales.',y2std('8.2.1','https://fliphtml5.com/ubcth/oiql/DSKP_KSSR_Semakan_2017_Matematik_Tahun_5/',null,'DSKP KSSR')),
+row('Sukatan','math','Ukuran, jisim dan isipadu','Length, mass and volume','📏','Pilih sukatan untuk misi.','Choose measurements for a mission.',y2std('5.1.1 / 5.2.1 / 5.3.1 / 5.4.1','https://fliphtml5.com/ubcth/oiql/DSKP_KSSR_Semakan_2017_Matematik_Tahun_5/',null,'DSKP KSSR')),
+row('Bahagi','math','Pecahan','Fractions','🍰','Bahagi bahan mengikut kuantiti.','Divide ingredients into quantities.',y2std('2.1.1','https://fliphtml5.com/ubcth/oiql/DSKP_KSSR_Semakan_2017_Matematik_Tahun_5/',null,'DSKP KSSR')),
+row('Reporter','bm','Ringkasan','Summary','📰','Cari isi penting.','Find key points.',y2std('2.3.1','https://asiemodel.net/wp-content/uploads/2022/08/005_DSKP_KSSR_Semakan_2017_BM_SK_Thn5-print.pdf#page=45',null,'DSKP KSSR')),
+row('Escape','en','Arahan','Instructions','🔑','Selesaikan misi berasaskan arahan.','Follow instructions to solve a puzzle.',y2std('3.2.2','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-ENGLISH-YEAR-5-SK-30-12-2020-Latest.pdf#page=45',null,'DSKP KSSR')),
+row('Litar','sci','Elektrik','Electricity','💡','Bina litar digital selamat.','Build safe virtual circuits.',y2std('5.2.1 / 5.2.6','https://fliphtml5.com/ubcth/khje/DSKP_KSSR_Semakan_2017_Sains_Tahun_5/',null,'DSKP KSSR')),
+row('Motif','art','Reka bentuk','Design','🎨','Cipta motif hiasan.','Design a decorative motif.',y2std('3.1.2','https://asiemodel.net/wp-content/uploads/2022/08/015_DSKP_KSSR_Semakan_2017_P_Seni_Visual_Thn5-new-print.pdf#page=38',null,'DSKP KSSR')),
+row('Petikan','jawi','Petikan Jawi','Jawi passages','ك','Fahami petikan pendek.','Interpret a short passage.',draft)
 ]),
 stage('year-6','Tahun 6','Year 6','12','KSSR Semakan 2017','KSSR Revised 2017','🏆',[
 row('Bajet','math','Bajet','Budgeting','🧾','Rancang kos majlis.','Plan the cost of a party.'),
@@ -114,7 +114,8 @@ export const year2 = stages.find(s=>s.id==='year-2');
 for(const stage of stages)for(const activity of stage.activities){activity.stageId=stage.id;activity.stageLabel=stage.label;activity.framework??=stage.id==='year-1'?'KP2027':'KSSR';}
 export const year3=stages.find(s=>s.id==='year-3');
 export const year4=stages.find(s=>s.id==='year-4');
-export const playable = [...year1.activities,...year2.activities,...year3.activities,...year4.activities];
+export const year5=stages.find(s=>s.id==='year-5');
+export const playable = [...year1.activities,...year2.activities,...year3.activities,...year4.activities,...year5.activities];
 export const getActivity = id => playable.find(a=>a.id===id);
 export const pathTo = (loc,path='') => (loc==='ms'?'/ms':'')+'/edutainment/'+path;
 export const labels = (loc='ms')=>loc==='ms'?{

@@ -91,3 +91,6 @@ Nine additional bilingual play previews; 36/72 entries playable and 36 planned. 
 - Tenaga: DSKP Sains 7.1.3/7.1.4; build energy transformation chains, animation when correct; notes acknowledge useful output and waste heat/sound, not total energy balance.
 - Poster: DSKP PSV 2.1.3; digital composition using illustrations and predefined text, adjustable position, layer, foreground/background and size. No personal data or aesthetic score.
 - Rangkai: Jawi sentence ordering draft pending exact standard/spelling review, right-to-left. No religious recitation, no personal data.
+
+## Year 5 review increment
+45 playable previews, 37 mapped and 8 practice drafts (including Petikan pending qualified Jawi language review); 27 further activities planned. Year 5 follows primary KPM KSSR Semakan 2017 DSKP copies: mathematics 3.1.1/3.1.2/3.5.1 (money), 8.2.1 (range in data), 5.1.1/5.2.1/5.3.1/5.4.1 (measurements), 2.1.1 (fraction of quantity, multiplication); Bahasa Melayu 2.3.1, English 3.2.2, science 5.2.1/5.2.6 and art 3.1.2. See catalog for source references. The circuit is a simplified fictional battery simulation, not mains wiring or instructions for real construction. Art prompts evaluate using the requested pattern arrangement, not beauty. No personal data, tracking, external game assets or network requirements.
