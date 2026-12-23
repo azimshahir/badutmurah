@@ -1,5 +1,6 @@
 {
   "id": "JANUARY_2027",
+  "bookingEligible": true,
   "mula": "2027-01-01",
   "tamat": "2027-01-31",
   "label": { "ms": "Januari", "en": "January" },

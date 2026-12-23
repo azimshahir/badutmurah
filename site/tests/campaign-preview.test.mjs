@@ -34,8 +34,8 @@ test('all bilingual sales pages show one responsive January artwork or price-gui
         assert.match(html,/max-w-xl[^>]*data-promo-preview/);
         assert.equal((html.match(/data-promo-preview="JANUARY_2027"/g)||[]).length,1);
         assert.equal((html.match(/<img[^>]*src="[^"]*promo-january-2027\.webp"/g)||[]).length,1);
-        if (route === '') assert.match(html,/max-w-xl md:max-w-2xl[^>]*data-promo-preview/);
-        else assert.doesNotMatch(html,/max-w-xl md:max-w-2xl[^>]*data-promo-preview/);
+        if (route === '') assert.match(html,/max-w-xl md:max-w-3xl[^>]*data-promo-preview/);
+        else assert.doesNotMatch(html,/max-w-xl md:max-w-3xl[^>]*data-promo-preview/);
         assert.ok(!html.includes('class="promo-banner'));
       }
     }
@@ -50,8 +50,18 @@ test('only homepage widens promo artwork on desktop, including canonical campaig
       if (pricing.promo?.aktif) assert.equal(banners.length,1);
       for(const banner of banners){
         assert.ok(banner.includes('max-w-xl'));
-        assert.equal(banner.includes('md:max-w-2xl'),route==='');
+        assert.equal(banner.includes('md:max-w-3xl'),route==='');
       }
     }
+  }
+});
+
+test('homepage hero has a modest 16–20px top gap only when a promo banner is present',()=>{
+  for (const prefix of ['', 'ms/']) {
+    const html=read('dist/'+prefix+'index.html');
+    const hasBanner=/<div[^>]*(?:data-promo-preview|class="promo-banner)[^>]*>/.test(html);
+    const hero=html.match(/<header id="top"[^>]*>/)[0];
+    assert.equal(hero.includes('pt-4 md:pt-5'),hasBanner);
+    assert.equal(hero.includes('pt-9 md:pt-16'),!hasBanner);
   }
 });

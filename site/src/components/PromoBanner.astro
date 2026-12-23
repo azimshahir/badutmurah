@@ -35,7 +35,7 @@ const Wrap = href ? 'a' : 'div';
 {early && <UpcomingPromo {locale} {eager} {size} />}
 {
   promo && !early && (
-    <div class:list={['promo-banner mx-auto max-w-xl', size === 'home' && 'md:max-w-2xl']}>
+    <div class:list={['promo-banner mx-auto max-w-xl', size === 'home' && 'md:max-w-3xl']}>
       <Wrap href={href ?? undefined} class:list={['block rounded-2xl', href && 'transition hover:opacity-95']}>
         {art ? (
           <picture>

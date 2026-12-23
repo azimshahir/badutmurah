@@ -14,7 +14,7 @@
 | tarikh | date | ✅ | Min: hari ini + 2 hari. "Tarikh majlis" |
 | masa | text (free text) | ✅ | **Bukan dropdown/slot tetap** — customer taip sendiri (cth "1.30 petang", "8 malam"). Boleh apa-apa masa termasuk tengah malam |
 | pakej | radio | ✅ | "basic" atau "meriah" |
-| durasi | radio | ✅ jika pakej=basic sahaja | Hanya papar & wajib bila Basic Package dipilih: "1jam" (RM250), "2jam" (RM400), "3jam-lebih" (harga TBD) |
+| durasi | radio | ✅ jika pakej=basic sahaja | Hanya papar & wajib bila Basic Package dipilih: "1jam" (RM250), "2jam" (RM450), "3jam-lebih" (harga TBD) |
 | prize | radio | ✅ hanya bila pakej=meriah DAN hadiah=tolong_belikan | Nilai sah datang dari `pricing.json`: RM20, RM50, RM100, RM200, RM500. Hanya muncul bila customer pilih "Tolong belikan hadiah untuk saya". |
 | hadiah | radio | ✅ jika pakej=meriah sahaja | Hanya papar & wajib bila Game Package dipilih: "sendiri_atau_tak_perlu" (Saya sediakan sendiri / Tak perlu hadiah) atau "tolong_belikan" (Tolong belikan hadiah untuk saya) |
 | lokasi | text | ✅ | "Kawasan majlis (cth: Puchong, Bukit Jalil)" |
@@ -41,12 +41,12 @@ Bawah form ada 2 CTA: **Send Booking** (submit form) dan **WhatsApp Now** (terus
 }
 ```
 
-`durasi` hanya dihantar (dan divalidate) bila `pakej` = `"basic"`. `hadiah` wajib & divalidate bila `pakej` = `"meriah"` (Game Package) — nilai sah: `"sendiri_atau_tak_perlu"` atau `"tolong_belikan"`. `prize` hanya divalidate & dihantar bila `hadiah` = `"tolong_belikan"`, dan wajib sepadan dengan salah satu `prize_options` dalam `pricing.json`. Untuk Game Package, durasi & harga pakej kekal (1 jam 30 minit, RM400); pilihan hadiah/prize tidak mengubah harga pakej dalam payload.
+`durasi` hanya dihantar (dan divalidate) bila `pakej` = `"basic"`. `hadiah` wajib & divalidate bila `pakej` = `"meriah"` (Game Package) — nilai sah: `"sendiri_atau_tak_perlu"` atau `"tolong_belikan"`. `prize` hanya divalidate & dihantar bila `hadiah` = `"tolong_belikan"`, dan wajib sepadan dengan salah satu `prize_options` dalam `pricing.json`. Untuk Game Package, durasi tetap 1 jam 30 minit; harga biasa RM400, promo sah mengikut tarikh event. Pilihan hadiah/prize tidak mengubah harga pakej dalam payload.
 
 ## Function behaviour (functions/api/booking.js)
 
 1. Validate: required fields ada, phone format ok, tarikh >= hari ini + 2, pakej ID + durasi (jika basic) + hadiah (jika Game Package) + prize (jika hadiah=tolong_belikan) wujud dalam pricing.json, honeypot kosong
-2. Resolve nama pakej + durasi + harga dari `pricing.json` (harga `null` untuk "Lebih 3 jam" → papar "Harga kena bincang" dalam mesej)
+2. Resolve nama pakej + durasi dari `pricing.json` (harga `null` untuk "Lebih 3 jam" → papar "Harga kena bincang" dalam mesej). Harga disahkan semula di server oleh shared `src/lib/booking-prices.js`: tarikh event memilih promo canonical; jika belum rollover, kempen owner-approved dengan flag `bookingEligible` boleh digunakan hanya dalam julat tarikh kempen itu. Bila ID sama telah canonical (aktif atau tidak), teaser lama tidak boleh override. Harga daripada browser tidak diterima.
 3. Forward payload tervalidasi ke service binding Cloudflare `RELAY`, endpoint dalaman jim-relay `/api/website-lead`. Request menggunakan `X-Webhook-Secret`; jim-relay mesti return HTTP 2xx dengan JSON `{ "ok": true }` sebelum booking dianggap diterima.
 4. jim-relay simpan lead untuk pipeline VPS YAML + watcher. Watcher menghantar notification Telegram tunggal kepada owner dengan kandungan seperti berikut:
 

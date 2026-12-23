@@ -2,7 +2,7 @@
 // Hero: centered headline + photo marquee scrolling right + 4 pill CTAs
 import { getT, localePath } from '../i18n/index.js';
 
-const { locale = 'en' } = Astro.props;
+const { locale = 'en', afterPromo = false } = Astro.props;
 const t = getT(locale);
 const bookHref = localePath(locale, '/booking');
 const pakejHref = localePath(locale, '/package');
@@ -17,7 +17,7 @@ const strip = [
 ];
 ---
 
-<header id="top" class="relative overflow-hidden pt-9 pb-12 md:pt-16 md:pb-16">
+<header id="top" class:list={['relative overflow-hidden pb-12 md:pb-16', afterPromo ? 'pt-4 md:pt-5' : 'pt-9 md:pt-16']}>
   <svg viewBox="0 0 40 64" class="pointer-events-none absolute top-24 left-[6%] hidden h-16 w-10 -rotate-12 md:block" aria-hidden="true">
     <ellipse cx="20" cy="18" rx="14" ry="17" fill="#EF476F" opacity="0.5"></ellipse>
     <path d="M20 40 C 18 48, 24 52, 20 62" stroke="#1D3557" stroke-width="1.5" fill="none" opacity="0.4"></path>

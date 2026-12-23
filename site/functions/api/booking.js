@@ -1,6 +1,7 @@
 // POST /api/booking — validate, forward lead to jim-relay (VPS YAML + watcher notification), return { ok }
 // Spec: docs/booking-spec.md. Secrets via Cloudflare env vars (never committed).
-import pricing from '../../docs/pricing.json';
+import pricing from '../../docs/pricing.json' with { type: 'json' };
+import { bookingQuote } from '../../src/lib/booking-prices.js';
 
 function bad(error, status = 400) {
   return Response.json({ ok: false, error }, { status });
@@ -76,20 +77,6 @@ async function forwardToVps(env, payload) {
     console.error(`website-lead forward failed: ${err?.name || 'unknown error'}`);
     return false;
   }
-}
-
-// Promo price for a package on a given date, or null when the promo doesn't apply.
-// Re-derived here from pricing.json — the price shown by the browser is never trusted.
-function promoHarga(pakejId, durasiId, tarikh) {
-  const promo = pricing.promo;
-  if (!promo?.aktif) return null;
-  // `bulan` covers a promo that may span several months — accept a single
-  // string too so an older pricing.json shape still works.
-  const bulanList = Array.isArray(promo.bulan) ? promo.bulan : [promo.bulan];
-  if (!bulanList.some((b) => tarikh.startsWith(b))) return null;
-  const entry = promo.harga?.[pakejId];
-  if (entry == null) return null;
-  return typeof entry === 'number' ? entry : (entry[durasiId] ?? null);
 }
 
 // Resolve package + duration + price from pakej id and (for "basic") durasi id.
@@ -168,7 +155,7 @@ export async function onRequestPost({ request, env }) {
   // Apply the promo only after the date passed validation above, so the price
   // can never be driven by a malformed date. Payload shape is unchanged — `harga`
   // simply carries the promo price when the event falls in the promo month.
-  const harga = promoHarga(data.pakej, data.durasi, data.tarikh) ?? resolved.harga;
+  const harga = bookingQuote(data.pakej, data.durasi, data.tarikh)?.price ?? resolved.harga;
 
   // Keep the explicit field for relay support and mirror it into notes so the
   // current notification pipeline still shows the selection.

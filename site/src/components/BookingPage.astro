@@ -8,11 +8,12 @@ import WhatsAppButton from './WhatsAppButton.astro';
 import PromoBanner from './PromoBanner.astro';
 import pricing from '../../docs/pricing.json';
 import { getT, getWhatsAppLink, localePath } from '../i18n/index.js';
-import { promoCopy } from '../lib/promo.js';
+import { bookingPromo, bookingQuote, bookingPromoCopy } from '../lib/booking-prices.js';
 
 const { locale = 'en' } = Astro.props;
 const t = getT(locale);
-const promoText = promoCopy(locale);
+const promo = bookingPromo('');
+const promoText = bookingPromoCopy(promo,locale);
 const waLink = getWhatsAppLink(locale);
 const pathname = localePath(locale, '/booking');
 const { pakej, currency } = pricing;
@@ -24,12 +25,11 @@ const basic = pakej.find((p) => p.id === 'basic');
 const game = pakej.find((p) => p.id === 'meriah');
 const hadiahOptions = (game?.hadiah_options ?? []).map((id) => ({ id, label: t.booking.hadiahOptions?.[id] ?? id }));
 
-// August 2026 promo. All prices come from pricing.json — never hardcode here.
-const promo = pricing.promo?.aktif ? pricing.promo : null;
+// No date selected defaults to the active canonical promo; selected event dates
+// are resolved by the same module used in the booking endpoint.
 const promoHarga = (pakejId, durasiId) => {
-  const entry = promo?.harga?.[pakejId];
-  if (entry == null) return null;
-  return typeof entry === 'number' ? entry : (entry[durasiId] ?? null);
+  const quote = bookingQuote(pakejId,durasiId,'');
+  return quote?.promo ? quote.price : null;
 };
 const money = (n) => `${currency}${n}`;
 const range = (nums) => `${money(Math.min(...nums))} - ${money(Math.max(...nums))}`;
@@ -54,9 +54,6 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
       id="booking-form"
       class:list={[
         'mt-6 space-y-4 rounded-[28px] border border-navy/5 bg-white p-4 shadow-2xl sm:space-y-5 sm:rounded-[40px] sm:p-6 md:p-10',
-        // Promo prices show up front; the script reverts them if a non-August
-        // date is picked. Set server-side so there's no flash of normal prices.
-        promo && 'promo-active',
       ]}
       novalidate
       data-msg-sending={t.booking.menghantar}
@@ -67,8 +64,7 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
       data-msg-error-phone={t.booking.errorPhone}
       data-wa-link={waLink}
       data-nota-template={t.booking.notaTemplate}
-      data-promo-month={promo?.bulan}
-      data-promo-nota={promoText?.notaLine}
+      data-locale={locale}
       data-promo-was={t.booking.promoWas}
       data-currency={currency}
     >
@@ -120,35 +116,29 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
           <label class="pakej-radio min-h-20 cursor-pointer rounded-xl border-2 border-navy/15 bg-cream p-3.5 has-checked:border-coral has-checked:bg-coral/5 has-focus-visible:outline-3 has-focus-visible:outline-coral sm:rounded-2xl sm:p-4">
             <input type="radio" name="pakej" value="basic" required class="sr-only" />
             <span class="block font-display font-semibold">{basic[nameKey]}</span>
-            <span class="promo-off block text-sm opacity-70">{basicRange}</span>
-            {promo && (
-              <span class="promo-on block text-sm">
-                <s class="opacity-50">{basicRange}</s>
-                <span class="font-bold text-coral-dark">{basicPromoRange}</span>
-                <span class="ml-1 rounded-full bg-coral px-2 py-0.5 align-middle text-[10px] font-bold tracking-wide text-white">{promoText?.badge}</span>
-              </span>
-            )}
+            <span data-normal="basic" hidden={basicPromoRange !== null} class="block text-sm opacity-70">{basicRange}</span>
+            <span data-discount="basic" hidden={basicPromoRange === null} class="block text-sm">
+              <s class="opacity-50">{basicRange}</s>
+              <span data-amount="basic" class="font-bold text-coral-dark">{basicPromoRange}</span>
+              <span data-promo-badge class="ml-1 rounded-full bg-coral px-2 py-0.5 align-middle text-[10px] font-bold tracking-wide text-white">{promoText?.badge}</span>
+            </span>
           </label>
           <label class="pakej-radio min-h-20 cursor-pointer rounded-xl border-2 border-navy/15 bg-cream p-3.5 has-checked:border-coral has-checked:bg-coral/5 has-focus-visible:outline-3 has-focus-visible:outline-coral sm:rounded-2xl sm:p-4">
             <input type="radio" name="pakej" value="meriah" required class="sr-only"
-              data-harga={game.harga} data-promo-harga={promoHarga('meriah')} />
+              data-harga={game.harga} />
             <span class="block font-display font-semibold">{game[nameKey]}</span>
-            <span class:list={['block text-sm opacity-70', promoHarga('meriah') !== null && 'promo-off']}>{money(game.harga)} ({game[locale === 'en' ? 'durasi_tetap_en' : 'durasi_tetap']})</span>
-            {promo && promoHarga('meriah') !== null && (
-              <span class="promo-on block text-sm">
-                <s class="opacity-50">{money(game.harga)}</s>
-                <span class="font-bold text-coral-dark">{money(promoHarga('meriah'))}</span>
-                <span class="opacity-70">({game[locale === 'en' ? 'durasi_tetap_en' : 'durasi_tetap']})</span>
-                <span class="ml-1 rounded-full bg-coral px-2 py-0.5 align-middle text-[10px] font-bold tracking-wide text-white">{promoText?.badge}</span>
-              </span>
-            )}
+            <span data-normal="meriah" hidden={promoHarga('meriah') !== null} class="block text-sm opacity-70">{money(game.harga)} ({game[locale === 'en' ? 'durasi_tetap_en' : 'durasi_tetap']})</span>
+            <span data-discount="meriah" hidden={promoHarga('meriah') === null} class="block text-sm">
+              <s class="opacity-50">{money(game.harga)}</s>
+              <span data-amount="meriah" class="font-bold text-coral-dark">{promoHarga('meriah') !== null ? money(promoHarga('meriah')) : ''}</span>
+              <span class="opacity-70">({game[locale === 'en' ? 'durasi_tetap_en' : 'durasi_tetap']})</span>
+              <span data-promo-badge class="ml-1 rounded-full bg-coral px-2 py-0.5 align-middle text-[10px] font-bold tracking-wide text-white">{promoText?.badge}</span>
+            </span>
           </label>
         </div>
-        {promo && (
-          <p class="promo-on mt-3 flex gap-2 rounded-xl bg-coral/10 px-3 py-2.5 text-xs leading-relaxed">
-            <span aria-hidden="true">🎉</span><span>{promoText?.note}</span>
-          </p>
-        )}
+        <p id="booking-promo-note" hidden={!promo} aria-live="polite" class="mt-3 flex gap-2 rounded-xl bg-coral/10 px-3 py-2.5 text-xs leading-relaxed">
+          <span aria-hidden="true">🎉</span><span id="booking-promo-note-text">{promoText?.note}</span>
+        </p>
       </fieldset>
 
       <!-- Prize arrangement: only shown/required for Game Package -->
@@ -186,19 +176,17 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
               <label class="durasi-radio flex min-h-14 cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border-2 border-navy/15 bg-cream p-3.5 has-checked:border-coral has-checked:bg-coral/5 has-focus-visible:outline-3 has-focus-visible:outline-coral sm:flex-nowrap sm:rounded-2xl sm:p-4">
                 <span class="min-w-0">
                   <input type="radio" name="durasi" value={d.id} class="sr-only"
-                    data-harga={d.harga} data-promo-harga={promoHarga('basic', d.id)} />
+                    data-harga={d.harga} />
                   <span class="font-display font-semibold">{d[durasiKey]}</span>
                   <span class="block text-xs opacity-70">{d[sesuaiKey]}</span>
                 </span>
                 {d.harga !== null && (
                   <span class="ml-auto shrink-0 font-display font-bold whitespace-nowrap">
-                    <span class:list={[promoHarga('basic', d.id) !== null && 'promo-off']}>{money(d.harga)}</span>
-                    {promoHarga('basic', d.id) !== null && (
-                      <span class="promo-on">
-                        <s class="font-normal opacity-50">{money(d.harga)}</s>
-                        <span class="text-coral-dark">{money(promoHarga('basic', d.id))}</span>
-                      </span>
-                    )}
+                    <span data-normal={d.id} hidden={promoHarga('basic', d.id) !== null}>{money(d.harga)}</span>
+                    <span data-discount={d.id} hidden={promoHarga('basic', d.id) === null}>
+                      <s class="font-normal opacity-50">{money(d.harga)}</s>
+                      <span data-amount={d.id} class="text-coral-dark">{promoHarga('basic',d.id) !== null ? money(promoHarga('basic', d.id)) : ''}</span>
+                    </span>
                   </span>
                 )}
               </label>
@@ -267,13 +255,13 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
 </Layout>
 
 <style>
-  /* Promo prices swap in when .promo-active is set on the form (see script).
-     Descendant selectors so Tailwind's display utilities can't out-specify them. */
-  form:not(.promo-active) .promo-on { display: none; }
-  form.promo-active .promo-off { display: none; }
+  /* Explicitly respect date-driven visibility even where utility classes set display. */
+  #booking-form [hidden] { display: none !important; }
 </style>
 
 <script>
+  import { bookingQuote, bookingPromoCopy } from '../lib/booking-prices.js';
+  import { syncBookingPriceDisplay } from '../lib/booking-price-display.js';
   const form = document.getElementById('booking-form') as HTMLFormElement;
   const errorBox = document.getElementById('form-error') as HTMLParagraphElement;
   const successBox = document.getElementById('booking-success') as HTMLDivElement;
@@ -298,16 +286,6 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
   });
   notaField.addEventListener('input', syncNotaClear);
   syncNotaClear();
-
-  // Preselect package from sessionStorage (set by homepage/package page CTA)
-  const savedPakej = sessionStorage.getItem('badutmurah_pakej');
-  if (savedPakej) {
-    const radio = form.querySelector<HTMLInputElement>(`input[name="pakej"][value="${savedPakej}"]`);
-    if (radio) {
-      radio.checked = true;
-      radio.dispatchEvent(new Event('change'));
-    }
-  }
 
   // Show and require only the package-specific options.
   const durasiInputs = form.querySelectorAll<HTMLInputElement>('input[name="durasi"]');
@@ -365,25 +343,27 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
     });
   });
 
+  // Preselect package from sessionStorage (set by homepage/package page CTA)
+  const savedPakej = sessionStorage.getItem('badutmurah_pakej');
+  if (savedPakej) {
+    const radio = form.querySelector<HTMLInputElement>(`input[name="pakej"][value="${savedPakej}"]`);
+    if (radio) {
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change'));
+    }
+  }
+
   // Min date: today + 2 days (booking-spec.md)
   const tarikh = document.getElementById('tarikh') as HTMLInputElement;
   const min = new Date();
   min.setDate(min.getDate() + 2);
   tarikh.min = min.toISOString().slice(0, 10);
 
-  // August promo: swap displayed prices when the chosen date is in the promo month.
-  // Compares the "YYYY-MM" prefix directly — no Date parsing, so no timezone drift.
-  const promoMonth = msg.promoMonth;
-  const isPromoDate = (value: string) => !!promoMonth && value.startsWith(promoMonth);
-  if (promoMonth) {
-    // No date chosen yet → keep showing promo prices (that's the advertised
-    // offer); once a date is picked, the month decides.
-    const syncPromo = () =>
-      form.classList.toggle('promo-active', !tarikh.value || isPromoDate(tarikh.value));
-    tarikh.addEventListener('change', syncPromo);
-    tarikh.addEventListener('input', syncPromo);
-    syncPromo();
-  }
+  const locale = msg.locale || 'en';
+  const syncPromo = () => syncBookingPriceDisplay(form, tarikh.value, locale, msg.currency || 'RM');
+  tarikh.addEventListener('change', syncPromo);
+  tarikh.addEventListener('input', syncPromo);
+  syncPromo();
 
   function showError(text: string) {
     errorBox.innerHTML = `${text} ${msg.msgErrorSuffix} <a href="${msg.waLink}" target="_blank" rel="noopener" class="underline">${msg.msgErrorWa}</a>.`;
@@ -414,18 +394,11 @@ const basicPromoRange = promo ? range(basicDurasi.map((d) => promoHarga('basic',
     const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
     if (squash(data.nota ?? '') === squash(notaTemplate)) data.nota = '';
 
-    // Flag the promo in the notes so Jim sees it (and the price) when confirming.
-    // Only the submitted payload is touched — the customer's textarea stays as typed.
-    if (isPromoDate(data.tarikh)) {
-      const priced = data.pakej === 'basic'
-        ? form.querySelector<HTMLInputElement>('input[name="durasi"]:checked')
-        : form.querySelector<HTMLInputElement>('input[name="pakej"]:checked');
-      const promoPrice = priced?.dataset.promoHarga;
-      const normalPrice = priced?.dataset.harga;
-      let line = msg.promoNota!;
-      if (promoPrice && normalPrice) {
-        line += ` — ${msg.currency}${promoPrice} (${msg.promoWas}: ${msg.currency}${normalPrice})`;
-      }
+    // Date-driven note is informational; server independently resolves the price.
+    const quote = bookingQuote(data.pakej, data.durasi, data.tarikh);
+    if (quote?.promo) {
+      const copy = bookingPromoCopy(quote.promo,locale);
+      const line = `${copy.notaLine} — ${msg.currency}${quote.price} (${msg.promoWas}: ${msg.currency}${quote.regular})`;
       data.nota = data.nota ? `${data.nota}\n\n${line}` : line;
     }
 

@@ -1,5 +1,6 @@
 // Owner-approved early announcement, separate from the current monthly promo.
-// It never changes booking eligibility or the relay's price calculation.
+// Artwork/teaser helpers are presentation only. The separate shared booking
+// resolver uses bookingEligible only when explicitly approved by the owner.
 import campaign from '../../docs/campaign-preview.json' with { type: 'json' };
 
 export function malaysiaDate(now = new Date()) {
