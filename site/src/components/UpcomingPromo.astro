@@ -2,7 +2,7 @@
 import pricing from '../../docs/pricing.json';
 import { upcomingCampaign } from '../lib/campaign-preview.js';
 import { travel } from '../lib/travel.js';
-const { locale = 'en', artwork = true, eager = false } = Astro.props;
+const { locale = 'en', artwork = true, eager = false, size = 'compact' } = Astro.props;
 const campaign = upcomingCampaign(pricing.promo?.aktif ? pricing.promo : null);
 const ms = locale === 'ms';
 const month = campaign?.label[locale];
@@ -13,7 +13,7 @@ const event = ms ? `Harga promo untuk event ${period} sahaja.` : `Promo prices a
 ---
 {campaign && (
   artwork ? (
-    <div class="mx-auto max-w-xl" data-promo-preview={campaign.id}>
+    <div class:list={['mx-auto max-w-xl', size === 'home' && 'md:max-w-2xl']} data-promo-preview={campaign.id}>
       <img src={campaign.banner.desktop} width="1440" height="810" alt={`${title}. ${event} ${rates}. ${travel[locale].detail}`} loading={eager ? 'eager' : 'lazy'} decoding="async" class="h-auto w-full rounded-xl" />
     </div>
   ) : (

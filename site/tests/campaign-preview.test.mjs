@@ -16,7 +16,7 @@ test('upcoming January is separate from December and expires at Malaysian midnig
   assert.equal(safePromoArtwork({...dec,banner:{desktop:'/images/owner-e0e53fce7794438d5a04af1ff1647b082afe9e21bec334fd40dc801ddb3af26d.jpg'}}),null);
 });
 
-test('all bilingual sales pages show compact January artwork or price-guide text without duplicate promo banner', () => {
+test('all bilingual sales pages show one responsive January artwork or price-guide text', () => {
   if (!upcomingCampaign(pricing.promo)) return;
   for (const prefix of ['', 'ms/']) {
     for (const route of ['', 'booking/', 'package/', 'price-guide/']) {
@@ -32,7 +32,25 @@ test('all bilingual sales pages show compact January artwork or price-guide text
       if (route!=='price-guide/') {
         assert.ok(html.includes(preview.banner.desktop));
         assert.match(html,/max-w-xl[^>]*data-promo-preview/);
+        assert.equal((html.match(/data-promo-preview="JANUARY_2027"/g)||[]).length,1);
+        assert.equal((html.match(/<img[^>]*src="[^"]*promo-january-2027\.webp"/g)||[]).length,1);
+        if (route === '') assert.match(html,/max-w-xl md:max-w-2xl[^>]*data-promo-preview/);
+        else assert.doesNotMatch(html,/max-w-xl md:max-w-2xl[^>]*data-promo-preview/);
         assert.ok(!html.includes('class="promo-banner'));
+      }
+    }
+  }
+});
+
+test('only homepage widens promo artwork on desktop, including canonical campaign fallback',()=>{
+  for(const prefix of ['', 'ms/']){
+    for(const route of ['', 'booking/', 'package/']){
+      const html=read('dist/'+prefix+route+'index.html');
+      const banners=html.match(/<div[^>]*(?:data-promo-preview|class="promo-banner)[^>]*>/g)||[];
+      if (pricing.promo?.aktif) assert.equal(banners.length,1);
+      for(const banner of banners){
+        assert.ok(banner.includes('max-w-xl'));
+        assert.equal(banner.includes('md:max-w-2xl'),route==='');
       }
     }
   }

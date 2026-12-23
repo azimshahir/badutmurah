@@ -9,7 +9,7 @@ import { promo, promoCopy } from '../lib/promo.js';
 import { safePromoArtwork, upcomingCampaign } from '../lib/campaign-preview.js';
 import UpcomingPromo from './UpcomingPromo.astro';
 
-const { locale = 'en', href = null, eager = false } = Astro.props;
+const { locale = 'en', href = null, eager = false, size = 'compact' } = Astro.props;
 const copy = promoCopy(locale);
 const en = locale === 'en';
 
@@ -32,10 +32,10 @@ const early = upcomingCampaign(promo);
 const Wrap = href ? 'a' : 'div';
 ---
 
-{early && <UpcomingPromo {locale} {eager} />}
+{early && <UpcomingPromo {locale} {eager} {size} />}
 {
   promo && !early && (
-    <div class="promo-banner mx-auto max-w-xl">
+    <div class:list={['promo-banner mx-auto max-w-xl', size === 'home' && 'md:max-w-2xl']}>
       <Wrap href={href ?? undefined} class:list={['block rounded-2xl', href && 'transition hover:opacity-95']}>
         {art ? (
           <picture>
