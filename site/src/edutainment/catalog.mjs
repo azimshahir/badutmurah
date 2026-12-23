@@ -21,26 +21,26 @@ const y2std=(code,source,originalSource,framework='DPK Edisi 3')=>({status:'play
 const stage=(id,ms,en,age,schoolMs,schoolEn,emoji,activities)=>({id,label:{ms,en},age,school:{ms:schoolMs,en:schoolEn},emoji,activities});
 export const stages = [
 stage('early','Umur 1–3','Ages 1–3','1–3','Bermain bersama penjaga','Play with a caregiver','🌱',[
-row('Kenali','language','Objek di rumah','Objects at home','🧸','Cari dan sebut nama objek.','Find and name real objects.'),
-row('Bunyi','language','Bunyi haiwan','Animal sounds','🐱','Tiru bunyi haiwan bersama penjaga.','Copy animal sounds together.'),
-row('Saiz','early','Besar dan kecil','Big and small','📦','Bandingkan mainan sebenar.','Compare real toys.'),
-row('Kira','early','Nombor 1–3','Numbers 1–3','🔢','Kira objek besar yang selamat.','Count large, safe objects.'),
-row('Tubuh','physical','Anggota badan','Body parts','👋','Gerak dan kenal anggota badan.','Move and identify body parts.'),
-row('Rentak','music','Rentak','Rhythm','🎵','Tepuk ikut rentak pendek.','Clap a short rhythm.'),
-row('Warna','creative','Warna sekitar','Everyday colours','🎨','Cari warna di rumah.','Find colours around the home.'),
-row('Emosi','social','Mimik muka','Feelings','😊','Tiru dan namakan emosi.','Copy and name facial expressions.'),
-row('Cerita','literacy','Bercerita','Storytelling','📚','Baca atau cerita bersama penjaga.','Read or tell a story together.')
+row('Kenali','language','Objek di rumah','Objects at home','🧸','Cari dan sebut nama objek.','Find and name real objects.',{status:'caregiver'}),
+row('Bunyi','language','Bunyi haiwan','Animal sounds','🐱','Tiru bunyi haiwan bersama penjaga.','Copy animal sounds together.',{status:'caregiver'}),
+row('Saiz','early','Besar dan kecil','Big and small','📦','Bandingkan mainan sebenar.','Compare real toys.',{status:'caregiver'}),
+row('Kira','early','Nombor 1–3','Numbers 1–3','🔢','Kira objek besar yang selamat.','Count large, safe objects.',{status:'caregiver'}),
+row('Tubuh','physical','Anggota badan','Body parts','👋','Gerak dan kenal anggota badan.','Move and identify body parts.',{status:'caregiver'}),
+row('Rentak','music','Rentak','Rhythm','🎵','Tepuk ikut rentak pendek.','Clap a short rhythm.',{status:'caregiver'}),
+row('Warna','creative','Warna sekitar','Everyday colours','🎨','Cari warna di rumah.','Find colours around the home.',{status:'caregiver'}),
+row('Emosi','social','Mimik muka','Feelings','😊','Tiru dan namakan emosi.','Copy and name facial expressions.',{status:'caregiver'}),
+row('Cerita','literacy','Bercerita','Storytelling','📚','Baca atau cerita bersama penjaga.','Read or tell a story together.',{status:'caregiver'})
 ]),
 stage('preschool','Prasekolah','Preschool','4–6','Kurikulum Prasekolah 2026','Preschool curriculum 2026','🧩',[
-row('Bakul','early','Nombor','Numbers','🍎','Kira buah dalam bakul.','Count fruit in a basket.'),
-row('Blok','early','Bentuk geometri','Shapes','🔺','Bina rumah dengan blok.','Build a house with shape blocks.'),
-row('Abjad','bm','Huruf','Letters','🔤','Susun kereta api abjad.','Build an alphabet train.'),
-row('Cantum','bm','Suku kata','Syllables','🧱','Cantum suku kata menjadi perkataan.','Join syllables to make words.'),
-row('Finder','en','Kosa kata','Vocabulary','🔎','Cari objek ikut arahan.','Find objects by their clues.'),
-row('Kebun','discovery','Haiwan dan tumbuhan','Animals and plants','🌼','Jaga kebun Jim.','Look after Jim’s garden.'),
-row('Corak','creative','Warna dan corak','Colour and pattern','🎨','Hias belon dengan corak.','Decorate balloons with patterns.'),
-row('Alif','jawi','Huruf asas','Basic letters','ا','Padankan huruf Jawi.','Match Jawi letters.'),
-row('Sahabat','social','Amalan baik','Kind habits','💛','Pilih cara membantu kawan.','Choose ways to help friends.')
+row('Bakul','early','Nombor','Numbers','🍎','Kira buah dalam bakul.','Count fruit in a basket.',y2std('KF 1.1.2','https://ecentral.my/wp-content/uploads/2025/11/file.pdf',null,'KP2026')),
+row('Blok','early','Bentuk geometri','Shapes','🔺','Bina rumah dengan blok.','Build a house with shape blocks.',y2std('KF 1.1.5 / KF 2.1.5','https://ecentral.my/wp-content/uploads/2025/11/file.pdf',null,'KP2026')),
+row('Abjad','bm','Huruf','Letters','🔤','Susun kereta api abjad.','Build an alphabet train.',y2std('BM 3.2.1','https://ecentral.my/wp-content/uploads/2025/11/file.pdf',null,'KP2026')),
+row('Cantum','bm','Suku kata','Syllables','🧱','Cantum suku kata menjadi perkataan.','Join syllables to make words.',y2std('BM 3.2.2 / BM 3.2.3','https://ecentral.my/wp-content/uploads/2025/11/file.pdf',null,'KP2026')),
+row('Finder','en','Kosa kata','Vocabulary','🔎','Cari objek ikut arahan.','Find objects by their clues.',y2std('BI 3.2.3','https://ecentral.my/wp-content/uploads/2025/11/file.pdf',null,'KP2026')),
+row('Kebun','discovery','Haiwan dan tumbuhan','Animals and plants','🌼','Jaga kebun Jim.','Look after Jim’s garden.',y2std('KF 2.2.1','https://ecentral.my/wp-content/uploads/2025/11/file.pdf',null,'KP2026')),
+row('Corak','creative','Warna dan corak','Colour and pattern','🎨','Hias belon dengan corak.','Decorate balloons with patterns.',y2std('KF 2.1.2','https://ecentral.my/wp-content/uploads/2025/11/file.pdf',null,'KP2026')),
+row('Alif','jawi','Huruf asas','Basic letters','ا','Padankan huruf Jawi.','Match Jawi letters.',draft),
+row('Sahabat','social','Amalan baik','Kind habits','💛','Pilih cara membantu kawan.','Choose ways to help friends.',y2std('PM 2.2.2','https://ecentral.my/wp-content/uploads/2025/11/file.pdf',null,'KP2026'))
 ]),
 stage('year-1','Tahun 1','Year 1','7','KP2027','2027 school curriculum','🎈',[
 row('Barisan','math','Nombor ordinal','Ordinal numbers','🎪','Bantu Jim susun barisan; kira kedudukan hingga kesepuluh.','Help Jim guide the queue; count positions up to tenth.',standard('1.1.4',MATH+'#page=43')),
@@ -116,19 +116,21 @@ export const year3=stages.find(s=>s.id==='year-3');
 export const year4=stages.find(s=>s.id==='year-4');
 export const year5=stages.find(s=>s.id==='year-5');
 export const year6=stages.find(s=>s.id==='year-6');
-export const playable = [...year1.activities,...year2.activities,...year3.activities,...year4.activities,...year5.activities,...year6.activities];
+export const preschool=stages.find(s=>s.id==='preschool');
+export const caregiverActivities=stages.find(s=>s.id==='early').activities;
+export const playable = [...year1.activities,...year2.activities,...year3.activities,...year4.activities,...year5.activities,...year6.activities,...preschool.activities];
 export const getActivity = id => playable.find(a=>a.id===id);
 export const pathTo = (loc,path='') => (loc==='ms'?'/ms':'')+'/edutainment/'+path;
 export const labels = (loc='ms')=>loc==='ms'?{
-  hub:'Edutainment',title:'Belajar sambil mengembara',lead:'Lapan dunia, 72 aktiviti dirancang. Pilih tahun sekolah, subjek dan misi. Setiap cabaran ada petunjuk dan peluang cuba lagi.',
+  hub:'Edutainment',title:'Belajar sambil mengembara',lead:'Lapan dunia, 72 aktiviti, termasuk sembilan kad penjaga tanpa skrin. Pilih tahun sekolah, subjek dan misi. Setiap cabaran ada petunjuk dan peluang cuba lagi.',
   site:'Laman Badutmurah.my',language:'EN',year:'Pilih tahap',planned:'Dalam perancangan',draft:'Pratonton latihan',ready:'Boleh main',play:'Main sekarang',
   caregiver:'Aktiviti bersama penjaga. Bukan permainan skrin; buat di dunia sebenar.',school:'Sumber kurikulum',all:'Semua subjek',preview:'Pratonton Tahun 1',mission:'Misi',status:'Status',
   safe:'Tiada akaun, iklan atau pengumpulan data.',back:'Kembali ke permainan',nojs:'Hidupkan JavaScript untuk bermain. Katalog masih boleh dibaca tanpa JavaScript.',
-  draftNote:'Pratonton latihan; padanan kod kurikulum belum disahkan. Bukan kandungan rasmi KPM.',plannedNote:'Aktiviti lain ialah cadangan skop; kod pembelajaran akan disemak sebelum diterbitkan.'
+  draftNote:'Pratonton latihan; padanan kod kurikulum belum disahkan. Bukan kandungan rasmi KPM.',plannedNote:'Aktiviti bebas berpandukan kurikulum; beberapa pemetaan memerlukan semakan lanjut.'
 }:{
-  hub:'Edutainment',title:'Learn through an adventure',lead:'Eight worlds, 72 planned activities. Choose your school year, subject and mission. Every challenge includes hints and another chance.',
+  hub:'Edutainment',title:'Learn through an adventure',lead:'Eight worlds, 72 activities, including nine off-screen caregiver cards. Choose your school year, subject and mission. Every challenge includes hints and another chance.',
   site:'Badutmurah.my website',language:'BM',year:'Choose a stage',planned:'Planned',draft:'Practice preview',ready:'Play now',play:'Play now',
   caregiver:'Caregiver activities. Not screen games; play in the real world.',school:'Curriculum source',all:'All subjects',preview:'Year 1 preview',mission:'Mission',status:'Status',
   safe:'No accounts, ads or data collection.',back:'Back to games',nojs:'Enable JavaScript to play. You can still read the catalogue without JavaScript.',
-  draftNote:'Practice preview; Curriculum standard mapping is not confirmed. Not official KPM content.',plannedNote:'Other activities are planned; learning standards will be checked before publication.'
+  draftNote:'Practice preview; Curriculum standard mapping is not confirmed. Not official KPM content.',plannedNote:'Independent curriculum-guided activities; some mappings require further review.'
 };

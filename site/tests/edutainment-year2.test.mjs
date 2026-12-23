@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {year2,playable} from '../src/edutainment/catalog.mjs';
 import {year2Content,digits,placeValue,storyResult,cashTotal,arraysEqual} from '../src/edutainment/year2-content.mjs';
-test('Year 2 nine activities and 54 total previews',()=>{
- assert.equal(year2.activities.length,9);assert.equal(playable.length,54);
+test('Year 2 nine activities and 63 total previews',()=>{
+ assert.equal(year2.activities.length,9);assert.equal(playable.length,63);
  for(const a of year2.activities){assert.ok(year2Content[a.id].rounds.length>=3);assert.equal(a.stageId,'year-2');if(a.status==='playable')assert.ok(a.framework&&a.source);}
 });
 test('place value only covers up to 1000 and works with empty places',()=>{

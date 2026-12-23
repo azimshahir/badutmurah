@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {year3,playable} from '../src/edutainment/catalog.mjs';
 import {year3Content,objects,fractionEqual,orderTotal,bagEqual,clockText} from '../src/edutainment/year3-content.mjs';
-test('Year 3 distinct worlds, 54 total review previews, explicit draft status',()=>{
- assert.equal(year3.activities.length,9);assert.equal(playable.length,54);assert.equal(new Set(Object.values(year3Content).map(x=>x.type)).size,9);
+test('Year 3 distinct worlds, 63 total review previews, explicit draft status',()=>{
+ assert.equal(year3.activities.length,9);assert.equal(playable.length,63);assert.equal(new Set(Object.values(year3Content).map(x=>x.type)).size,9);
  assert.deepEqual(year3.activities.filter(a=>a.status==='draft').map(a=>a.id),['padanan']);
  for(const a of year3.activities){assert.ok(year3Content[a.id].rounds.length>=3);assert.equal(a.stageId,'year-3');if(a.status==='playable')assert.ok(a.code&&a.source.startsWith('https://'));}
 });

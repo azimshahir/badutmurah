@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {year6,playable} from '../src/edutainment/catalog.mjs';
 import {year6Content,eventCost,eventValid,discountAmount,ratioAnswer,statAnswer} from '../src/edutainment/year6-content.mjs';
-test('nine distinct Year 6 studios, 54 playable reviews and nine practice drafts',()=>{
- assert.equal(year6.activities.length,9);assert.equal(playable.length,54);assert.equal(new Set(Object.values(year6Content).map(x=>x.type)).size,9);assert.deepEqual(year6.activities.filter(a=>a.status==='draft').map(a=>a.id),['jelajah']);
+test('nine distinct Year 6 studios, 63 playable reviews and ten practice drafts',()=>{
+ assert.equal(year6.activities.length,9);assert.equal(playable.length,63);assert.equal(new Set(Object.values(year6Content).map(x=>x.type)).size,9);assert.deepEqual(year6.activities.filter(a=>a.status==='draft').map(a=>a.id),['jelajah']);
  for(const a of year6.activities){assert.ok(year6Content[a.id].rounds.length>=3);if(a.status==='playable')assert.ok(a.code&&a.source);}
 });
 test('event budgets have feasible capacities and exact integer sen',()=>{

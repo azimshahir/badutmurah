@@ -1,0 +1,21 @@
+---
+import EdutainmentLayout from '../layouts/EdutainmentLayout.astro';
+import {caregiverContent} from '../edutainment/caregiver-content.mjs';
+import {labels,pathTo} from '../edutainment/catalog.mjs';
+const {locale='ms',activity}=Astro.props;
+const ms=locale==='ms',t=labels(locale),card=caregiverContent[activity.id];
+---
+<EdutainmentLayout locale={locale} game={activity.id} caregiver={true} title={activity.name+' · '+(ms?'Aktiviti penjaga':'Caregiver activity')} description={activity.description[locale]} noindex={true}>
+  <main id="main" class="caregiver-card-page" data-caregiver={activity.id}>
+    <div class="caregiver-hero"><div><div class="game-breadcrumb">{activity.stageLabel[locale]} › {activity.subject[locale]} › {activity.topic[locale]}</div><h1>{activity.name}<span class="hero-dot">.</span></h1><p>{ms?'Kad panduan ibu bapa dan penjaga. Baca dahulu, kemudian letakkan skrin dan bermain bersama anak.':'A parent and caregiver guide. Read it first, then put the screen away and play together.'}</p><span class="chip live-chip">{ms?'Tanpa skrin':'Off-screen activity'}</span></div><span aria-hidden="true">{activity.icon}</span></div>
+    <article class="caregiver-paper">
+      <h2>{ms?'Bahan':'Materials'}</h2><p>{card.materials[locale]}</p>
+      <h2>{ms?'Tiga langkah mudah':'Three simple steps'}</h2><ol>{card.steps.map(step=><li>{step[locale]}</li>)}</ol>
+      <h2>{ms?'Ikut umur dan kesediaan':'Adapt to age and readiness'}</h2><p class="age-note">{card.age[locale]}</p>
+      <h2>{ms?'Keselamatan':'Safety'}</h2><p class="caregiver-safety">{card.safety[locale]} {ms?'Sentiasa bermain bersama penjaga. Berhenti apabila anak letih atau tidak selesa.':'Always play with a caregiver. Stop when the child becomes tired or uncomfortable.'}</p>
+      <p>{ms?'Tiada penilaian atau sasaran wajib. Aktiviti ini bukan diagnosis perkembangan.':'No assessment or required target. This activity is not a developmental assessment.'}</p>
+    <p><a href="https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener noreferrer">{ms?'Rujukan WHO tentang bermain aktif dan masa skrin':'WHO guidance on active play and screen time'} ↗</a></p>
+    </article>
+    <div class="caregiver-actions"><a class="text-back" href={pathTo(locale)}>← {t.back}</a><button type="button" class="dj-btn primary" onclick="window.print()">{ms?'Cetak kad':'Print card'} →</button></div>
+  </main>
+</EdutainmentLayout>

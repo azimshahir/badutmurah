@@ -1,7 +1,8 @@
 ---
 import GamePage from '../../../components/DuniaJimGame.astro';
-import {playable} from '../../../edutainment/catalog.mjs';
-export function getStaticPaths(){return playable.map(activity=>({params:{game:activity.id},props:{activity}}));}
+import CaregiverCard from '../../../components/CaregiverCard.astro';
+import {playable,caregiverActivities} from '../../../edutainment/catalog.mjs';
+export function getStaticPaths(){return [...playable,...caregiverActivities].map(activity=>({params:{game:activity.id},props:{activity}}));}
 const {activity}=Astro.props;
 ---
-<GamePage locale="ms" activity={activity}/>
+{activity.status==='caregiver'?<CaregiverCard locale="ms" activity={activity}/>:<GamePage locale="ms" activity={activity}/>}

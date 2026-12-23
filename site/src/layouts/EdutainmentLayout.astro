@@ -2,7 +2,7 @@
 import '../styles/edutainment.css';
 import Wordmark from '../components/Wordmark.astro';
 import {pathTo,labels} from '../edutainment/catalog.mjs';
-const {locale='ms',game='',title='',description='',noindex=false}=Astro.props;
+const {locale='ms',game='',title='',description='',noindex=false,caregiver=false}=Astro.props;
 const t=labels(locale);
 const alt=locale==='ms'?'en':'ms';
 const root='https://badutmurah.my';
@@ -33,7 +33,7 @@ const altPath=pathTo(alt,game ? game+'/' : '');
         <a class="locale-link" href={altPath} lang={alt}>{t.language}<span aria-hidden="true"> ↔</span></a>
       </nav>
     </div>
-    {game && <div class="game-sound" data-sound="off"><button id="game-sound-toggle" type="button" aria-pressed="false">{locale==='ms'?'♫ Bunyi mati':'♫ Sound off'}</button><label for="game-volume">{locale==='ms'?'Volum':'Volume'}</label><input id="game-volume" type="range" min="0" max="100" value="35" step="5" /><span id="game-sound-state" role="status">{locale==='ms'?'Muzik senyap':'Music silent'}</span></div>}
+    {game && !caregiver && <div class="game-sound" data-sound="off"><button id="game-sound-toggle" type="button" aria-pressed="false">{locale==='ms'?'♫ Bunyi mati':'♫ Sound off'}</button><label for="game-volume">{locale==='ms'?'Volum':'Volume'}</label><input id="game-volume" type="range" min="0" max="100" value="35" step="5" /><span id="game-sound-state" role="status">{locale==='ms'?'Muzik senyap':'Music silent'}</span></div>}
   </header>
   <slot />
   <footer class="dj-foot"><span aria-hidden="true">✦</span> {t.safe} <span aria-hidden="true">✦</span></footer>

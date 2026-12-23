@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {year4,playable} from '../src/edutainment/catalog.mjs';
 import {year4Content,ledgerAnswer,gridMetrics,fractionText,shadowClass,shadowCorrect} from '../src/edutainment/year4-content.mjs';
-test('nine unique Year 4 worlds and 54 playable reviews, Jawi draft',()=>{
- assert.equal(year4.activities.length,9);assert.equal(playable.length,54);assert.equal(new Set(Object.values(year4Content).map(a=>a.type)).size,9);assert.deepEqual(year4.activities.filter(a=>a.status==='draft').map(a=>a.id),['rangkai']);
+test('nine unique Year 4 worlds and 63 playable reviews, Jawi draft',()=>{
+ assert.equal(year4.activities.length,9);assert.equal(playable.length,63);assert.equal(new Set(Object.values(year4Content).map(a=>a.type)).size,9);assert.deepEqual(year4.activities.filter(a=>a.status==='draft').map(a=>a.id),['rangkai']);
  for(const a of year4.activities){assert.ok(year4Content[a.id].rounds.length>=3);if(a.status==='playable')assert.ok(a.source&&a.code);}
 });
 test('ledger calculations are exact integer sen and all supplied answers match',()=>{
