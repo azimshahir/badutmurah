@@ -1,0 +1,29 @@
+---
+import { reviews } from '../lib/reviews.js';
+const { locale = 'en' } = Astro.props;
+const ms = locale === 'ms';
+const label = ms ? 'Maklum balas WhatsApp · Tanpa nama' : 'WhatsApp feedback · Anonymous';
+---
+<section id="customer-feedback" aria-labelledby="customer-feedback-heading" class="mx-auto max-w-[1040px] px-4 py-12 sm:px-5 md:py-16">
+  <h2 id="customer-feedback-heading" class="squiggle mx-auto w-fit text-center text-2xl font-bold sm:text-3xl">{ms ? 'Apa kata pelanggan' : 'What customers say'}</h2>
+  <p class="mx-auto mt-4 max-w-xl text-center text-sm opacity-80">{ms ? 'Petikan mesej WhatsApp sebenar. Nama dan butiran peribadi tidak disiarkan.' : 'Excerpts from real WhatsApp messages, shown in the original Malay. Names and personal details are omitted.'}</p>
+  <div class="mt-7 grid gap-3 md:grid-cols-3">
+    {reviews.slice(0,3).map(lines => (
+      <figure class="rounded-2xl border border-navy/10 bg-white p-5 shadow-sm">
+        <blockquote lang="ms" class="leading-relaxed">{lines.map(line=><p>{line}</p>)}</blockquote>
+        <figcaption class="mt-4 text-xs font-semibold opacity-70">{label}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <details class="mt-4 rounded-2xl border border-navy/10 bg-white p-4">
+    <summary class="cursor-pointer text-center font-bold">{ms?'Lihat 2 lagi maklum balas':'Read 2 more messages'}</summary>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      {reviews.slice(3).map(lines=>(
+        <figure class="rounded-xl bg-cream p-4">
+          <blockquote lang="ms" class="space-y-2 leading-relaxed">{lines.map(line=><p>{line}</p>)}</blockquote>
+          <figcaption class="mt-4 text-xs font-semibold opacity-70">{label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </details>
+</section>
