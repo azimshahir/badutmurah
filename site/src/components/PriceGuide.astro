@@ -8,6 +8,7 @@ import { localePath } from '../i18n/index.js';
 import { travel } from '../lib/travel.js';
 import { SOCIALS, WHATSAPP_NUMBER } from '../lib/site.js';
 import { promoCopy } from '../lib/promo.js';
+import UpcomingPromo from './UpcomingPromo.astro';
 const { locale = 'en' } = Astro.props;
 const ms = locale === 'ms';
 const pathname = localePath(locale, '/price-guide');
@@ -50,6 +51,7 @@ const data = {
     <h1 class="squiggle w-fit text-3xl font-bold md:text-5xl">{title.split(' | ')[0]}</h1>
     <p class="mt-5 text-lg">{ms?'Harga biasa pakej Badut Jim':'Badut Jim regular package prices'}: {regularText}.</p>
     <p class="mt-3">{travel[locale].detail}</p>
+    <div class="mt-6"><UpcomingPromo {locale} artwork={false} /></div>
     <section class="mt-10">
       <h2 class="text-2xl font-bold">{ms?'Jadual pakej dan harga':'Package and price comparison'}</h2>
       {promoText && <p class="mt-3 rounded-xl bg-sunny/30 p-4 font-bold">{promoText.note}</p>}

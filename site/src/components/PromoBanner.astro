@@ -6,6 +6,8 @@
 // Renders nothing when promo.aktif = false.
 import pricing from '../../docs/pricing.json';
 import { promo, promoCopy } from '../lib/promo.js';
+import { safePromoArtwork } from '../lib/campaign-preview.js';
+import UpcomingPromo from './UpcomingPromo.astro';
 
 const { locale = 'en', href = null, eager = false } = Astro.props;
 const copy = promoCopy(locale);
@@ -25,10 +27,11 @@ const parts = promo
 const alt = promo
   ? `${copy.title}. ${parts.map((p) => `${p.label}: ${currency}${p.now} (${en ? 'normal' : 'biasa'} ${currency}${p.was})`).join('. ')}.`
   : '';
-const art = promo?.banner?.desktop ? promo.banner : null;
+const art = safePromoArtwork(promo);
 const Wrap = href ? 'a' : 'div';
 ---
 
+<UpcomingPromo {locale} {eager} />
 {
   promo && (
     <div class="promo-banner">

@@ -1,0 +1,9 @@
+{
+  "id": "JANUARY_2027",
+  "mula": "2027-01-01",
+  "tamat": "2027-01-31",
+  "label": { "ms": "Januari", "en": "January" },
+  "tahun": 2027,
+  "harga": { "basic": { "1jam": 200, "2jam": 340 }, "meriah": 300 },
+  "banner": { "desktop": "/images/promo-january-2027.webp" }
+}
