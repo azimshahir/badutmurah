@@ -34,4 +34,4 @@ test('all five bilingual routes are linked and have isolated runtime, no remote 
  }
 });
 
-test('Booth offers six independent pose choices per character and style',()=>{assert.deepEqual(BOOTH_POSES,['original','peace','wave','thumbs','celebrate','lean']);});
+test('Booth randomizes from six supported poses per character and global style',()=>{assert.deepEqual(BOOTH_POSES,['original','peace','wave','thumbs','celebrate','lean']);});
