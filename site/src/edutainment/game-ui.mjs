@@ -1,8 +1,11 @@
+import {installTactile,dragSource,dropTarget,makeTray,insertSupply,markButtons} from './tactile.mjs';
+import {mountSound} from './sound.mjs';
 import {mountYear2} from './year2-ui.mjs';
 import {getActivity,pathTo} from './catalog.mjs';
 import {getContent,queueNames,queueAnswers,bondCorrect,orderCorrect} from './game-content.mjs';
 const root=document.querySelector('[data-game]');
 if(root){
+ const soundRoot=document.querySelector('.game-sound');if(soundRoot)mountSound(soundRoot,root.dataset.locale);
  const locale=root.dataset.locale==='ms'?'ms':'en', isMs=locale==='ms', game=root.dataset.game;
  const activity=getActivity(game), content=getContent(game);
  if(activity&&content){if(activity.stageId==='year-2')mountYear2(root,activity,content,locale);else mount(root,activity,content,locale,isMs);}
@@ -70,10 +73,54 @@ function mount(root,activity,content,locale,ms){
    if(type==='choice')choiceBoard();
    if(type==='order')orderBoard();
    if(type==='creative')creativeBoard();
+   if(!solved)decorateTactile();
    checkButton.disabled=solved||!ready();
    if(solved)board.querySelectorAll('button').forEach(b=>b.disabled=true);
    restoreFocus(key);
  }
+
+ function decorateTactile(){
+   const r=current();const scene=board.firstElementChild;if(!scene)return;
+   if(type==='queue'){
+     markButtons(board,'queue');const tray=makeTray(scene,'queue-answer',tr('Seret pelanggan pilihan ke sini','Drag the chosen customer here'));
+     const figures=document.createElement('div');figures.className='drag-result-figures';figures.innerHTML=clicks.map(n=>'<div class="drag-result-figure">'+shopper(n)+'<strong>'+esc(queueNames[n])+'</strong></div>').join('');tray.append(figures);
+   }
+   if(type==='bond'){
+     const supply=insertSupply(scene,'fruit',['apple'],['🍎'],tr('Ambil epal dan seret ke bakul','Pick an apple and drag it into a basket'));dropTarget(supply,'fruit-return');
+     for(const side of ['left','right']){const basket=board.querySelector('.basket.'+side);if(side==='left'&&r.fixed!==null)continue;dropTarget(basket,'basket',side);basket?.querySelectorAll('.basket-content .fruit').forEach(el=>dragSource(el,'basket-fruit',side));}
+   }
+   if(type==='choice'){
+     markButtons(board,'choice');
+     const picked=r.choices.find(o=>o.id===selected);const tray=makeTray(scene,'choice-answer',tr('Seret kad jawapan ke sini','Drag your answer card here'));
+     if(picked){const figure=document.createElement('div');figure.className='drag-result-choice';figure.innerHTML=artFor(picked.art)+'<strong>'+esc(picked[locale])+'</strong>';tray.append(figure);}
+   }
+   if(type==='order'){
+     markButtons(board,'token');board.querySelectorAll('.word-slot.empty').forEach((el,n)=>{if(n===0)dropTarget(el,'word-next');});
+     markButtons(board,'undo-token','word-return');dropTarget(board.querySelector('.token-tray'),'word-bank');
+   }
+   if(type==='creative'){
+     if(i===0){markButtons(board,'palette');dropTarget(board.querySelector('.greeting-card'),'card-colour');}
+     if(i===1){markButtons(board,'sticker');board.querySelectorAll('[data-action="place"]').forEach(el=>{dropTarget(el,'card-spot',el.dataset.value);if(card.stickers[+el.dataset.value])dragSource(el,'placed-sticker',el.dataset.value);});}
+     if(i===2){markButtons(board,'greeting');dropTarget(board.querySelector('.greeting-card'),'card-greeting');}
+   }
+ }
+ function tactileDrop(kind,v,target,w){
+   if(solved||finished)return;const r=current();let ok=true;
+   if(kind==='queue'&&target==='queue-answer'){const n=+v,pos=clicks.indexOf(n),needed=r.mode==='pair'?2:1;if(pos!==-1)clicks.splice(pos,1);else if(needed===1)clicks=[n];else if(clicks.length<needed)clicks.push(n);else clicks=[clicks[0],n];}
+   else if(kind==='fruit'&&target==='basket'){if(w==='left'&&r.fixed===null)left=Math.min(9,left+1);if(w==='right')right=Math.min(9,right+1);}
+   else if(kind==='basket-fruit'&&target==='fruit-return'){if(v==='left'&&r.fixed===null)left=Math.max(0,left-1);if(v==='right')right=Math.max(0,right-1);}
+   else if(kind==='basket-fruit'&&target==='basket'&&v!==w){if(v==='left'&&r.fixed===null&&left>0&&right<9){left--;right++;}if(v==='right'&&r.fixed===null&&right>0&&left<9){right--;left++;}}
+   else if(kind==='choice'&&target==='choice-answer')selected=v;
+   else if(kind==='token'&&target==='word-next'&&!chosen.includes(v)&&chosen.length<r.answer.length)chosen.push(v);
+   else if(kind==='word-return'&&target==='word-bank')chosen=chosen.filter(id=>id!==v);
+   else if(kind==='palette'&&target==='card-colour'){card.bg=v;card.paletteChosen=true;}
+   else if(kind==='sticker'&&target==='card-spot'){stickerChoice=v;card.stickers[+w]=v;}
+   else if(kind==='placed-sticker'&&target==='card-spot'&&v!==w){const old=card.stickers[+w];card.stickers[+w]=card.stickers[+v];card.stickers[+v]=old||null;}
+   else if(kind==='greeting'&&target==='card-greeting')card.greeting=v;
+   else ok=false;
+   if(ok){paintBoard();if(feedback.classList.contains('retry'))showMessage('','');}
+ }
+ 
  function queueBoard(){
    const oldScroll=board.querySelector('.queue-line')?.scrollLeft??0;
    const r=current(),fromRight=r.from==='right',needed=r.mode==='pair'?2:1;
@@ -94,7 +141,7 @@ function mount(root,activity,content,locale,ms){
    const picture=Array.from({length:count},(_,n)=>'<div class="frame-cell '+(n<r.target?'target':'')+'">'+(n<left?fruit('left'):n<sum?fruit('right'):'')+'</div>').join('');
    const previousNote=r.different&&previous?'<p class="previous-pair">'+esc(tr('Pasangan tadi: ','Previous pair: '))+previous[0]+' + '+previous[1]+' = '+r.target+'. '+esc(tr('Cari nombor berbeza.','Choose different parts.'))+'</p>':'';
    board.innerHTML='<div class="bond-scene"><div class="order-ticket"><div><span aria-hidden="true">✦</span><span>'+esc(tr('PESANAN PELANGGAN','CUSTOMER ORDER'))+'</span></div><strong>'+r.target+' '+esc(tr('epal','apples'))+'</strong><span class="ticket-tag">'+esc(tr('Bina pasangan','Build a pair'))+'</span></div>'+previousNote+
-    '<div class="basket-grid">'+basketControls('left',left,r.fixed===null)+'<div class="math-sign" aria-hidden="true">+</div>'+basketControls('right',right,true)+'</div><div class="sum-display"><span>'+left+'</span><span>+</span><span>'+right+'</span><span>=</span><strong>'+sum+'</strong><small>'+esc(tr('Jumlah sekarang','Current total'))+'</small></div><div class="ten-frame" role="img" aria-label="'+esc(tr('Bingkai objek, '+left+' epal merah jambu, '+right+' epal hijau, pesanan '+r.target,'Object frame, '+left+' pink apples, '+right+' green apples, order '+r.target))+'">'+picture+'</div><p class="board-note">'+esc(tr('Tekan + atau − untuk ubah bilangan. Bingkai bergaris menandakan jumlah yang diminta.','Use + or − to change the amount. Outlined cells show the requested total.'))+'</p></div>';
+    '<div class="basket-grid">'+basketControls('left',left,r.fixed===null)+'<div class="math-sign" aria-hidden="true">+</div>'+basketControls('right',right,true)+'</div><div class="sum-display"><span>'+left+'</span><span>+</span><span>'+right+'</span><span>=</span><strong>'+sum+'</strong><small>'+esc(tr('Jumlah sekarang','Current total'))+'</small></div><div class="ten-frame" role="img" aria-label="'+esc(tr('Bingkai objek, '+left+' epal merah jambu, '+right+' epal hijau, pesanan '+r.target,'Object frame, '+left+' pink apples, '+right+' green apples, order '+r.target))+'">'+picture+'</div><p class="board-note">'+esc(tr('Seret epal ke dalam atau keluar bakul. Boleh juga guna + atau −. Bingkai bergaris ialah jumlah pesanan.','Drag apples into or out of baskets, or use + and −. Outlined cells show the requested total.'))+'</p></div>';
  }
  function artFor(art){
    if(!art)return '';
@@ -105,7 +152,7 @@ function mount(root,activity,content,locale,ms){
  }
  function choiceBoard(){
    const r=current(); const kind=r.art==='till'?tr('Kaunter wang mainan','Play-money counter'):r.art==='nature'?tr('Makmal alam','Nature lab'):r.art==='english'?tr('Pusat mencari objek','Object finder'):tr('Stesen huruf Jawi','Jawi letter station');
-   board.innerHTML='<div class="choice-scene"><div class="scene-tag"><span aria-hidden="true">✧</span> '+esc(kind)+'</div><div class="choice-grid">'+r.choices.map(o=>button('choice',o.id,artFor(o.art)+'<strong dir="'+(r.direction==='rtl'?'rtl':'ltr')+'" '+(r.direction==='rtl'?'lang="ms-Arab"':'')+'>'+esc(o[locale])+'</strong>','class="choice-tile '+(r.direction==='rtl'?'jawi-tile':'')+' '+(selected===o.id?'chosen':'')+'" aria-pressed="'+(selected===o.id)+'"')).join('')+'</div><p class="board-note">'+esc(tr('Pilih satu kad, kemudian semak.','Choose one card, then check.'))+'</p></div>';
+   board.innerHTML='<div class="choice-scene"><div class="scene-tag"><span aria-hidden="true">✧</span> '+esc(kind)+'</div><div class="choice-grid">'+r.choices.map(o=>button('choice',o.id,artFor(o.art)+'<strong dir="'+(r.direction==='rtl'?'rtl':'ltr')+'" '+(r.direction==='rtl'?'lang="ms-Arab"':'')+'>'+esc(o[locale])+'</strong>','class="choice-tile '+(r.direction==='rtl'?'jawi-tile':'')+' '+(selected===o.id?'chosen':'')+'" aria-pressed="'+(selected===o.id)+'"')).join('')+'</div><p class="board-note">'+esc(tr('Seret satu kad ke ruang jawapan, atau sentuh kad.','Drag one card into the answer tray, or tap a card.'))+'</p></div>';
  }
  function makeTokens(round){
    const arr=round.answer.concat(round.distractors).map((text,id)=>({text,id:String(id)}));
@@ -120,7 +167,7 @@ function mount(root,activity,content,locale,ms){
   board.innerHTML='<div class="order-scene"><div class="word-picture" aria-hidden="true">'+(r.art==='table'?'<svg viewBox="0 0 90 70"><path d="M10 22h70v12H10z" fill="#bc8058" stroke="#263557" stroke-width="3"/><path d="M16 34v29m58-29v29" stroke="#263557" stroke-width="6" stroke-linecap="round"/><rect x="25" y="8" width="16" height="13" rx="2" fill="#e4ace0" stroke="#263557" stroke-width="2"/></svg>':esc(r.art))+'</div><div class="workbench-label">'+esc(tr('Bina di sini','Build here'))+'</div><div class="word-slots" role="group" aria-label="'+esc(tr('Jawapan disusun','Your arranged answer'))+'">'+Array.from({length:r.answer.length},(_,n)=>{
     const item=tokenOrder.find(o=>o.id===chosen[n]);
     return item?button('undo-token',item.id,esc(item.text),'class="word-slot filled" aria-label="'+esc(tr('Keluarkan ','Remove ')+item.text)+'"'):'<span class="word-slot empty" aria-hidden="true">'+(n+1)+'</span>';
-  }).join('')+'</div><div class="token-tray" role="group" aria-label="'+esc(tr('Pilihan blok','Available blocks'))+'">'+tokenOrder.map(o=>button('token',o.id,esc(o.text),'class="word-token" '+(chosen.includes(o.id)||chosen.length===r.answer.length?'disabled':'')+' aria-label="'+esc(tr('Tambah ','Add ')+o.text)+'"')).join('')+'</div><p class="board-note">'+esc(tr('Sentuh blok untuk susun; sentuh blok dalam jawapan untuk keluarkan.','Tap a block to arrange it. Tap an answer block to remove it.'))+'</p></div>';
+  }).join('')+'</div><div class="token-tray" role="group" aria-label="'+esc(tr('Pilihan blok','Available blocks'))+'">'+tokenOrder.map(o=>button('token',o.id,esc(o.text),'class="word-token" '+(chosen.includes(o.id)||chosen.length===r.answer.length?'disabled':'')+' aria-label="'+esc(tr('Tambah ','Add ')+o.text)+'"')).join('')+'</div><p class="board-note">'+esc(tr('Seret blok ke petak kosong; seret semula untuk keluarkan. Sentuhan juga boleh.','Drag blocks into the empty slot; drag them back to remove. Tapping also works.'))+'</p></div>';
  }
  function greetingCard(){
    const color=themes.find(x=>x[0]===card.bg)?.[1]??themes[0][1];
@@ -194,6 +241,7 @@ function mount(root,activity,content,locale,ms){
    hintButton.hidden=true;checkButton.hidden=true;nextButton.hidden=true;showMessage('','');prompt.querySelector('h2')?.focus({preventScroll:true});
  }
  function restart(){i=0;completed=0;previous=null;card={bg:'mint',stickers:[],greeting:'',paletteChosen:false};stickerChoice='star';startRound();prompt.querySelector('h2')?.focus({preventScroll:true});}
+ installTactile(board,tactileDrop);
  board.addEventListener('click',e=>{
    const el=e.target.closest('button[data-action]');if(!el||el.disabled)return;
    const action=el.dataset.action,val=el.dataset.value;

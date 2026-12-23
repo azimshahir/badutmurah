@@ -59,3 +59,10 @@ Year 2 has nine more real playable previews, bringing the total to 18; the remai
 - Wau: original DSKP PSV 1.1.2/3.1.1; freely select contrasting colours, repeat motifs, select tail. No aesthetic grading.
 - Lengkap, Quest and Eja: practice previews pending exact year-specific standard verification and language review; no claim of official KPM alignment.
 All missions have no account, storage, analytics, external resource requests, ads or data collection. Existing site design, Year 1 games and unrelated pages preserved. No production publish.
+
+## Tactile play and music review
+All eighteen Year 1/2 games now support pointer drag or direct movement.
+- Queue characters and answer cards drag into visible trays; fruit moves into/out of baskets. Language tokens drag to the next answer slot and back. Art stickers/motifs can be repositioned.
+- Year 2 place-value blocks, number/operator tiles, money cards, word blanks, English evidence and animal categories are genuine drop targets. The analog clock hands can be moved directly during setting tasks.
+- Native buttons/tap and keyboard remain equivalent alternatives (including controls for students who cannot drag); touch-action is disabled only on drag handles. A small ghost follows the pointer; correct checking and hints remain unchanged.
+- Original local synthesized background loop starts only when the user enables sound. Visible mute and volume settings; navigation/route disposal stops the audio, and every new game defaults silent. No external assets or permissions.
