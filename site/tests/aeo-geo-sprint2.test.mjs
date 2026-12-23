@@ -36,7 +36,9 @@ test('gallery preserves two approved static pictures, original dynamic feed and 
   const s=read('dist/'+prefix+'gallery/index.html');
   assert.equal((s.match(/<figcaption/g)||[]).length,2);
   assert.ok(s.includes('id="gallery-root"'));
-  assert.ok(s.includes('https://clownkl.blogspot.com/2011/04/gallery.html'));
+  assert.ok(s.includes('Clown KL, 21 April 2011'));
+  assert.ok(!s.includes('href="https://clownkl.blogspot.com'));
+  assert.ok(s.includes('Giant Klang'));
   assert.ok(s.includes('https://www.tiktok.com/@badut.jeem'));
   assert.ok(s.includes('2011'));
   assert.ok(!s.includes('2010'));
