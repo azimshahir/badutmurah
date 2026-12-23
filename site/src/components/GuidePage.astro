@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import Footer from './Footer.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+import { guides } from '../lib/guides.js';
+import { localePath } from '../i18n/index.js';
+const { locale = 'en', slug } = Astro.props;
+const ms = locale === 'ms';
+const guide = guides.find(g => g.slug === slug);
+if (!guide) throw new Error('Unknown guide');
+const copy = guide[locale];
+const pathname = localePath(locale, '/guides/' + slug);
+const publisher = {'@type':'Organization','@id':'https://badutmurah.my/#organization',name:'Badut Jim | badutmurah.my',url:'https://badutmurah.my/'};
+const schema = {
+  '@context':'https://schema.org','@type':'Article',
+  headline:copy.title, description:copy.description, inLanguage:locale,
+  mainEntityOfPage:{'@type':'WebPage','@id':'https://badutmurah.my'+pathname+'/'},
+  author:publisher, publisher,
+};
+const related = guides.find(g => g.slug !== slug);
+const links = [
+  { path:'/price-guide', title:ms?'Panduan harga dan pakej':'Price and package guide' },
+  { path:'/our-clown', title:ms?'Kenali Badut Jim':'Meet Badut Jim' },
+  { path:'/gallery', title:ms?'Galeri Badut Jim':'Badut Jim gallery' },
+  { path:'/guides/'+related.slug, title:related[locale].title },
+];
+---
+<Layout {locale} title={copy.title+' | Badut Jim'} description={copy.description} {pathname} structuredData={schema}>
+  <Navbar {locale} {pathname} />
+  <main class="mx-auto max-w-[860px] px-4 py-10 sm:px-5 md:py-16">
+    <article>
+      <p class="font-bold text-coral-dark">{ms?'Panduan majlis oleh badutmurah.my':'Party planning guide by badutmurah.my'}</p>
+      <h1 class="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl">{copy.title}</h1>
+      <p class="mt-6 rounded-2xl bg-sunny/30 p-5 text-base font-semibold leading-relaxed sm:text-lg">{copy.answer}</p>
+      {copy.sections.map(section => <section class="mt-9">
+        <h2 class="text-2xl font-bold">{section.heading}</h2>
+        {section.paragraphs.map(p => <p class="mt-3 leading-relaxed">{p}</p>)}
+        {section.items && <ul class="mt-3 list-disc space-y-2 pl-6">{section.items.map(item=><li class="leading-relaxed">{item}</li>)}</ul>}
+      </section>)}
+      <section class="mt-10 rounded-2xl bg-white p-5 shadow-sm">
+        <h2 class="text-xl font-bold">{ms?'Maklumat lanjut dan sumber servis':'Further reading and service information'}</h2>
+        <ul class="mt-4 space-y-3">{links.map(link=><li><a class="font-semibold underline hover:text-coral-dark" href={localePath(locale,link.path)}>{link.title}</a></li>)}</ul>
+      </section>
+      <a href={localePath(locale,'/booking')} class="pop gradient-pink mt-8 inline-flex min-h-12 items-center rounded-full px-6 py-3 font-bold text-white">{ms?'Semak tarikh dan tempah':'Check dates and book'}</a>
+    </article>
+  </main>
+  <Footer {locale} />
+  <WhatsAppButton {locale} />
+</Layout>

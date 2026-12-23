@@ -25,6 +25,7 @@ const photos = ['/images/gallery-4.webp', '/images/gallery-1.webp', '/images/gal
     </h1>
     <p class="mx-auto mt-4 max-w-2xl text-center text-base opacity-90 sm:mt-6 sm:text-lg">{t.ourClown.intro}</p>
 
+    <p class="mx-auto mt-4 max-w-2xl text-center">{locale === 'ms' ? 'Rekod awam Badut Jim sejak 2011 boleh dirujuk dalam arkib galeri asal.' : 'Badut Jim’s work is publicly documented since 2011 in the original gallery archive.'} <a href={localePath(locale,'/gallery')} class="font-bold underline">{locale === 'ms' ? 'Lihat galeri dan arkib' : 'View gallery and archive'}</a></p>
     <div class="mt-10 space-y-10 sm:mt-14 sm:space-y-14">
       {
         t.ourClown.sections.map((s, i) => (

@@ -93,3 +93,10 @@
 - Hero/gallery fokus Badut Jim dan aktiviti sebenar; jangan paparkan puppet show atau bouncy castle sebagai portfolio servis. Featured gallery statik guna dua foto Jim tanpa wajah kanak-kanak yang boleh dikenal pasti; feed dinamik kekal.
 - Early promo Januari 2027: RM200/RM340/RM300 untuk event 1–31 Januari. `campaign-preview.json` hanya paparan teaser (banner kecil tanpa CTA tambahan), bukan pricing resolver; promo Disember RM200/RM330/RM300 kekal dalam pricing.json hingga rollover Hermes. Grafik Januari hanya dipakai untuk canonical promo yang sepadan harga/tarikh atau sebagai teaser sebelum Januari. Jangan campur harga dua bulan dalam satu promo.
 - Papar satu banner kecil (maks 36rem) di homepage, booking dan package; jangan letak blok banner Disember kedua semasa teaser Januari aktif. Harga/tarikh promosi Disember dalam config dan kad pakej kekal. Price guide kekal mengandungi ringkasan harga pada teks.
+
+## Panduan majlis (Sprint 2, draf untuk semakan owner)
+- Dua artikel BM/EN dalam src/lib/guides.js: checklist hari jadi dan pilihan permainan tadika/sekolah. Sumber fakta servis: FAQ, booking dan pakej sedia ada; cadangan jadual/permainan ialah contoh umum, bukan kisah pelanggan atau aktiviti yang dijanjikan.
+- Byline organisasi badutmurah.my, bukan testimoni atau dakwaan Jim menulis sendiri. Tiada tarikh, lokasi atau pelanggan rekaan.
+- Sembunyikan placeholder testimoni sehingga ada ulasan sebenar dengan izin bagi penerbitan. Jangan import ulasan, foto atau data pelanggan tanpa izin.
+- Galeri kekal dua foto statik yang telah disemak pada Sprint 1; tambah konteks ringkas dan link pakej. Feed dinamik tidak diubah.
+- Owner mengesahkan blog lama clownkl.blogspot.com sebagai milik Jim. Galeri arkib bertarikh 21 April 2011 (https://clownkl.blogspot.com/2011/04/gallery.html), jadi frasa yang digunakan ialah rekod awam sejak 2011, bukan khidmat tanpa henti sejak 2010. Pautan arkib sahaja, tanpa mengimport foto atau data lama. TikTok link rasmi sedia ada; tidak embed video atau dakwa video tertentu.
