@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {stages,year1,playable,pathTo} from '../src/edutainment/catalog.mjs';
 import {activityContent,queueRounds,queueAnswers,bondRounds,bondCorrect,orderCorrect,queueNames} from '../src/edutainment/game-content.mjs';
-test('all eight stages have nine distinct one-word missions, only Years 1–5 previews are linked',()=>{
+test('all eight stages have nine distinct one-word missions, only Years 1–6 previews are linked',()=>{
  assert.equal(stages.length,8);
  assert.equal(stages.flatMap(s=>s.activities).length,72);
  const names=stages.flatMap(s=>s.activities.map(a=>a.name));
@@ -13,12 +13,12 @@ test('all eight stages have nine distinct one-word missions, only Years 1–5 pr
    for(const a of stage.activities){
     assert.match(a.name,/^\p{L}+$/u);
     assert.ok(a.subject.ms&&a.subject.en&&a.topic.ms&&a.topic.en);
-    if(!['year-1','year-2','year-3','year-4','year-5'].includes(stage.id))assert.equal(a.status,'planned');
+    if(!['year-1','year-2','year-3','year-4','year-5','year-6'].includes(stage.id))assert.equal(a.status,'planned');
    }
  }
  assert.equal(year1.activities.length,9);
- assert.equal(playable.filter(a=>a.status==='playable').length,37);
- assert.deepEqual(playable.filter(a=>a.status==='draft').map(a=>a.id),['match','sambung','lengkap','quest','eja','padanan','rangkai','petikan']);
+ assert.equal(playable.filter(a=>a.status==='playable').length,45);
+ assert.deepEqual(playable.filter(a=>a.status==='draft').map(a=>a.id),['match','sambung','lengkap','quest','eja','padanan','rangkai','petikan','jelajah']);
  for(const a of playable){
    assert.ok(activityContent[a.id]?.rounds.length);
    if(a.status==='playable')assert.ok(a.code&&a.source.startsWith('https://'));

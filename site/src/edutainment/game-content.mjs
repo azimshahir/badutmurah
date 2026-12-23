@@ -1,3 +1,4 @@
+import {year6Content} from './year6-content.mjs';
 import {year5Content} from './year5-content.mjs';
 import {year4Content} from './year4-content.mjs';
 import {year3Content} from './year3-content.mjs';
@@ -90,6 +91,7 @@ const jawi=[
 export const activityContent={
  ...year4Content,
  ...year5Content,
+ ...year6Content,
  ...year3Content,
  ...year2Content,
  barisan:{type:'queue',rounds:queueRounds,goal:l('Kenal kedudukan pertama hingga kesepuluh dari arah hadapan barisan.','Identify first to tenth from the front of a line.')},

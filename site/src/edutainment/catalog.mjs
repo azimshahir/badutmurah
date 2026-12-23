@@ -82,7 +82,7 @@ row('Resipi','math','Pecahan','Fractions','🥣','Ubah sukatan resipi.','Adjust 
 row('Sifat','bm','Kata adjektif','Adjectives','💬','Pilih perkataan untuk watak.','Describe a character.',y2std('5.1.3','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-BM-TAHUN-4-SK_LATEST.pdf#page=53',null,'DSKP KSSR')),
 row('Detective','en','Kefahaman','Reading comprehension','🔎','Selesaikan kes detektif.','Solve a detective case.',y2std('3.2.1 / 3.2.2','https://asiemodel.net/wp-content/uploads/2022/08/003_DSKP_KSSR_Semakan_2017_BI_SK_Thn4-print.pdf#page=45',null,'DSKP KSSR')),
 row('Bayang','sci','Cahaya dan bayang','Light and shadow','🌤️','Eksperimen dengan bayang.','Experiment with shadows.',y2std('5.1.2 / 5.1.3','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-SAINS-TAHUN-4-V2.pdf#page=68',null,'DSKP KSSR')),
-row('Tenaga','sci','Sumber tenaga','Energy sources','⚡','Pilih sumber tenaga.','Match energy sources to uses.',y2std('7.1.3 / 7.1.4','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-SAINS-TAHUN-4-V2.pdf#page=73',null,'DSKP KSSR')),
+row('Tenaga','sci','Perubahan bentuk tenaga','Energy transformations','⚡','Susun rantaian perubahan tenaga.','Build energy transformation chains.',y2std('7.1.3 / 7.1.4','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-SEMAKAN-2017-SAINS-TAHUN-4-V2.pdf#page=73',null,'DSKP KSSR')),
 row('Poster','art','Poster','Poster design','🖌️','Reka poster majlis.','Design a party poster.',y2std('2.1.3','https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-Semakan-2017-PSV-Tahun-4.pdf#page=34',null,'DSKP KSSR')),
 row('Rangkai','jawi','Ayat Jawi','Jawi sentences','ن','Bina ayat ringkas.','Build simple sentences.',draft)
 ]),
@@ -98,15 +98,15 @@ row('Motif','art','Reka bentuk','Design','🎨','Cipta motif hiasan.','Design a 
 row('Petikan','jawi','Petikan Jawi','Jawi passages','ك','Fahami petikan pendek.','Interpret a short passage.',draft)
 ]),
 stage('year-6','Tahun 6','Year 6','12','KSSR Semakan 2017','KSSR Revised 2017','🏆',[
-row('Bajet','math','Bajet','Budgeting','🧾','Rancang kos majlis.','Plan the cost of a party.'),
-row('Diskaun','math','Peratus','Percentages','🏷️','Kira harga selepas diskaun.','Calculate discounted prices.'),
-row('Nisbah','math','Nisbah dan kadaran','Ratio and proportion','🥣','Sesuaikan resipi.','Scale a recipe.'),
-row('Statistik','math','Data','Data','📊','Analisis graf kehadiran.','Analyse attendance charts.'),
-row('Berita','bm','Kefahaman dan nilai maklumat','Comprehension and evaluation','🗞️','Siasat berita.','Investigate a news report.'),
-row('Travel','en','Comprehension','Comprehension','🗺️','Selesaikan misi perjalanan.','Solve a travel mission.'),
-row('Lestari','sci','Pemeliharaan alam','Conservation','🌿','Selesaikan masalah alam sekitar.','Solve environmental challenges.'),
-row('Reka','art','Reka cipta','Creative design','🖼️','Reka identiti visual karnival.','Design a carnival’s visual identity.'),
-row('Jelajah','jawi','Teks dan ejaan','Reading and spelling','م','Fahami teks dan ejaan.','Interpret text and spelling.')
+row('Bajet','math','Bajet','Budgeting','🧾','Rancang kos majlis.','Plan the cost of a party.',y2std('3.3.1','https://fliphtml5.com/oyvuw/ukrj/DSKP_KSSR_(Semakan_2017)_Matematik_Thn_6/',null,'DSKP KSSR')),
+row('Diskaun','math','Peratus','Percentages','🏷️','Kira harga selepas diskaun.','Calculate discounted prices.',y2std('3.1.1 / 3.1.2 / 3.3.1','https://fliphtml5.com/oyvuw/ukrj/DSKP_KSSR_(Semakan_2017)_Matematik_Thn_6/',null,'DSKP KSSR')),
+row('Nisbah','math','Nisbah dan kadaran','Ratio and proportion','🥣','Sesuaikan resipi.','Scale a recipe.',y2std('7.3.1','https://fliphtml5.com/oyvuw/ukrj/DSKP_KSSR_(Semakan_2017)_Matematik_Thn_6/',null,'DSKP KSSR')),
+row('Statistik','math','Carta pai','Pie charts','📊','Lengkapkan dan tafsir carta pai.','Complete and interpret pie charts.',y2std('8.1.1','https://fliphtml5.com/oyvuw/ukrj/DSKP_KSSR_(Semakan_2017)_Matematik_Thn_6/',null,'DSKP KSSR')),
+row('Berita','bm','Kefahaman dan nilai maklumat','Comprehension and evaluation','🗞️','Siasat berita.','Investigate a news report.',y2std('2.2.1 / 2.3.1','https://asiemodel.net/wp-content/uploads/2022/08/1.-DSKP-BM-TAHUN-6-SK_isbn.pdf#page=43',null,'DSKP KSSR')),
+row('Travel','en','Comprehension','Comprehension','🗺️','Selesaikan misi perjalanan.','Solve a travel mission.',y2std('3.2.2','https://asiemodel.net/wp-content/uploads/2022/08/2.-DSKP-KSSR-Semakan-2017-Bahasa-Inggeris-Tahun-6-SK_ISBN.pdf#page=45',null,'DSKP KSSR')),
+row('Lestari','sci','Pemeliharaan alam','Conservation','🌿','Selesaikan masalah alam sekitar.','Solve environmental challenges.',y2std('5.1.2 / 5.1.6 / 9.1.5','https://fliphtml5.com/wgzfk/seaz/FLIPBOOK_DSKP_KSSR_Semakan_2017_Sains_Tahun_6/',null,'DSKP KSSR')),
+row('Reka','art','Reka cipta','Creative design','🖼️','Reka identiti visual karnival.','Design a carnival’s visual identity.',y2std('3.2.1 / 3.2.2','https://anyflip.com/gygr/ftit/basic',null,'DSKP KSSR')),
+row('Jelajah','jawi','Teks dan ejaan','Reading and spelling','م','Fahami teks dan ejaan.','Interpret text and spelling.',draft)
 ])
 ];
 export const year1 = stages.find(s=>s.id==='year-1');
@@ -115,7 +115,8 @@ for(const stage of stages)for(const activity of stage.activities){activity.stage
 export const year3=stages.find(s=>s.id==='year-3');
 export const year4=stages.find(s=>s.id==='year-4');
 export const year5=stages.find(s=>s.id==='year-5');
-export const playable = [...year1.activities,...year2.activities,...year3.activities,...year4.activities,...year5.activities];
+export const year6=stages.find(s=>s.id==='year-6');
+export const playable = [...year1.activities,...year2.activities,...year3.activities,...year4.activities,...year5.activities,...year6.activities];
 export const getActivity = id => playable.find(a=>a.id===id);
 export const pathTo = (loc,path='') => (loc==='ms'?'/ms':'')+'/edutainment/'+path;
 export const labels = (loc='ms')=>loc==='ms'?{

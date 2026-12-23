@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {year4,playable} from '../src/edutainment/catalog.mjs';
-import {year4Content,ledgerAnswer,gridMetrics,fractionText,shadowClass} from '../src/edutainment/year4-content.mjs';
-test('nine unique Year 4 worlds and 45 playable reviews, Jawi draft',()=>{
- assert.equal(year4.activities.length,9);assert.equal(playable.length,45);assert.equal(new Set(Object.values(year4Content).map(a=>a.type)).size,9);assert.deepEqual(year4.activities.filter(a=>a.status==='draft').map(a=>a.id),['rangkai']);
+import {year4Content,ledgerAnswer,gridMetrics,fractionText,shadowClass,shadowCorrect} from '../src/edutainment/year4-content.mjs';
+test('nine unique Year 4 worlds and 54 playable reviews, Jawi draft',()=>{
+ assert.equal(year4.activities.length,9);assert.equal(playable.length,54);assert.equal(new Set(Object.values(year4Content).map(a=>a.type)).size,9);assert.deepEqual(year4.activities.filter(a=>a.status==='draft').map(a=>a.id),['rangkai']);
  for(const a of year4.activities){assert.ok(year4Content[a.id].rounds.length>=3);if(a.status==='playable')assert.ok(a.source&&a.code);}
 });
 test('ledger calculations are exact integer sen and all supplied answers match',()=>{
@@ -27,4 +27,17 @@ test('adjective, English case and transformation chain keys uniquely match choic
  for(const r of year4Content.detective.rounds){assert.ok(r.places[r.answer]);assert.ok(r.summary[r.summaryAnswer]);assert.equal(r.story.length,2);}
  for(const r of year4Content.tenaga.rounds)assert.equal(new Set(r.steps.concat(r.extra)).size,r.steps.length+r.extra.length);
  for(const r of year4Content.rangkai.rounds)assert.ok(r.words.length>=3&&r.extra.length>=2);
+});
+
+test('shadow size/opacity missions accept any shape unless the prompt specifies one',()=>{
+ const r=year4Content.bayang.rounds;
+ assert.ok(shadowCorrect(r[0],85,'opaque','square'));
+ assert.ok(shadowCorrect(r[1],10,'opaque','triangle'));
+ assert.ok(shadowCorrect(r[3],45,'transparent','square'));
+ assert.equal(shadowCorrect(r[2],45,'opaque','triangle'),false);
+ assert.ok(shadowCorrect(r[2],45,'opaque','square'));
+ assert.equal(shadowCorrect(r[4],45,'translucent','circle'),false);
+ assert.ok(shadowCorrect(r[4],45,'translucent','square'));
+ assert.equal(shadowCorrect(r[5],85,'opaque','square'),false);
+ assert.ok(shadowCorrect(r[5],85,'opaque','triangle'));
 });
