@@ -1,0 +1,127 @@
+// Dunia Jim content plan. Game names are one word; school subject/topic remain separate.
+// Only verified standards are claimed. Planned and draft entries are explicit.
+const S = {
+  bm:['Bahasa Melayu','Malay'], en:['Bahasa Inggeris','English'], math:['Matematik','Mathematics'],
+  sci:['Sains','Science'], art:['Pendidikan Seni Visual','Visual Arts'], jawi:['Pendidikan Islam (Jawi)','Islamic Education (Jawi)'],
+  world:['Alam dan Manusia','World and People'], social:['Sosioemosi','Social-emotional'],
+  music:['Muzik','Music'], physical:['Perkembangan fizikal','Physical development'],
+  early:['Matematik awal','Early numeracy'], language:['Bahasa','Language'],
+  literacy:['Literasi awal','Early literacy'], discovery:['Sains awal','Early science'], creative:['Seni','Art']
+};
+const row = (name,sub,topicMs,topicEn,icon,descMs,descEn,extra={})=>({
+  id:name.toLowerCase(),name,subject:{ms:S[sub][0],en:S[sub][1]},topic:{ms:topicMs,en:topicEn},icon,
+  description:{ms:descMs,en:descEn},status:'planned',...extra
+});
+const MATH='https://ecentral.my/wp-content/uploads/2026/11/3.-DK-MATEMATIK-TAHUN-1_ISBN.pdf';
+const BM='https://gurubesar.my/wp-content/uploads/2026/11/1.-DK-BAHASA-MELAYU-SK-TAHUN-1_ISBN.pdf';
+const WORLD='https://gurubesar.my/wp-content/uploads/2026/11/4.-DK-ALAM-DAN-MANUSIA-PEMBELAJARAN-BERSEPADU-TAHUN-1_ISBN.pdf';
+const standard=(code,source)=>({status:'playable',code,source});
+const draft={status:'draft'};
+const stage=(id,ms,en,age,schoolMs,schoolEn,emoji,activities)=>({id,label:{ms,en},age,school:{ms:schoolMs,en:schoolEn},emoji,activities});
+export const stages = [
+stage('early','Umur 1–3','Ages 1–3','1–3','Bermain bersama penjaga','Play with a caregiver','🌱',[
+row('Kenali','language','Objek di rumah','Objects at home','🧸','Cari dan sebut nama objek.','Find and name real objects.'),
+row('Bunyi','language','Bunyi haiwan','Animal sounds','🐱','Tiru bunyi haiwan bersama penjaga.','Copy animal sounds together.'),
+row('Saiz','early','Besar dan kecil','Big and small','📦','Bandingkan mainan sebenar.','Compare real toys.'),
+row('Kira','early','Nombor 1–3','Numbers 1–3','🔢','Kira objek besar yang selamat.','Count large, safe objects.'),
+row('Tubuh','physical','Anggota badan','Body parts','👋','Gerak dan kenal anggota badan.','Move and identify body parts.'),
+row('Rentak','music','Rentak','Rhythm','🎵','Tepuk ikut rentak pendek.','Clap a short rhythm.'),
+row('Warna','creative','Warna sekitar','Everyday colours','🎨','Cari warna di rumah.','Find colours around the home.'),
+row('Emosi','social','Mimik muka','Feelings','😊','Tiru dan namakan emosi.','Copy and name facial expressions.'),
+row('Cerita','literacy','Bercerita','Storytelling','📚','Baca atau cerita bersama penjaga.','Read or tell a story together.')
+]),
+stage('preschool','Prasekolah','Preschool','4–6','Kurikulum Prasekolah 2026','Preschool curriculum 2026','🧩',[
+row('Bakul','early','Nombor','Numbers','🍎','Kira buah dalam bakul.','Count fruit in a basket.'),
+row('Blok','early','Bentuk geometri','Shapes','🔺','Bina rumah dengan blok.','Build a house with shape blocks.'),
+row('Abjad','bm','Huruf','Letters','🔤','Susun kereta api abjad.','Build an alphabet train.'),
+row('Cantum','bm','Suku kata','Syllables','🧱','Cantum suku kata menjadi perkataan.','Join syllables to make words.'),
+row('Finder','en','Kosa kata','Vocabulary','🔎','Cari objek ikut arahan.','Find objects by their clues.'),
+row('Kebun','discovery','Haiwan dan tumbuhan','Animals and plants','🌼','Jaga kebun Jim.','Look after Jim’s garden.'),
+row('Corak','creative','Warna dan corak','Colour and pattern','🎨','Hias belon dengan corak.','Decorate balloons with patterns.'),
+row('Alif','jawi','Huruf asas','Basic letters','ا','Padankan huruf Jawi.','Match Jawi letters.'),
+row('Sahabat','social','Amalan baik','Kind habits','💛','Pilih cara membantu kawan.','Choose ways to help friends.')
+]),
+stage('year-1','Tahun 1','Year 1','7','KP2027','2027 school curriculum','🎈',[
+row('Barisan','math','Nombor ordinal','Ordinal numbers','🎪','Bantu Jim susun barisan; kira kedudukan hingga kesepuluh.','Help Jim guide the queue; count positions up to tenth.',standard('1.1.4',MATH+'#page=43')),
+row('Cukup','math','Pasangan nombor','Number bonds','🍎','Lengkapkan mesin pesanan buah dengan pasangan nombor.','Complete fruit orders by building number bonds.',standard('1.2.1',MATH+'#page=43')),
+row('Syiling','math','Kenal wang','Recognising money','🪙','Cari kad denominasi wang yang diminta.','Find the requested money denomination.',standard('3.1.1',MATH+'#page=79')),
+row('Suku','bm','Suku kata','Syllables','🧱','Cantum suku kata untuk bina perkataan.','Combine Malay syllables to make words.',standard('4.2.1',BM+'#page=56')),
+row('Ayat','bm','Bina ayat','Building sentences','📝','Susun blok perkataan menjadi ayat betul.','Arrange Malay word blocks into sentences.',standard('4.2.2',BM+'#page=56')),
+row('Match','en','Nombor dan kosa kata','Numbers and vocabulary','🔎','Cari objek dan bilangan yang sepadan dengan arahan English.','Match objects and quantities to English instructions.',draft),
+row('Kad','world','Seni: Diri saya dan keluarga','Art: Self and family','💌','Cipta kad digital untuk menghargai ahli keluarga.','Create a digital greeting card for a family member.',standard('1.1.15',WORLD+'#page=33')),
+row('Alam','world','Alam hidup dan keperluan asas','Living things and basic needs','🌳','Siasat benda hidup dan cara menjaganya.','Discover living things and how to care for them.',standard('4.1.1–4.1.3',WORLD+'#page=54')),
+row('Sambung','jawi','Bentuk sambungan huruf','Joining letter shapes','ب','Kenal huruf Jawi dalam bentuk bersambung.','Recognise Jawi letters in their joined forms.',draft)
+]),
+stage('year-2','Tahun 2','Year 2','8','KSSR Semakan 2017','KSSR Revised 2017','🚀',[
+row('Ribuan','math','Nilai tempat','Place value','🧮','Bina nombor dengan blok nilai tempat.','Build numbers with place-value blocks.'),
+row('Pesanan','math','Tambah dan tolak','Add and subtract','🛍️','Selesaikan pesanan di kedai.','Complete orders at the shop.'),
+row('Juruwang','math','Wang dan baki','Money and change','💵','Kira baki sebagai juruwang.','Calculate change at the till.'),
+row('Jam','math','Masa','Time','⏰','Susun jadual harian.','Build a daily schedule.'),
+row('Lengkap','bm','Tatabahasa','Grammar','📝','Lengkapkan ayat.','Complete a Malay sentence.'),
+row('Quest','en','Reading','Reading','📖','Cari petunjuk dalam cerita.','Find clues in a story.'),
+row('Haiwan','sci','Haiwan dan pembiakan','Animals and reproduction','🐣','Padankan haiwan dengan cara membiak.','Match animals to their reproduction.'),
+row('Wau','art','Corak berulang','Repeating patterns','🪁','Cipta corak wau.','Design repeating kite patterns.'),
+row('Eja','jawi','Perkataan Jawi','Jawi words','ج','Susun huruf jadi perkataan.','Arrange letters into words.')
+]),
+stage('year-3','Tahun 3','Year 3','9','KSSR Semakan 2017','KSSR Revised 2017','🍕',[
+row('Kilang','math','Darab dan bahagi','Multiply and divide','🎈','Isi tempahan belon.','Fill balloon orders.'),
+row('Pizza','math','Pecahan','Fractions','🍕','Bahagi pizza sama rata.','Share pizzas equally.'),
+row('Tempoh','math','Tempoh masa','Elapsed time','🕓','Susun aktiviti majlis.','Schedule party activities.'),
+row('Runcit','math','Operasi wang','Money operations','🛒','Selesaikan transaksi.','Complete shop transactions.'),
+row('Petunjuk','bm','Kefahaman','Comprehension','🔍','Cari petunjuk cerita.','Find clues in Malay stories.'),
+row('Builder','en','Bina ayat','Sentence building','🧩','Susun perkataan.','Arrange English words.'),
+row('Apung','sci','Ketumpatan','Density','⛵','Ramal objek timbul atau tenggelam.','Predict whether objects float.'),
+row('Kolaj','art','Bentuk dan tekstur','Shape and texture','🖼️','Bina kolaj pelbagai bentuk.','Make a collage from shapes.'),
+row('Padanan','jawi','Ayat mudah','Simple sentences','ب','Padankan ayat dan maksud.','Match sentences to meanings.')
+]),
+stage('year-4','Tahun 4','Year 4','10','KSSR Semakan 2017','KSSR Revised 2017','🏗️',[
+row('Pasar','math','Perpuluhan dan wang','Decimals and money','🛍️','Urus jualan pasar Jim.','Manage sales at Jim’s market.'),
+row('Arkitek','math','Perimeter dan luas','Perimeter and area','📐','Bina pelan ruang pesta.','Design a party floor plan.'),
+row('Resipi','math','Pecahan','Fractions','🥣','Ubah sukatan resipi.','Adjust recipe quantities.'),
+row('Sifat','bm','Kata adjektif','Adjectives','💬','Pilih perkataan untuk watak.','Describe a character.'),
+row('Detective','en','Kefahaman','Reading comprehension','🔎','Selesaikan kes detektif.','Solve a detective case.'),
+row('Bayang','sci','Cahaya dan bayang','Light and shadow','🌤️','Eksperimen dengan bayang.','Experiment with shadows.'),
+row('Tenaga','sci','Sumber tenaga','Energy sources','⚡','Pilih sumber tenaga.','Match energy sources to uses.'),
+row('Poster','art','Poster','Poster design','🖌️','Reka poster majlis.','Design a party poster.'),
+row('Rangkai','jawi','Ayat Jawi','Jawi sentences','ن','Bina ayat ringkas.','Build simple sentences.')
+]),
+stage('year-5','Tahun 5','Year 5','11','KSSR Semakan 2017','KSSR Revised 2017','🎡',[
+row('Karnival','math','Operasi wang','Money operations','🎡','Urus bajet karnival.','Manage a carnival budget.'),
+row('Graf','math','Data','Data','📊','Bina graf tiket.','Chart ticket sales.'),
+row('Sukatan','math','Ukuran, jisim dan isipadu','Length, mass and volume','📏','Pilih sukatan untuk misi.','Choose measurements for a mission.'),
+row('Bahagi','math','Pecahan','Fractions','🍰','Bahagi bahan mengikut kuantiti.','Divide ingredients into quantities.'),
+row('Reporter','bm','Ringkasan','Summary','📰','Cari isi penting.','Find key points.'),
+row('Escape','en','Arahan','Instructions','🔑','Selesaikan misi berasaskan arahan.','Follow instructions to solve a puzzle.'),
+row('Litar','sci','Elektrik','Electricity','💡','Bina litar digital selamat.','Build safe virtual circuits.'),
+row('Motif','art','Reka bentuk','Design','🎨','Cipta motif hiasan.','Design a decorative motif.'),
+row('Petikan','jawi','Petikan Jawi','Jawi passages','ك','Fahami petikan pendek.','Interpret a short passage.')
+]),
+stage('year-6','Tahun 6','Year 6','12','KSSR Semakan 2017','KSSR Revised 2017','🏆',[
+row('Bajet','math','Bajet','Budgeting','🧾','Rancang kos majlis.','Plan the cost of a party.'),
+row('Diskaun','math','Peratus','Percentages','🏷️','Kira harga selepas diskaun.','Calculate discounted prices.'),
+row('Nisbah','math','Nisbah dan kadaran','Ratio and proportion','🥣','Sesuaikan resipi.','Scale a recipe.'),
+row('Statistik','math','Data','Data','📊','Analisis graf kehadiran.','Analyse attendance charts.'),
+row('Berita','bm','Kefahaman dan nilai maklumat','Comprehension and evaluation','🗞️','Siasat berita.','Investigate a news report.'),
+row('Travel','en','Comprehension','Comprehension','🗺️','Selesaikan misi perjalanan.','Solve a travel mission.'),
+row('Lestari','sci','Pemeliharaan alam','Conservation','🌿','Selesaikan masalah alam sekitar.','Solve environmental challenges.'),
+row('Reka','art','Reka cipta','Creative design','🖼️','Reka identiti visual karnival.','Design a carnival’s visual identity.'),
+row('Jelajah','jawi','Teks dan ejaan','Reading and spelling','م','Fahami teks dan ejaan.','Interpret text and spelling.')
+])
+];
+export const year1 = stages.find(s=>s.id==='year-1');
+export const playable = year1.activities;
+export const getActivity = id => playable.find(a=>a.id===id);
+export const pathTo = (loc,path='') => (loc==='ms'?'/ms':'')+'/edutainment/'+path;
+export const labels = (loc='ms')=>loc==='ms'?{
+  hub:'Edutainment',title:'Belajar sambil mengembara',lead:'Lapan dunia, 72 aktiviti dirancang. Pilih tahun sekolah, subjek dan misi. Setiap cabaran ada petunjuk dan peluang cuba lagi.',
+  site:'Laman Badutmurah.my',language:'EN',year:'Pilih tahap',planned:'Dalam perancangan',draft:'Pratonton latihan',ready:'Boleh main',play:'Main sekarang',
+  caregiver:'Aktiviti bersama penjaga. Bukan permainan skrin; buat di dunia sebenar.',school:'Sumber kurikulum',all:'Semua subjek',preview:'Pratonton Tahun 1',mission:'Misi',status:'Status',
+  safe:'Tiada akaun, iklan atau pengumpulan data.',back:'Kembali ke permainan',nojs:'Hidupkan JavaScript untuk bermain. Katalog masih boleh dibaca tanpa JavaScript.',
+  draftNote:'Pratonton latihan; padanan kod KP2027 belum disahkan. Bukan kandungan rasmi KPM.',plannedNote:'Aktiviti lain ialah cadangan skop; kod pembelajaran akan disemak sebelum diterbitkan.'
+}:{
+  hub:'Edutainment',title:'Learn through an adventure',lead:'Eight worlds, 72 planned activities. Choose your school year, subject and mission. Every challenge includes hints and another chance.',
+  site:'Badutmurah.my website',language:'BM',year:'Choose a stage',planned:'Planned',draft:'Practice preview',ready:'Play now',play:'Play now',
+  caregiver:'Caregiver activities. Not screen games; play in the real world.',school:'Curriculum source',all:'All subjects',preview:'Year 1 preview',mission:'Mission',status:'Status',
+  safe:'No accounts, ads or data collection.',back:'Back to games',nojs:'Enable JavaScript to play. You can still read the catalogue without JavaScript.',
+  draftNote:'Practice preview; KP2027 standard mapping is not confirmed. Not official KPM content.',plannedNote:'Other activities are planned; learning standards will be checked before publication.'
+};

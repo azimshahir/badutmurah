@@ -1,0 +1,51 @@
+---
+import EdutainmentLayout from '../layouts/EdutainmentLayout.astro';
+import {labels,pathTo} from '../edutainment/catalog.mjs';
+import {getContent} from '../edutainment/game-content.mjs';
+const {locale='ms',activity}=Astro.props;
+const t=labels(locale), content=getContent(activity.id);
+const ms=locale==='ms';
+---
+<EdutainmentLayout locale={locale} game={activity.id} title={activity.name+' · '+activity.subject[locale]} description={activity.description[locale]} noindex={true}>
+  <main id="main" class="dj-wrap game-shell" data-game={activity.id} data-locale={locale}>
+    <div class="game-intro">
+      <div>
+        <div class="game-breadcrumb">{ms?'Tahun 1':'Year 1'} <span aria-hidden="true">›</span> {activity.subject[locale]} <span aria-hidden="true">›</span> {activity.topic[locale]}</div>
+        <h1>{activity.name}<span class="hero-dot">.</span></h1>
+        <p>{content.goal[locale]}</p>
+        <span class:list={['chip',activity.status==='draft'?'draft-chip':'live-chip']}>{activity.status==='draft'?t.draft:('KP2027 · '+activity.code)}</span>
+      </div>
+      <div class="game-title-icon" aria-hidden="true">{activity.icon}<span>✦</span></div>
+    </div>
+    {activity.status==='draft' && <p class="caregiver-notice">{t.draftNote}</p>}
+    <div class="mission-runtime">
+      <section class="game-stage">
+        <div class="play-top">
+          <div class="round-progress"><span class="eyebrow">{ms?'PETA MISI':'MISSION MAP'}</span><span id="round-label" class="round-label">{ms?'Bersedia':'Get ready'}</span><progress id="game-progress" aria-labelledby="round-label" max={content.rounds.length} value="0"></progress></div>
+          <ol id="milestones" class="milestones" aria-label={ms?'Tahap kemajuan':'Progress stages'}></ol>
+        </div>
+        <div id="prompt" class="question-box"><div class="question-glow"><span aria-hidden="true">✶</span><div><p class="eyebrow">{t.mission}</p><h2>{ms?'Bersedia untuk bermain?':'Ready to play?'}</h2></div></div></div>
+        <div id="game-board" class="game-board">
+          <noscript><p>{t.nojs}</p><p><a href={pathTo(locale)}>{t.back}</a></p></noscript>
+        </div>
+        <div id="game-feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div id="game-actions" class="game-actions">
+          <button type="button" id="hint-button" class="dj-btn hint-button"><span aria-hidden="true">💡</span>{ms?'Petunjuk':'Hint'}</button>
+          <button type="button" id="check-button" class="dj-btn primary" disabled>{ms?'Semak':'Check'} <span aria-hidden="true">→</span></button>
+          <button type="button" id="next-button" class="dj-btn primary" hidden>{ms?'Teruskan':'Continue'} <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <aside class="game-side">
+        <div class="coach-card"><div class="coach-avatar" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="51" r="39" fill="#fff2c8"/><path d="M24 80Q50 57 76 80V90H24Z" fill="#f48db8" stroke="#263557" stroke-width="3"/><circle cx="50" cy="48" r="27" fill="#ffdea8" stroke="#263557" stroke-width="3"/><path d="M24 48Q7 34 23 25Q17 9 35 12Q46 0 58 13Q78 6 80 26Q94 37 77 48L71 35Q61 43 50 29Q41 42 30 35Z" fill="#f275a5" stroke="#263557" stroke-width="3"/><circle cx="39" cy="48" r="2.7" fill="#263557"/><circle cx="61" cy="48" r="2.7" fill="#263557"/><circle cx="50" cy="56" r="6" fill="#ef5276"/><path d="M40 64q10 11 20 0" fill="none" stroke="#263557" stroke-width="2.5" stroke-linecap="round"/><path d="M50 78l-13-5v12l13-5 13 5V73z" fill="#8b80ea" stroke="#263557" stroke-width="2"/></svg>
+        </div><h3>{ms?'Jim bersama kamu':'Jim is here with you'}</h3><p>{ms?'Tak perlu berlumba. Cuba, fikir, dan semak. Petunjuk sentiasa ada!':'No rush. Try, think, and check. Hints are always available!'}</p></div>
+        <div class="side-notes"><h3>{ms?'Cara bermain':'How to play'}</h3><ul><li>{ms?'Gunakan klik, sentuh atau papan kekunci.':'Click, tap or use your keyboard.'}</li><li>{ms?'Semak jawapan; jika belum tepat, cuba lagi.':'Check your answer and try again if needed.'}</li><li>{ms?'Kemajuan hanya untuk sesi ini.':'Progress stays in this session only.'}</li></ul></div>
+        <details class="curriculum-details"><summary>{ms?'Untuk ibu bapa & guru':'For parents & teachers'}</summary><p>{content.goal[locale]}</p>{activity.source?<p><a href={activity.source} target="_blank" rel="noopener noreferrer">{ms?'Rujukan dokumen kurikulum':'Curriculum document reference'} ↗</a></p>:<p>{t.draftNote}</p>}<p>{ms?'Pratonton bebas; tidak diterbitkan atau diperakui KPM.':'Independent preview; not published or endorsed by KPM.'}</p></details>
+      </aside>
+    </div>
+    <a class="text-back" href={pathTo(locale)}>← {t.back}</a>
+  </main>
+  <script>
+    import '../edutainment/game-ui.mjs';
+  </script>
+</EdutainmentLayout>

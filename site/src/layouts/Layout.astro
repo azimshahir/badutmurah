@@ -4,7 +4,7 @@ import '../styles/global.css';
 import Balloons from '../components/Balloons.astro';
 import { altLocalePath } from '../i18n/index.js';
 
-const { locale = 'en', title, description, pathname = '/', noindex = false, structuredData = null } = Astro.props;
+const { locale = 'en', title, description, pathname = '/', noindex = false, structuredData = null, localFonts = false } = Astro.props;
 const site = 'https://badutmurah.my';
 const canonicalPath = pathname.endsWith('/') ? pathname : pathname + '/';
 const altPath = altLocalePath(locale, canonicalPath);
@@ -38,12 +38,15 @@ const msUrl = site + (locale === 'ms' ? canonicalPath : altPath);
     <meta property="og:locale" content={locale === 'ms' ? 'ms_MY' : 'en_MY'} />
     <meta name="twitter:card" content="summary_large_image" />
 
+    {!localFonts && <>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Baloo+2:wght@800&display=swap"
     />
+    </>}
+    {localFonts && <link rel="stylesheet" href="/fonts/edutainment-fonts.css" />}
   </head>
   <body>
     <Balloons />

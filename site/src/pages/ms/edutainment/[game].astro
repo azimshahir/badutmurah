@@ -1,0 +1,7 @@
+---
+import GamePage from '../../../components/DuniaJimGame.astro';
+import {playable} from '../../../edutainment/catalog.mjs';
+export function getStaticPaths(){return playable.map(activity=>({params:{game:activity.id},props:{activity}}));}
+const {activity}=Astro.props;
+---
+<GamePage locale="ms" activity={activity}/>

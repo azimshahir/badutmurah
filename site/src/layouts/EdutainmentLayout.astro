@@ -1,0 +1,40 @@
+---
+import '../styles/edutainment.css';
+import Wordmark from '../components/Wordmark.astro';
+import {pathTo,labels} from '../edutainment/catalog.mjs';
+const {locale='ms',game='',title='',description='',noindex=false}=Astro.props;
+const t=labels(locale);
+const alt=locale==='ms'?'en':'ms';
+const root='https://badutmurah.my';
+const path=pathTo(locale,game ? game+'/' : '');
+const altPath=pathTo(alt,game ? game+'/' : '');
+---
+<!doctype html>
+<html lang={locale==='ms'?'ms':'en'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{title || t.hub} | Badutmurah.my</title>
+  {noindex && <meta name="robots" content="noindex,nofollow" />}
+  <link rel="canonical" href={root+path}/>
+  <link rel="alternate" hreflang={locale==='ms'?'en':'ms'} href={root+altPath}/>
+  <link rel="alternate" hreflang={locale==='ms'?'ms':'en'} href={root+path}/>
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/fonts/edutainment-fonts.css" />
+</head>
+<body class:list={['dunia-jim',game?'game-body':'hub-body']}>
+  <a class="skip-link" href="#main">{locale==='ms'?'Terus ke kandungan':'Skip to content'}</a>
+  <header class="dj-header">
+    <div class="dj-header-inner">
+      <a class="dj-brand" href={pathTo(locale)} aria-label={t.hub}><img src="/images/logo-mascot.png" width="40" height="32" alt="" /> <Wordmark class="edu-wordmark" /></a>
+      <nav aria-label={locale==='ms'?'Navigasi':'Navigation'} class="dj-nav">
+        {game ? <a class="quiet-link" href={pathTo(locale)}><span aria-hidden="true">←</span> {t.back}</a> : <a class="quiet-link" href={locale==='ms'?'/ms/':'/'}>{t.site}</a>}
+        <a class="locale-link" href={altPath} lang={alt}>{t.language}<span aria-hidden="true"> ↔</span></a>
+      </nav>
+    </div>
+  </header>
+  <slot />
+  <footer class="dj-foot"><span aria-hidden="true">✦</span> {t.safe} <span aria-hidden="true">✦</span></footer>
+</body>
+</html>
