@@ -1,0 +1,18 @@
+---
+import EdutainmentLayout from '../layouts/EdutainmentLayout.astro';
+import {pathTo} from '../edutainment/catalog.mjs';
+import '../styles/fun-zone.css';
+import '../styles/fun-twist.css';
+import '../styles/fun-booth.css';
+import '../styles/fun-stage.css';
+const {locale='ms',activity}=Astro.props;
+const ms=locale==='ms';
+---
+<EdutainmentLayout locale={locale} game={activity.id} title={activity.name+' · Fun Zone'} description={activity.description[locale]} noindex={true}>
+  <main id="main" class="dj-wrap fun-shell" data-fun={activity.id} data-locale={locale}>
+    <div class="game-intro"><div><div class="game-breadcrumb">Edutainment › Fun Zone › {activity.label[locale]}</div><h1>{activity.name}<span class="hero-dot">.</span></h1><p>{activity.description[locale]}</p><span class="chip live-chip">{ms?'Fun Zone · Pratonton':'Fun Zone · Preview'}</span></div><div class="game-title-icon" aria-hidden="true">{activity.icon}<span>✦</span></div></div>
+    <section class="fun-workspace" id="fun-workspace" aria-label={activity.name}><noscript><p>{ms?'Hidupkan JavaScript untuk bermain.':'Enable JavaScript to play.'}</p></noscript></section>
+    <a class="text-back" href={pathTo(locale)}>← {ms?'Kembali ke Edutainment':'Back to Edutainment'}</a>
+  </main>
+  <script>import '../edutainment/fun-ui.mjs';</script>
+</EdutainmentLayout>

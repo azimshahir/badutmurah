@@ -4,6 +4,8 @@ import Navbar from './Navbar.astro';
 import Footer from './Footer.astro';
 import {getT,localePath} from '../i18n/index.js';
 import '../styles/edutainment.css';
+import '../styles/fun-zone.css';
+import {funActivities} from '../edutainment/fun-catalog.mjs';
 import {stages,labels,pathTo} from '../edutainment/catalog.mjs';
 const {locale='en'}=Astro.props;
 const t=labels(locale);
@@ -16,6 +18,7 @@ const pathname=localePath(locale,'/edutainment');
   <Navbar locale={locale} pathname={pathname} />
   <main id="main" class="edu-hub mx-auto max-w-[900px] px-4 py-8 sm:px-5 sm:py-10">
     <h1 class="squiggle mx-auto w-fit text-center text-3xl font-bold sm:text-4xl md:text-5xl">{siteT.edutainment.heading}</h1>
+    <div class="fun-jump"><a href="#fun-zone" class="quiet-link">🎉 Fun Zone ↓</a></div>
     <section id="missions" class="mission-catalog" aria-label={t.year}>
       <div class="section-heading"><h2>{t.year}</h2></div>
       <div class="stage-selector" role="group" aria-label={t.year}>
@@ -46,6 +49,7 @@ const pathname=localePath(locale,'/edutainment');
           })}
         </div>
       </section>)}
+      <section id="fun-zone" class="fun-hub" aria-label="Fun Zone"><div class="fun-hub-heading"><span class="chip live-chip">✦ Fun Zone</span><h2>{ms?'Jom berseronok!':'Let’s have fun!'}</h2><p>{ms?'Lima pengalaman hiburan berasingan daripada aktiviti kurikulum sekolah.':'Five entertainment experiences, separate from the school curriculum activities.'}</p></div><div class="fun-grid">{funActivities.map((a,i)=><article class:list={['fun-card','fun-swatch-'+i]}><span class="fun-card-icon" aria-hidden="true">{a.icon}</span><div><h3>{a.name}</h3><p class="fun-card-label">{a.label[locale]}</p><p>{a.description[locale]}</p></div><a class="dj-btn fun-cta" href={pathTo(locale,a.id+'/')} aria-label={(ms?'Buka ':'Open ')+a.name}>{ms?'Buka':'Open'} →</a></article>)}</div></section>
       <aside class="curriculum-note"><h3>{ms?'Kurikulum dengan cara bermain':'Curriculum through play'}</h3><p>{t.plannedNote} {t.draftNote}</p><a href="https://www.moe.gov.my/dokumen-kurikulum-persekolahan-2027" target="_blank" rel="noreferrer noopener">{ms?'Dokumen KPM':'KPM curriculum documents'} ↗</a> · <a href="https://www.moe.gov.my/storage/files/shares/pekeliling_dan_garis_panduan/2026/SPI%20KPM%20Bilangan%201%20Tahun%202026%20Pelaksanaan%20Kurikulum%20Prasekolah%202026%20Dan%20Kurikulum%20Prasekolah%202026%20-%20Pendidikan%20Khas.pdf" target="_blank" rel="noreferrer noopener">{ms?'Kurikulum Prasekolah 2026':'Preschool Curriculum 2026'} ↗</a></aside>
       <noscript><p>{t.nojs}</p></noscript>
     </section>
