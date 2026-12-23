@@ -39,7 +39,15 @@ test('static galleries include captioned existing photos and all four new sitema
  const sitemap=read('public/sitemap.xml');
  for(const prefix of ['','ms/']){
   const gallery=read('dist/'+prefix+'gallery/index.html');
-  assert.equal((gallery.match(/<figcaption/g)||[]).length,3);
+  assert.equal((gallery.match(/<figcaption/g)||[]).length,2);
+  assert.ok(gallery.includes('/images/gallery-4.webp'));
+  assert.ok(gallery.includes('/images/gallery-5.webp'));
+  assert.ok(!gallery.includes('/images/gallery-1.webp'));
+  const homepage=read('dist/'+prefix+'index.html');
+  assert.ok(homepage.includes('/images/gallery-4.webp'));
+  assert.ok(homepage.includes('/images/gallery-5.webp'));
+  for(const image of ['gallery-6.webp','gallery-7.webp']) assert.ok(!homepage.includes(image));
+  assert.doesNotMatch(homepage,/Bouncing castle at a birthday party|Kids watching a puppet show/);
   for(const route of ['gallery/','price-guide/']) assert.ok(sitemap.includes('<loc>https://badutmurah.my/'+prefix+route+'</loc>'));
   assert.match(gallery,/id="gallery-root"/);
  }

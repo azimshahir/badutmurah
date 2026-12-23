@@ -90,3 +90,4 @@
 - Harga biasa dan promosi daripada pricing.json; promosi untuk tarikh event yang layak sahaja.
 - Public travel copy disahkan owner pada 22 Dis 2026. Zon dan caj dalam bahagian travel di pricing.json (VPS promo sync mengekalkan bahagian ini); src/lib/travel.js render copy BM/EN daripada zon tersebut. Caj sebenar setiap booking kekal owner-confirmed; jangan auto-price alamat atau mengubah billing.
 - Tiada magic show, puppet show, face painting atau mascot; jangan imply servis melalui foto.
+- Hero/gallery fokus Badut Jim dan aktiviti sebenar; jangan paparkan puppet show atau bouncy castle sebagai portfolio servis. Featured gallery statik guna dua foto Jim tanpa wajah kanak-kanak yang boleh dikenal pasti; feed dinamik kekal.

@@ -19,9 +19,8 @@ const pathname = localePath(locale, '/gallery');
 
     <section aria-labelledby="featured-heading" class="mt-10">
       <h2 id="featured-heading" class="text-center text-2xl font-bold">{locale === 'ms' ? 'Detik bersama Badut Jim' : 'Moments with Badut Jim'}</h2>
-      <div class="mt-5 grid gap-4 sm:grid-cols-3">
+      <div class="mx-auto mt-5 grid max-w-3xl gap-4 sm:grid-cols-2">
         {[
-          { src: '/images/gallery-1.webp', ms: 'Badut Jim membuat belon di sebuah majlis.', en: 'Badut Jim balloon twisting at an event.' },
           { src: '/images/gallery-4.webp', ms: 'Badut Jim dalam kostum badut.', en: 'Badut Jim in clown costume.' },
           { src: '/images/gallery-5.webp', ms: 'Badut Jim bersama belon di sebuah majlis.', en: 'Badut Jim with balloons at an event.' },
         ].map(photo => (
