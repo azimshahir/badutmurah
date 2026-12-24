@@ -1,0 +1,13 @@
+---
+const {locale='ms',hub=false}=Astro.props;const ms=locale==='ms';
+---
+<div class:list={['game-sound','edu-music-player',hub?'edu-music-hub':'']} data-sound="off" data-locale={locale} aria-label={ms?'Player muzik Edutainment':'Edutainment music player'}>
+  <div class="music-title"><span aria-hidden="true">♫</span><span>{ms?'Muzik':'Music'}</span></div>
+  <button type="button" id="game-track-prev" class="music-skip" aria-label={ms?'Lagu sebelumnya':'Previous track'} title={ms?'Sebelumnya':'Previous'}>◀◀</button>
+  <button type="button" id="game-sound-toggle" aria-pressed="false" aria-label={ms?'Mainkan muzik':'Play music'}>▶</button>
+  <button type="button" id="game-track-next" class="music-skip" aria-label={ms?'Lagu seterusnya':'Next track'} title={ms?'Seterusnya':'Next'}>▶▶</button>
+  <select id="game-track" aria-label={ms?'Pilih muzik':'Select track'}>
+    <option value="0">{ms?'Ceria · Santai':'Cheerful · Relaxed'}</option><option value="1">{ms?'Ceria · Tenang':'Cheerful · Gentle'}</option><option value="2">{ms?'Ceria · Original':'Cheerful · Original'}</option><option value="3">{ms?'Ceria · Rancak':'Cheerful · Upbeat'}</option><option value="4">{ms?'Ceria · Pantas':'Cheerful · Fast'}</option>
+  </select>
+  <label for="game-volume" class="music-vol-label" aria-label={ms?'Volum':'Volume'}>🔊</label><input id="game-volume" aria-label={ms?'Volum muzik':'Music volume'} type="range" min="0" max="100" value="80" step="5" /><span id="music-volume-value">80%</span><span id="game-sound-state" role="status">{ms?'Muzik sedia':'Music ready'}</span>
+</div>

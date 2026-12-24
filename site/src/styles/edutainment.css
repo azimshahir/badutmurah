@@ -382,3 +382,19 @@ body.dunia-jim{font-family:"Quicksand",sans-serif;background-color:var(--dj-crea
 /* Represent the requested geometric shapes, rather than rectangular placeholders. */
 .house-target.triangle{clip-path:polygon(50% 0,100% 100%,0 100%);border:0;background:#adcbe1}.house-target.triangle>span{margin-top:18px}.house-target.triangle .house-piece{padding-top:14px}.house-target.circle{border-radius:50%;overflow:hidden}.house-1{left:41px;width:136px;height:136px}.house-target.circle .house-piece{border-radius:50%}
 @media(max-width:600px){.house-1{left:34px;width:136px;height:136px}}
+.edu-hub .mission-card.is-complete{background:#e6f8eb;border:2px solid #78ce96;box-shadow:0 4px 11px #2b98602a}
+.edu-hub .mission-card.is-complete .card-cta{background:linear-gradient(135deg,#59bc76,#32945b);box-shadow:0 4px 9px #32945b38}
+.edu-hub .completion-chip{background:#c8f2d2;color:#175e3c;border:1px solid #6ac084;border-radius:999px;font-weight:800}
+.edu-hub .completion-chip[hidden]{display:none!important}
+.edu-hub .fun-jump{display:none}
+.edu-hub .mission-catalog{padding-top:18px}
+.edu-music-player{min-height:48px;gap:7px;background:#fffdf8;padding:7px 12px;border-bottom:1px solid #f1e2d4;flex-wrap:wrap;position:relative}
+.edu-music-player .music-title{display:flex;align-items:center;gap:4px;color:#9a3e61;font-size:.76rem;font-weight:850;white-space:nowrap}
+.edu-music-player button{min-width:35px;min-height:35px;padding:5px 8px;font-size:.75rem;line-height:1}
+.edu-music-player .music-skip{font-size:.65rem}.edu-music-player #game-sound-toggle{font-size:1rem;min-width:36px}
+.edu-music-player select{max-width:170px;min-height:34px;border:1px solid #efd4dc;border-radius:999px;padding:5px 9px;color:#654158;background:#fff8fb;font:inherit;max-width:44vw;font-size:.72rem;font-weight:800}
+.edu-music-player input{width:85px;min-height:28px}
+.edu-music-player #music-volume-value{font-size:.72rem;min-width:28px}
+.edu-music-hub{position:sticky;top:64px;z-index:35;margin:auto}
+.dunia-jim:not(:has(.caregiver-card-page)) .dj-header{position:sticky;top:0;z-index:20}
+@media(max-width:720px){.edu-music-hub{top:47px}.edu-music-player{gap:5px;padding:6px 7px}.edu-music-player .music-title span:last-child{display:none}.edu-music-player select{max-width:115px;padding:5px 6px;font-size:.65rem}.edu-music-player button{min-width:29px;padding:4px 6px;min-height:32px}.edu-music-player #game-sound-toggle{min-width:32px}.edu-music-player input{width:65px}.edu-music-player #game-sound-state{display:none}.edu-music-player #music-volume-value{font-size:.62rem;min-width:23px}}

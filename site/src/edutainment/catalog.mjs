@@ -123,14 +123,14 @@ export const getActivity = id => playable.find(a=>a.id===id);
 export const pathTo = (loc,path='') => (loc==='ms'?'/ms':'')+'/edutainment/'+path;
 export const labels = (loc='ms')=>loc==='ms'?{
   hub:'Edutainment',title:'Belajar sambil mengembara',lead:'Lapan dunia, 72 aktiviti, termasuk sembilan kad penjaga tanpa skrin. Pilih tahun sekolah, subjek dan misi. Setiap cabaran ada petunjuk dan peluang cuba lagi.',
-  site:'Laman Badutmurah.my',language:'EN',year:'Pilih tahap',planned:'Dalam perancangan',draft:'Pratonton latihan',ready:'Boleh main',play:'Main sekarang',
-  caregiver:'Aktiviti bersama penjaga. Bukan permainan skrin; buat di dunia sebenar.',school:'Sumber kurikulum',all:'Semua subjek',preview:'Pratonton Tahun 1',mission:'Misi',status:'Status',
+  site:'Laman Badutmurah.my',language:'EN',year:'Pilih tahap',planned:'Dalam perancangan',draft:'',ready:'',play:'Main sekarang',
+  caregiver:'Aktiviti bersama penjaga. Bukan permainan skrin; buat di dunia sebenar.',school:'Sumber kurikulum',all:'Semua subjek',preview:'Tahun 1',mission:'Misi',status:'Status',
   safe:'Tiada akaun, iklan atau pengumpulan data.',back:'Kembali ke permainan',nojs:'Hidupkan JavaScript untuk bermain. Katalog masih boleh dibaca tanpa JavaScript.',
-  draftNote:'Pratonton latihan; padanan kod kurikulum belum disahkan. Bukan kandungan rasmi KPM.',plannedNote:'Aktiviti bebas berpandukan kurikulum; beberapa pemetaan memerlukan semakan lanjut.'
+  draftNote:'Padanan kod kurikulum belum disahkan. Bukan kandungan rasmi KPM.',plannedNote:'Aktiviti bebas berpandukan kurikulum; beberapa pemetaan memerlukan semakan lanjut.'
 }:{
   hub:'Edutainment',title:'Learn through an adventure',lead:'Eight worlds, 72 activities, including nine off-screen caregiver cards. Choose your school year, subject and mission. Every challenge includes hints and another chance.',
-  site:'Badutmurah.my website',language:'BM',year:'Choose a stage',planned:'Planned',draft:'Practice preview',ready:'Play now',play:'Play now',
-  caregiver:'Caregiver activities. Not screen games; play in the real world.',school:'Curriculum source',all:'All subjects',preview:'Year 1 preview',mission:'Mission',status:'Status',
+  site:'Badutmurah.my website',language:'BM',year:'Choose a stage',planned:'Planned',draft:'',ready:'',play:'Play now',
+  caregiver:'Caregiver activities. Not screen games; play in the real world.',school:'Curriculum source',all:'All subjects',preview:'Year 1',mission:'Mission',status:'Status',
   safe:'No accounts, ads or data collection.',back:'Back to games',nojs:'Enable JavaScript to play. You can still read the catalogue without JavaScript.',
-  draftNote:'Practice preview; Curriculum standard mapping is not confirmed. Not official KPM content.',plannedNote:'Independent curriculum-guided activities; some mappings require further review.'
+  draftNote:'Curriculum standard mapping is not confirmed. Not official KPM content.',plannedNote:'Independent curriculum-guided activities; some mappings require further review.'
 };

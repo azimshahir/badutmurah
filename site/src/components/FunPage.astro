@@ -9,10 +9,11 @@ const {locale='ms',activity}=Astro.props;
 const ms=locale==='ms';
 ---
 <EdutainmentLayout locale={locale} game={activity.id} title={activity.name+' · Fun Zone'} description={activity.description[locale]} noindex={true}>
-  <main id="main" class="dj-wrap fun-shell" data-fun={activity.id} data-locale={locale}>
-    <div class="game-intro"><div><div class="game-breadcrumb">Edutainment › Fun Zone › {activity.label[locale]}</div><h1>{activity.name}<span class="hero-dot">.</span></h1><p>{activity.description[locale]}</p><span class="chip live-chip">{ms?'Fun Zone · Pratonton':'Fun Zone · Preview'}</span></div><div class="game-title-icon" aria-hidden="true">{activity.icon}<span>✦</span></div></div>
+  <main id="main" class:list={['dj-wrap','fun-shell',['twist','juggle','magik'].includes(activity.id)?'twist3d-shell':'']} data-fun={activity.id} data-locale={locale}>
+    <div class="game-intro"><div><div class="game-breadcrumb">Edutainment › Fun Zone › {activity.label[locale]}</div><h1>{activity.name}<span class="hero-dot">.</span></h1><p>{activity.description[locale]}</p><span class="chip live-chip">Fun Zone</span></div><div class="game-title-icon" aria-hidden="true">{activity.icon}<span>✦</span></div></div>
+    {['twist','juggle','magik'].includes(activity.id) && <a class="twist-return" href={pathTo(locale)+'#fun-zone'}>← {ms?'Kembali ke Fun Zone':'Back to Fun Zone'}</a>}
     <section class="fun-workspace" id="fun-workspace" aria-label={activity.name}><noscript><p>{ms?'Hidupkan JavaScript untuk bermain.':'Enable JavaScript to play.'}</p></noscript></section>
-    <a class="text-back" href={pathTo(locale)}>← {ms?'Kembali ke Edutainment':'Back to Edutainment'}</a>
+    <a class="text-back" href={pathTo(locale)+(['twist','juggle','magik'].includes(activity.id)?'#fun-zone':'')}>← {ms?'Kembali ke Edutainment':'Back to Edutainment'}</a>
   </main>
   <script>import '../edutainment/fun-ui.mjs';</script>
 </EdutainmentLayout>

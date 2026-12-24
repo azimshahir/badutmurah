@@ -5,6 +5,7 @@ import {mountYear4} from './year4-ui.mjs';
 import {mountYear3} from './year3-ui.mjs';
 import {installTactile,dragSource,dropTarget,makeTray,insertSupply,markButtons} from './tactile.mjs';
 import {mountSound} from './sound.mjs';
+import {trackGameCompletion} from './progress.mjs';
 import {mountYear2} from './year2-ui.mjs';
 import {getActivity,pathTo} from './catalog.mjs';
 import {getContent,queueNames,queueAnswers,bondCorrect,orderCorrect} from './game-content.mjs';
@@ -13,7 +14,7 @@ if(root){
  const soundRoot=document.querySelector('.game-sound');if(soundRoot)mountSound(soundRoot,root.dataset.locale);
  const locale=root.dataset.locale==='ms'?'ms':'en', isMs=locale==='ms', game=root.dataset.game;
  const activity=getActivity(game), content=getContent(game);
- if(activity&&content){if(activity.stageId==='preschool')mountPreschool(root,activity,content,locale);else if(activity.stageId==='year-6')mountYear6(root,activity,content,locale);else if(activity.stageId==='year-5')mountYear5(root,activity,content,locale);else if(activity.stageId==='year-4')mountYear4(root,activity,content,locale);else if(activity.stageId==='year-3')mountYear3(root,activity,content,locale);else if(activity.stageId==='year-2')mountYear2(root,activity,content,locale);else mount(root,activity,content,locale,isMs);}
+ if(activity&&content){trackGameCompletion(root,activity,content);if(activity.stageId==='preschool')mountPreschool(root,activity,content,locale);else if(activity.stageId==='year-6')mountYear6(root,activity,content,locale);else if(activity.stageId==='year-5')mountYear5(root,activity,content,locale);else if(activity.stageId==='year-4')mountYear4(root,activity,content,locale);else if(activity.stageId==='year-3')mountYear3(root,activity,content,locale);else if(activity.stageId==='year-2')mountYear2(root,activity,content,locale);else mount(root,activity,content,locale,isMs);}
 }
 function mount(root,activity,content,locale,ms){
  const board=root.querySelector('#game-board'), prompt=root.querySelector('#prompt'), feedback=root.querySelector('#game-feedback'),

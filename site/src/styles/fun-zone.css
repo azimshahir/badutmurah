@@ -2,3 +2,5 @@
 @media(max-width:600px){.fun-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.fun-card{padding:8px}.fun-card-icon{font-size:2rem;min-height:58px}.fun-hub{padding:10px}.fun-workspace{padding:10px;gap:9px}}
 
 .fun-jump{display:flex;justify-content:center;margin:10px 0 8px}.fun-jump a{display:inline-flex;align-items:center;gap:5px;border:1px solid #efd8cb;background:#fff1dd;color:#764464;border-radius:999px;padding:6px 13px;font-size:.78rem;font-weight:800;text-decoration:none}#fun-zone{scroll-margin-top:90px}
+
+.twist3d-shell{max-width:1100px}.twist3d-shell .fun-workspace{padding:12px;display:block}.twist-return{display:inline-flex;align-items:center;gap:5px;background:#fff1dd;border:1px solid #efd8cb;color:#764464!important;border-radius:999px;font-weight:800;font-size:.85rem;padding:9px 14px;margin:0 0 12px;text-decoration:none}.twist3d-shell .game-intro{margin-bottom:12px}@media(max-width:600px){.twist3d-shell .fun-workspace{padding:8px}}
