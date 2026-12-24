@@ -1,11 +1,13 @@
 // Controlled-test-only generative Booth scaffold. No deployment/bindings are configured.
-// Provider: https://developers.cloudflare.com/changelog/post/2026-01-28-flux-2-klein-9b-workers-ai/
+// Provider: https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/
 // The user's photo and approved reference images are sent only after explicit consent,
 // authenticated adult test approval, and an atomic quota reservation.
-const MODEL='@cf/black-forest-labs/flux-2-klein-9b';
+const MODEL='@cf/black-forest-labs/flux-2-klein-4b';
 const MAX_BODY=2*1024*1024,MAX_PNG=1024*1024,MAX_OUTPUT=6*1024*1024;
 const CHARS=new Set(['jim','is','both']),STYLES=new Set(['real','cartoon']);
-const POSES=new Set(['original','peace','wave','thumbs','celebrate','lean']);
+const POSE_TEXT={original:'a relaxed natural pose resembling the reference',peace:'a friendly peace-sign gesture',wave:'a friendly waving gesture',thumbs:'a friendly thumbs-up gesture',celebrate:'a cheerful celebratory raised-arm pose',lean:'a gentle side-lean with a friendly smile'};
+const POSES=new Set(Object.keys(POSE_TEXT));
+const ORIGINAL_REF_KIND='original-photo-resized-v1';
 const SCENES={birthday:'an indoor festive birthday party room with warm friendly lighting',playground:'a sunny outdoor playground with safe playful equipment',carnival:'a cheerful colourful carnival midway in soft daylight',garden:'a bright garden party with flowers and green trees'};
 const PROPS={crown:'a party crown',glasses:'fun party sunglasses',balloon:'colourful decorative balloons',cake:'a birthday cake',star:'star decorations',confetti:'festive confetti'};
 const RESP_HEADERS={'Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
@@ -72,7 +74,7 @@ export async function onRequestPost({request,env}){
  }catch{return bad('invalid',400);}
  const names=character==='both'?['jim','is']:[character];
  const refs=[];
- try{for(const name of names){const key='approved/'+name+'/'+poses[name]+'/'+style+'.png';const obj=await env.BOOTH_AI_REFS.get(key);if(!obj||obj.size>MAX_PNG)return bad('unavailable',503);refs.push(cleanPng(new Uint8Array(await obj.arrayBuffer())));}}
+ try{for(const name of names){const key='approved/original/'+name+'.png';const obj=await env.BOOTH_AI_REFS.get(key);if(!obj||obj.size>MAX_PNG||obj.customMetadata?.referenceKind!==ORIGINAL_REF_KIND)return bad('unavailable',503);refs.push(cleanPng(new Uint8Array(await obj.arrayBuffer())));}}
  catch{return bad('unavailable',503);}
  // Quota service is required and must atomically reserve a whole generation; never trust a browser counter.
  // Reserve before provider call; no refund for failed inference. No image/token sent to quota service.
@@ -83,9 +85,9 @@ export async function onRequestPost({request,env}){
   if((await quota.json()).ok!==true)return bad('unavailable',503);
  }catch{return bad('unavailable',503);}
  const look=style==='cartoon'?'a polished colourful cartoon illustration':'a coherent photorealistic-looking edited party image';
- const people=names.map((name,i)=>'reference image '+(i+1)+' shows clown '+(name==='jim'?'Jim':'Is')).join('; ');
+ const people=names.map((name,i)=>'reference image '+(i+1)+' shows clown '+(name==='jim'?'Jim':'Is')+' in an approved original photograph. Give '+(name==='jim'?'Jim':'Is')+' '+POSE_TEXT[poses[name]]).join('; ');
  const extra=props.length?'Include '+props.map(x=>PROPS[x]).join(', ')+'.':'';
- const prompt='Create '+look+' as one naturally composed scene. Reference image 0 shows the consenting guest; '+people+'. Place the guest and the selected clown or clowns together in '+SCENES[background]+'. Retain each person’s distinctive facial features, costume, hair and appearance; use the references as identity guidance, preserve respectful ages, and integrate the whole body only where visible or plausible. Missing body portions may be approximated, not presented as an original photograph. Frame everyone naturally with common perspective, lighting, floor contact and shadows. No rectangular photo insert, collage borders, duplicates, extra people, text, watermark, or unrelated brand. Family-friendly party setting. '+extra;
+ const prompt='Create '+look+' as one naturally composed scene. Reference image 0 shows the consenting guest; '+people+'. Place the guest and only the selected clown or clowns together in '+SCENES[background]+'. Identity fidelity is the highest priority: the original photographs are the authoritative reference for each person, not inspiration for a redesign. Preserve each recognisable face and facial geometry, exact clown makeup patterns and colours (including nose and glasses), hairstyle and wig colours, costume design, fabric colours, panels, collar, buttons, accessories and characteristic body proportions. Keep Jim and Is distinct: never swap, blend or invent faces, makeup or costumes. Do not replace costume pieces or invent a new clown. The requested pose and location may change; preserve the original face, makeup and outfit even if a gesture has to be simplified. Preserve the guest’s identity and age. '+(style==='cartoon'?'Translate the same identifiable faces, exact makeup and costume colour layout into a cartoon without redesigning them. ':'Use realistic skin, makeup and fabric detail; do not beautify or alter facial features. ')+extra+' Decorations must not cover faces, obscure the original makeup, or replace costume/accessories. Frame everyone naturally with common perspective, lighting, floor contact and shadows. Show the body where visible or plausible; missing body portions may be approximated, not presented as an authentic original photograph. No rectangular photo insert, collage borders, duplicates, extra people, text, watermark, or unrelated brand. Family-friendly party setting.';
  try{
   const f=new FormData();f.append('prompt',prompt);f.append('width','1024');f.append('height','768');f.append('input_image_0',photo,'guest.png');
   refs.forEach((blob,i)=>f.append('input_image_'+(i+1),blob,'clown-'+(i+1)+'.png'));
