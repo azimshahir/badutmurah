@@ -22,3 +22,19 @@
 .booth-ai-example{background:#fffaf0;border-color:#eeddb2}.booth-ai-example strong{font-size:.94rem}.booth-ai-example img,.booth-result img{display:block;width:100%;max-height:560px;object-fit:contain;border-radius:10px;background:#f4f1f9}.booth-ai-example p{font-size:.78rem}
 @media(max-width:560px){.booth-shell{gap:10px}.booth-upload,.booth-options,.booth-generate,.booth-result,.booth-ai-example{padding:11px}.booth-hero h2{font-size:1.06rem}.booth-backgrounds{grid-template-columns:repeat(2,minmax(0,1fr))}.booth-props{grid-template-columns:repeat(3,minmax(0,1fr))}.booth-shell button{font-size:.78rem}.booth-source{grid-template-columns:85px 1fr}.booth-pose-line{align-items:flex-start}.booth-pose-label{font-size:.74rem!important}}
 @media(prefers-reduced-motion:reduce){.booth-shell button{transition:none}}
+/* Badutmurah party palette and compact, readable optional prompt. */
+.booth-shell{max-width:720px;gap:14px}
+.booth-hero{background:linear-gradient(110deg,#fff4ce,#fff8e8 55%,#fce8ef);border:1px solid #ead3a8;border-radius:19px;padding:15px 16px}
+.booth-hero h2{font-size:1.12rem;max-width:510px;font-weight:750}
+.booth-kicker{background:#fff;border-color:#efcf93}
+.booth-upload{background:#fff;border:1px solid #e7d8b9;box-shadow:0 5px 15px #26355708}
+.booth-upload-label{background:#fff2ce;border:2px dashed #d8a944;color:#263557;min-height:84px}
+.booth-options{box-shadow:0 5px 15px #26355708}
+.booth-prompt label{font-size:.9rem;font-weight:800}
+.booth-prompt input{box-sizing:border-box;width:100%;min-height:46px;border:1.5px solid #cbd7e5;border-radius:10px;padding:10px 12px;font:inherit;font-size:.86rem;color:#263557;background:#fafcff}
+.booth-prompt p{font-size:.75rem}
+.booth-generate{background:#fff;border-color:#e3d0ad}
+.booth-shell .booth-primary{background:#f7ce59;border-color:#dbad39;color:#263557;min-height:50px}
+.booth-shell .booth-primary:hover{background:#ffda74}
+.booth-shell .booth-primary:disabled{background:#eeeff2;color:#677386;border-color:#d9dce3}
+@media(max-width:560px){.booth-hero{padding:12px}.booth-hero h2{font-size:1rem}.booth-prompt input{font-size:16px}}
