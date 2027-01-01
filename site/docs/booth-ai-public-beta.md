@@ -1,4 +1,4 @@
-# Booth AI public beta - January 2027
+# Booth AI public beta — January 2027
 The owner approved public use of Jim and Is references and a global maximum of ten generations a day. Pilot is for consenting adults (18+) only; no child photos. Original guest data and results are not stored by the site. OpenAI receives a metadata-stripped, downscaled PNG only on consent + Generate; see [data controls](https://developers.openai.com/api/docs/guides/your-data). Public input is fixed-choice only, with no free-text prompts. Normal model is GPT-Image 2.6 Sunburst; single medium 1024x768 image, no retries, no fallback. Photos are edited outputs, not originals.
 
 Deployment:
@@ -7,4 +7,3 @@ Deployment:
 - Verify credit balance and auto-reload OFF. Use project restricted to Images and Sunburst only; create a dedicated expiring restricted key with a hard dollar limit comfortably below verified promotional credit. No top-up or payment setup. Do not expose key in browser, repo, output, commands or logs. Public generation hard stops Jan 21 00:00 MYT or earlier on quota exhaustion. Never extend without verifying a new credit grant and owner approval.
 - Add production R2 and service bindings; configure server-only `OPENAI_API_KEY`, `BOOTH_AI_QUOTA_TOKEN`, `BOOTH_OPENAI_CREDIT_VERIFIED=true`, `BOOTH_OPENAI_TEST_APPROVED=true`, `BOOTH_OPENAI_PRIVACY_REVIEWED=true`, `BOOTH_AI_PUBLIC=true`. Set `BOOTH_AI_ENABLED=true` last only after verified deployment, references, consent and controls. No owner test token required in public production. Public mode only on canonical HTTPS badutmurah.my.
 - Test with fictional adult guest (no customer/child data), verify no output before consent, cross-origin and malformed input rejection, actual returned PNG and no submission to booking. Verify provider usage. To pause, set BOOTH_AI_ENABLED=false (or revoke only the dedicated Booth key). Existing booking bindings and configuration must be preserved.
-

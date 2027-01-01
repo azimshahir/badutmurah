@@ -165,4 +165,3 @@ test('a delayed reservation cannot reopen an earlier daily quota or reserve afte
  t.mock.timers.setTime(Date.parse('2027-01-21T00:00:00+08:00')-1);delayTo=Date.parse('2027-01-21T00:00:00+08:00');
  assert.equal((await reserve()).status,429);assert.equal(map.get('public-beta-lifetime-v1'),1);
 });
-
