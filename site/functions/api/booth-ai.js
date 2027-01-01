@@ -68,11 +68,11 @@ function cleanProps(value){if(typeof value!=='string'||value.length>120)throw Er
 function decodeGenerated(value){
  if(typeof value!=='string'||value.length>Math.ceil(MAX_OUTPUT*4/3)+10)throw Error('output');
  const b64=value;if(!b64||b64.length%4!==0||!(/^[A-Za-z0-9+/]*={0,2}$/.test(b64)))throw Error('output');
- const raw=atob(b64),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
+ const bytes=typeof Uint8Array.fromBase64==='function'?Uint8Array.fromBase64(b64):(()=>{const raw=atob(b64),out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;})();
  return cleanPng(bytes,{maxBytes:MAX_OUTPUT,maxSide:2048,expectedWidth:OUTPUT_WIDTH,expectedHeight:OUTPUT_HEIGHT});
 }
 async function dataURL(blob){
- const bytes=new Uint8Array(await blob.arrayBuffer());let raw='';
+ const bytes=new Uint8Array(await blob.arrayBuffer());if(typeof bytes.toBase64==='function')return 'data:image/png;base64,'+bytes.toBase64();let raw='';
  for(let pos=0;pos<bytes.length;pos+=8192)raw+=String.fromCharCode(...bytes.subarray(pos,pos+8192));
  return 'data:image/png;base64,'+btoa(raw);
 }
@@ -81,7 +81,7 @@ async function openaiImage(env,photo,refs,prompt,safetyId='badutmurah-booth-owne
  const images=await Promise.all([photo,...refs].map(dataURL));
  const body={model:MODEL,images:images.map(image_url=>({image_url})),prompt,n:1,size:OUTPUT_WIDTH+'x'+OUTPUT_HEIGHT,quality:'medium',complexity:'medium',output_format:'png',background:'opaque',moderation:'auto',store:false,stream:false,safety_identifier:safetyId};
  const result=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:'Bearer '+env.OPENAI_API_KEY},body:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(180000)});
- if(!result.ok||!/^application\/json(?:\s*;|$)/i.test(result.headers.get('Content-Type')||''))throw Error('provider');
+ if(!result.ok||!/^application\/json(?:\s*;|$)/i.test(result.headers.get('Content-Type')||'')){console.warn('Booth provider HTTP status',result.status);throw Error('provider');}
  // Bound the JSON and PNG, discard token usage/request identifiers, and never follow a returned URL.
  const parsed=JSON.parse(new TextDecoder().decode(await boundedBody(result,MAX_JSON))),data=parsed?.data;
  if(parsed?.error||!Array.isArray(data)||data.length!==1||data[0]?.url||typeof data[0]?.b64_json!=='string')throw Error('response');
@@ -143,7 +143,7 @@ export async function onRequestPost({request,env}){
  }catch{return bad('invalid',400);}
  const names=character==='both'?['jim','is']:[character];
  const refs=[];
- try{for(const name of names){const key='approved/original/'+name+'.png';const obj=await env.BOOTH_AI_REFS.get(key);if(!obj||obj.size>MAX_PNG)return bad('unavailable',503);const bytes=new Uint8Array(await obj.arrayBuffer());if(isPublic?(await refDigest(bytes)!==pinnedHash(env,name)):(obj.customMetadata?.referenceKind!==ORIGINAL_REF_KIND))return bad('unavailable',503);refs.push(cleanPng(bytes));}}
+ try{for(const name of names){const key='approved/original/'+name+'.png';const obj=await env.BOOTH_AI_REFS.get(key);if(!obj||obj.size>MAX_PNG)return bad('unavailable',503);const bytes=new Uint8Array(await obj.arrayBuffer());if(isPublic){if(await refDigest(bytes)!==pinnedHash(env,name))return bad('unavailable',503);/* Source bytes pre-validated and cleaned before upload; exact SHA-256 pin makes repeat JS CRC unnecessary. */refs.push(new Blob([bytes],{type:'image/png'}));}else{if(obj.customMetadata?.referenceKind!==ORIGINAL_REF_KIND)return bad('unavailable',503);refs.push(cleanPng(bytes));}}}
  catch{return bad('unavailable',503);}
  // Quota service is required and must atomically reserve a whole generation; never trust a browser counter.
  // Reserve before provider call; no refund for failed inference. No image/token sent to quota service.
@@ -161,6 +161,6 @@ export async function onRequestPost({request,env}){
  try{
   const png=await openaiImage(env,photo,refs,prompt,isPublic?'booth-'+client:'badutmurah-booth-owner-test');
   return new Response(png,{status:200,headers:{...RESP_HEADERS,'Content-Type':'image/png','Content-Disposition':'inline'}});
- }catch{return bad('generation-failed',502);}
+ }catch(error){console.warn('Booth generation failed', ['provider','response','model','png','output','body','config'].includes(error?.message)?error.message:'processing');return bad('generation-failed',502);}
 }
 
