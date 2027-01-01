@@ -25,9 +25,12 @@ export class BoothDailyQuota{
   if(payload?.operation!=='booth-public-beta-v1'||!/^([a-f0-9]{64})$/.test(payload.client||'')||
      Object.keys(payload).length!==(reserve?3:2)||(reserve&&payload.attempts!==1))return response(false,400);
   if(Date.now()>=END)return response(false,429);
-  const day=new Date(Date.now()+8*3600*1000).toISOString().slice(0,10);
   const ok=await this.state.storage.transaction(async tx=>{
+   const now=Date.now();
+   if(now>=END)return false;
+   const day=new Date(now+8*3600*1000).toISOString().slice(0,10);
    const saved=await tx.get('public-beta-day-v1');
+   if(saved?.day>day)return false;
    const dayData=saved?.day===day?saved:{day,count:0,clients:{}};
    const lifetime=(await tx.get('public-beta-lifetime-v1'))??0;
    const clientCount=dayData.clients?.[payload.client]??0;
@@ -43,7 +46,7 @@ export class BoothDailyQuota{
   if(ok&&reserve){
    // Expire pseudonyms even when nobody returns the next day; a late alarm
    // never deletes the current day's state. A failed alarm setup fails closed.
-   try{await this.state.storage.setAlarm(Date.parse(day+'T00:00:00+08:00')+86400000);}catch{return response(false,503);}
+   try{const currentDay=new Date(Date.now()+8*3600*1000).toISOString().slice(0,10);await this.state.storage.setAlarm(Date.parse(currentDay+'T00:00:00+08:00')+86400000);}catch{return response(false,503);}
   }
   return response(ok,ok?200:429);
  }

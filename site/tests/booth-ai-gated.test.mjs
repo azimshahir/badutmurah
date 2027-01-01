@@ -148,3 +148,18 @@ test('global public limit is 10 attempts, per-client 2, resets at Malaysian midn
  t.mock.timers.setTime(new Date('2027-01-20T16:00:00Z').getTime());
  assert.equal((await request(id(2),false)).status,429);
 });
+
+test('a delayed reservation cannot reopen an earlier daily quota or reserve after cutoff',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date('2027-01-01T15:59:59Z')});
+ const map=new Map();let alarm;let delayTo=new Date('2027-01-01T16:00:01Z').getTime();
+ const state={storage:{setAlarm:async value=>{alarm=value;},transaction:async fn=>{t.mock.timers.setTime(delayTo);return fn({get:async k=>map.get(k),put:async(k,v)=>map.set(k,v)});}}};
+ const quota=new BoothDailyQuota(state,{BOOTH_AI_QUOTA_TOKEN:QUOTA_TOKEN});
+ const client='a'.repeat(64);
+ const reserve=()=>quota.fetch(new Request('https://booth-quota.internal/reserve',{method:'POST',headers:{Authorization:'Bearer '+QUOTA_TOKEN},body:JSON.stringify({operation:'booth-public-beta-v1',client,attempts:1})}));
+ map.set('public-beta-day-v1',{day:'2027-01-02',count:10,clients:{}});
+ assert.equal((await reserve()).status,429);assert.equal(map.get('public-beta-day-v1').count,10);assert.equal(map.get('public-beta-day-v1').day,'2027-01-02');
+ map.set('public-beta-day-v1',{day:'2027-01-02',count:0,clients:{}});
+ assert.equal((await reserve()).status,200);assert.equal(alarm,Date.parse('2027-01-03T00:00:00+08:00'));
+ t.mock.timers.setTime(Date.parse('2027-01-21T00:00:00+08:00')-1);delayTo=Date.parse('2027-01-21T00:00:00+08:00');
+ assert.equal((await reserve()).status,429);assert.equal(map.get('public-beta-lifetime-v1'),1);
+});
