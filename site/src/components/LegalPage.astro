@@ -8,7 +8,7 @@ import { localePath } from '../i18n/index.js';
 const { locale = 'en', kind = 'privacy' } = Astro.props;
 const ms = locale === 'ms';
 const pathname = localePath(locale, kind === 'privacy' ? '/privacy' : '/data-deletion');
-const updated = '8 December 2026';
+const updated = kind === 'privacy' ? (ms ? '1 Januari 2027' : '1 January 2027') : '8 December 2026';
 const contact = { wa: 'https://wa.me/601167123473', waText: '011-6712 3473', email: 'badutjim@gmail.com' };
 
 const privacy = ms ? {
@@ -19,6 +19,7 @@ const privacy = ms ? {
     ['Cara kami guna maklumat', 'Untuk menjawab soalan, menyediakan sebut harga, mengurus tempahan dan pembayaran, serta membalas komen atau post awam yang bertanya tentang servis parti. Setiap balasan media sosial disemak dan diluluskan oleh pemilik perniagaan sebelum dihantar. Kami tidak menjual atau menyewakan maklumat anda.'],
     ['Perkongsian', 'Maklumat hanya digunakan oleh badutmurah.my dan pembekal teknikal yang membantu kami beroperasi (contohnya pengehosan, pemesejan). Kami tidak berkongsi maklumat untuk iklan pihak ketiga.'],
     ['Simpanan', 'Rekod tempahan disimpan selagi perlu untuk urusan dan rekod perniagaan. Data media sosial awam yang tidak digunakan dipadam dalam tempoh 90 hari.'],
+    ['Booth AI (sukarela, 18+ sahaja)', 'Jika anda memilih untuk menjana foto, anda mesti berumur 18 tahun ke atas dan mendapat izin semua orang dewasa dalam foto. Jangan muat naik foto kanak-kanak. Foto yang dikecilkan tanpa metadata asal dan pilihan gaya dihantar kepada OpenAI untuk menghasilkan foto AI. Laman ini tidak menyimpan foto tetamu atau hasil; paparan dan muat turun berlaku dalam sesi anda. OpenAI boleh menyimpan kandungan sehingga 30 hari bagi pemantauan penyalahgunaan, atau lebih lama jika diperlukan atas sebab keselamatan atau undang-undang. Had penggunaan menggunakan pengecam sambungan berpseudonim yang berubah setiap hari dan kaunter percubaan. Hasil AI bukan foto asli dan mungkin mengubah butiran. Hubungi kami untuk pertanyaan privasi Booth.'],
     ['Hak anda', 'Anda boleh meminta salinan, pembetulan atau pemadaman data anda pada bila-bila masa. Lihat halaman Padam Data.'],
   ],
 } : {
@@ -29,6 +30,7 @@ const privacy = ms ? {
     ['How we use it', 'To answer questions, prepare quotes, manage bookings and payments, and reply to comments or public posts asking about party services. Every social media reply is reviewed and approved by the business owner before it is sent. We never sell or rent your information.'],
     ['Sharing', 'Information is used only by badutmurah.my and technical providers that help us operate (for example hosting and messaging). We do not share it for third-party advertising.'],
     ['Retention', 'Booking records are kept as long as needed for the booking and business records. Unused public social media data is deleted within 90 days.'],
+    ['AI Booth (optional, adults 18+ only)', 'If you choose to generate a photo, you must be 18 or older and have the consent of every adult pictured. Do not upload photos of children. A downscaled photo without original metadata and your style choices are sent to OpenAI to generate an AI image. This site does not store guest photos or outputs; preview and download occur in your session. OpenAI may retain content for up to 30 days for abuse monitoring, or longer when required for safety or law. Usage limits use a daily rotating pseudonymous connection identifier and attempt counters. AI outputs are not original photographs and may change details. Contact us regarding Booth privacy.'],
     ['Your rights', 'You can ask for a copy, correction or deletion of your data at any time. See the Data Deletion page.'],
   ],
 };

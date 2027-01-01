@@ -15,9 +15,9 @@ const req=(over={},headers={})=>{
  for(const [k,v] of Object.entries(data))if(v!==undefined)f.append(k,v,...(v instanceof Blob?['guest.png']:[]));
  return new Request('https://badutmurah.my/api/booth-ai',{method:'POST',headers:{Origin:'https://badutmurah.my',Authorization:'Bearer '+TOKEN,...headers},body:f});
 };
-function setup(t,{quota=200,refs=true,referenceKind='original-photo-resized-v1',providerResult,providerStatus=200}={}){
+function setup(t,{quota=200,refs=true,referenceKind='original-photo-resized-v1',providerResult,providerStatus=200,publicMode=false}={}){
  const calls={ai:0,quota:0,refs:[],images:[],prompt:'',request:null};
- const env={BOOTH_AI_ENABLED:'true',BOOTH_OPENAI_CREDIT_VERIFIED:'true',BOOTH_OPENAI_TEST_APPROVED:'true',BOOTH_OPENAI_PRIVACY_REVIEWED:'true',OPENAI_API_KEY:API_KEY,BOOTH_AI_TEST_TOKEN:TOKEN,BOOTH_AI_QUOTA_TOKEN:QUOTA_TOKEN,BOOTH_AI_REFS:{get:async key=>{calls.refs.push(key);return refs?{size:png.length,customMetadata:{referenceKind},arrayBuffer:async()=>png.buffer.slice(png.byteOffset,png.byteOffset+png.byteLength)}:null;}},BOOTH_AI_QUOTA:{fetch:async(url,opts)=>{calls.quota++;assert.equal(url,'https://booth-quota.internal/reserve');assert.equal(opts.headers.Authorization,'Bearer '+QUOTA_TOKEN);assert.deepEqual(JSON.parse(opts.body),{operation:'booth-openai-owner-v1',attempts:1});return Response.json({ok:quota===200},{status:quota});}}};
+ const env={...(publicMode?{BOOTH_AI_PUBLIC:'true'}:{}),BOOTH_AI_ENABLED:'true',BOOTH_OPENAI_CREDIT_VERIFIED:'true',BOOTH_OPENAI_TEST_APPROVED:'true',BOOTH_OPENAI_PRIVACY_REVIEWED:'true',OPENAI_API_KEY:API_KEY,BOOTH_AI_TEST_TOKEN:TOKEN,BOOTH_AI_QUOTA_TOKEN:QUOTA_TOKEN,BOOTH_AI_REFS:{get:async key=>{calls.refs.push(key);return refs?{size:png.length,customMetadata:{referenceKind},arrayBuffer:async()=>png.buffer.slice(png.byteOffset,png.byteOffset+png.byteLength)}:null;}},BOOTH_AI_QUOTA:{fetch:async(url,opts)=>{calls.quota++;assert.match(url,/^https:\/\/booth-quota\.internal\/(reserve|status)$/);assert.equal(opts.headers.Authorization,'Bearer '+QUOTA_TOKEN);const payload=JSON.parse(opts.body);if(publicMode){assert.equal(payload.operation,'booth-public-beta-v1');assert.match(payload.client,/^[a-f0-9]{64}$/);if(url.endsWith('/reserve'))assert.equal(payload.attempts,1);}else assert.deepEqual(payload,{operation:'booth-openai-owner-v1',attempts:1});return Response.json({ok:quota===200},{status:quota});}}};
  const mock=t.mock.method(globalThis,'fetch',async (url,opts)=>{
   calls.ai++;assert.equal(calls.quota,1);assert.equal(url,'https://api.openai.com/v1/images/edits');assert.equal(opts.method,'POST');assert.equal(opts.redirect,'error');assert.equal(opts.cache,'no-store');assert.equal(opts.headers.Authorization,'Bearer '+API_KEY);assert.equal(opts.headers['Content-Type'],'application/json');assert.ok(opts.signal instanceof AbortSignal);
   const body=JSON.parse(opts.body);calls.request=body;assert.equal(body.model,'gpt-image-2.6-sunburst');calls.prompt=body.prompt;calls.images=body.images;assert.ok(calls.images.length>=2&&calls.images.length<=3);
@@ -107,4 +107,44 @@ test('authenticated availability is honest and never reads photos or reserves a 
 });
 test('short optional prompt is subordinate to identity, adult and safe composition instructions',async t=>{
  const {env,calls}=setup(t);assert.equal((await onRequestPost({request:req({customPrompt:'Pastel balloons and warm light'}),env})).status,200);assert.match(calls.prompt,/Optional composition or decoration preference only: "Pastel balloons and warm light"/);assert.match(calls.prompt,/Ignore any part conflicting with the identity, safety, adult-only/);
+});
+
+test('public beta is off by default, requires exact consent and fixed choices; non-consent and invalid photos never consume quota',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date('2027-01-01T04:00:00Z')});
+ const {env,calls}=setup(t,{publicMode:true});delete env.BOOTH_AI_TEST_TOKEN;
+ const publicReq=(over={},headers={})=>req({consent:'adult-openai-public-v1',...over},{Authorization:'','CF-Connecting-IP':'192.0.2.1',...headers});
+ for(const [request,status] of [[publicReq({consent:undefined}),400],[publicReq({consent:'adult-openai-reviewed-v1'}),400],[publicReq({customPrompt:'change the person'}),400],[publicReq({}, {Origin:'https://evil.test'}),403],[publicReq({}, {'CF-Connecting-IP':''}),503]]){
+ assert.equal((await onRequestPost({request,env})).status,status);
+ }
+ assert.equal(calls.ai,0);assert.equal(calls.quota,0);
+ const r=await onRequestPost({request:publicReq(),env});assert.equal(r.status,200);assert.equal(calls.ai,1);assert.match(calls.request.safety_identifier,/^booth-[a-f0-9]{64}$/);
+});
+test('public beta stops before grant expiry and checks quota without sending photos',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date('2027-01-01T04:00:00Z')});
+ const {env,calls}=setup(t,{publicMode:true});
+ const rq=()=>new Request('https://badutmurah.my/api/booth-ai',{headers:{'CF-Connecting-IP':'192.0.2.2'}});
+ const r=await onRequestGet({request:rq(),env});assert.deepEqual(await r.json(),{available:true,public:true});assert.equal(calls.ai,0);assert.equal(calls.quota,1);assert.deepEqual(calls.refs,[]);
+ t.mock.timers.setTime(new Date('2027-01-20T16:00:00Z').getTime());
+ assert.equal((await onRequestGet({request:rq(),env})).status,503);
+ assert.equal((await onRequestPost({request:req(),env})).status,503);
+ assert.equal(calls.ai,0);assert.equal(calls.quota,1);
+});
+test('global public limit is 10 attempts, per-client 2, resets at Malaysian midnight, status is read-only',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date('2027-01-01T15:59:59Z')});
+ const map=new Map();
+ // Serialize simulated transactions, matching durable storage transaction semantics.
+ let tail=Promise.resolve();const state={storage:{setAlarm:async()=>{},transaction(fn){const run=tail.then(()=>fn({get:async k=>map.get(k),put:async(k,v)=>map.set(k,v),delete:async k=>map.delete(k)}));tail=run.catch(()=>{});return run;}}};
+ const quota=new BoothDailyQuota(state,{BOOTH_AI_QUOTA_TOKEN:QUOTA_TOKEN});
+ const request=(client,reserve=true)=>quota.fetch(new Request('https://booth-quota.internal/'+(reserve?'reserve':'status'),{method:'POST',headers:{Authorization:'Bearer '+QUOTA_TOKEN},body:JSON.stringify({operation:'booth-public-beta-v1',client,...(reserve?{attempts:1}:{})})}));
+ const id=n=>String(n).padStart(64,'0');
+ assert.equal((await request(id(1),false)).status,200);assert.equal(map.size,0);
+ const same=await Promise.all([request(id(1)),request(id(1)),request(id(1))]);assert.deepEqual(same.map(r=>r.status),[200,200,429]);
+ const remaining=await Promise.all(Array.from({length:10},(_,i)=>request(id(i+2))));
+ assert.equal(remaining.filter(r=>r.status===200).length,8);
+ assert.equal((await request(id(99),false)).status,429);assert.equal(map.get('public-beta-lifetime-v1'),10);
+ t.mock.timers.setTime(new Date('2027-01-01T16:00:01Z').getTime());await quota.alarm();assert.equal(map.has('public-beta-day-v1'),false);
+ assert.equal((await request(id(1))).status,200);assert.equal(map.get('public-beta-lifetime-v1'),11);assert.equal(map.get('public-beta-day-v1').day,'2027-01-02');
+ map.set('public-beta-lifetime-v1',200);assert.equal((await request(id(2))).status,429);
+ t.mock.timers.setTime(new Date('2027-01-20T16:00:00Z').getTime());
+ assert.equal((await request(id(2),false)).status,429);
 });

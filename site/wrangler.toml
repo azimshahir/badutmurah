@@ -21,3 +21,12 @@ id = "22dc4168127241828788c399985c8369"
 [[env.production.services]]
 binding = "RELAY"
 service = "jim-relay"
+
+# Production only: private Booth references and atomic global quota.
+[[env.production.r2_buckets]]
+binding = "BOOTH_AI_REFS"
+bucket_name = "badutmurah-booth-refs"
+
+[[env.production.services]]
+binding = "BOOTH_AI_QUOTA"
+service = "badutmurah-booth-quota"

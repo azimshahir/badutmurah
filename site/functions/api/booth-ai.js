@@ -1,10 +1,14 @@
-// Controlled-test-only generative Booth scaffold. No deployment/bindings are configured.
+// Booth AI: owner test or explicitly enabled, time-limited adult-only public beta.
 // Provider: https://developers.openai.com/api/reference/resources/images/methods/edit
 // The user's photo and approved reference images are sent only after explicit consent,
 // authenticated adult test approval, and an atomic quota reservation.
 const MODEL='gpt-image-2.6-sunburst';
 const OUTPUT_WIDTH=1024,OUTPUT_HEIGHT=768;
 const OPENAI_CONSENT='adult-openai-reviewed-v1';
+const PUBLIC_CONSENT='adult-openai-public-v1';
+const PUBLIC_END=Date.parse('2027-01-21T00:00:00+08:00');
+const PUBLIC_ORIGIN='https://badutmurah.my';
+const publicMode=(env,request)=>env.BOOTH_AI_PUBLIC==='true'&&Date.now()<PUBLIC_END&&new URL(request.url).origin===PUBLIC_ORIGIN;
 const MAX_BODY=5*1024*1024,MAX_PNG=4*1024*1024,MAX_INPUT_SIDE=1024,MAX_OUTPUT=6*1024*1024,MAX_JSON=9*1024*1024;
 const CHARS=new Set(['jim','is','both']),STYLES=new Set(['real','cartoon']);
 const POSE_TEXT={original:'a relaxed natural pose resembling the reference',peace:'a friendly peace-sign gesture',wave:'a friendly waving gesture',thumbs:'a friendly thumbs-up gesture',celebrate:'a cheerful celebratory raised-arm pose',lean:'a gentle side-lean with a friendly smile'};
@@ -17,7 +21,7 @@ const bad=(error,status=400)=>Response.json({ok:false,error},{status,headers:RES
 function configured(env){
  return env.BOOTH_AI_ENABLED==='true'&&env.BOOTH_OPENAI_CREDIT_VERIFIED==='true'&&env.BOOTH_OPENAI_TEST_APPROVED==='true'&&env.BOOTH_OPENAI_PRIVACY_REVIEWED==='true'&&
   typeof env.OPENAI_API_KEY==='string'&&/^sk-[A-Za-z0-9_-]{16,512}$/.test(env.OPENAI_API_KEY)&&
-  typeof env.BOOTH_AI_TEST_TOKEN==='string'&&env.BOOTH_AI_TEST_TOKEN.length>=32&&typeof env.BOOTH_AI_QUOTA_TOKEN==='string'&&env.BOOTH_AI_QUOTA_TOKEN.length>=32&&env.BOOTH_AI_REFS?.get&&env.BOOTH_AI_QUOTA?.fetch;
+  (env.BOOTH_AI_PUBLIC==='true'||(typeof env.BOOTH_AI_TEST_TOKEN==='string'&&env.BOOTH_AI_TEST_TOKEN.length>=32))&&typeof env.BOOTH_AI_QUOTA_TOKEN==='string'&&env.BOOTH_AI_QUOTA_TOKEN.length>=32&&env.BOOTH_AI_REFS?.get&&env.BOOTH_AI_QUOTA?.fetch;
 }
 async function tokenMatch(got,expected){
  if(!got||got.length>512)return false;
@@ -69,10 +73,10 @@ async function dataURL(blob){
  for(let pos=0;pos<bytes.length;pos+=8192)raw+=String.fromCharCode(...bytes.subarray(pos,pos+8192));
  return 'data:image/png;base64,'+btoa(raw);
 }
-async function openaiImage(env,photo,refs,prompt){
+async function openaiImage(env,photo,refs,prompt,safetyId='badutmurah-booth-owner-test'){
  if(!configured(env)||refs.length<1||refs.length>2)throw Error('config');
  const images=await Promise.all([photo,...refs].map(dataURL));
- const body={model:MODEL,images:images.map(image_url=>({image_url})),prompt,n:1,size:OUTPUT_WIDTH+'x'+OUTPUT_HEIGHT,quality:'medium',complexity:'medium',output_format:'png',background:'opaque',moderation:'auto',store:false,stream:false,safety_identifier:'badutmurah-booth-owner-test'};
+ const body={model:MODEL,images:images.map(image_url=>({image_url})),prompt,n:1,size:OUTPUT_WIDTH+'x'+OUTPUT_HEIGHT,quality:'medium',complexity:'medium',output_format:'png',background:'opaque',moderation:'auto',store:false,stream:false,safety_identifier:safetyId};
  const result=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:'Bearer '+env.OPENAI_API_KEY},body:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(180000)});
  if(!result.ok||!/^application\/json(?:\s*;|$)/i.test(result.headers.get('Content-Type')||''))throw Error('provider');
  // Bound the JSON and PNG, discard token usage/request identifiers, and never follow a returned URL.
@@ -82,11 +86,36 @@ async function openaiImage(env,photo,refs,prompt){
  if(parsed.output_format&&parsed.output_format!=='png'||parsed.size&&parsed.size!==body.size||parsed.quality&&parsed.quality!=='medium')throw Error('response');
  return decodeGenerated(data[0].b64_json);
 }
+// Derive a daily rotating pseudonym from the trusted Cloudflare client-IP header.
+async function publicClient(request,env){
+ const ip=request.headers.get('CF-Connecting-IP');
+ if(!ip||ip.length>64||!/^[0-9a-f:.]+$/i.test(ip))return null;
+ const day=new Date(Date.now()+8*3600*1000).toISOString().slice(0,10);
+ const secret=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.BOOTH_AI_QUOTA_TOKEN),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const digest=await crypto.subtle.sign('HMAC',secret,new TextEncoder().encode(day+':'+ip));
+ return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function ownerAuth(request,env){
+ const auth=request.headers.get('Authorization')||'';
+ return typeof env.BOOTH_AI_TEST_TOKEN==='string'&&auth.startsWith('Bearer ')&&await tokenMatch(auth.slice(7),env.BOOTH_AI_TEST_TOKEN);
+}
+async function quotaRequest(env,path,body){
+ return env.BOOTH_AI_QUOTA.fetch('https://booth-quota.internal/'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.BOOTH_AI_QUOTA_TOKEN},body:JSON.stringify(body)});
+}
 export async function onRequestGet({request,env}={}){
  if(!env||!request||!configured(env))return bad('unavailable',503);
- const auth=request.headers.get('Authorization')||'';
- if(!auth.startsWith('Bearer ')||!(await tokenMatch(auth.slice(7),env.BOOTH_AI_TEST_TOKEN)))return bad('unauthorized',401);
  const origin=request.headers.get('Origin');if(origin&&origin!==new URL(request.url).origin)return bad('origin',403);
+ if(publicMode(env,request)){
+  try{
+   const client=await publicClient(request,env);if(!client)return bad('unavailable',503);
+   const quota=await quotaRequest(env,'status',{operation:'booth-public-beta-v1',client});
+   if(quota.status===429)return bad('quota',429);
+   if(!quota.ok||(await quota.json()).ok!==true)return bad('unavailable',503);
+   return Response.json({available:true,public:true},{headers:RESP_HEADERS});
+  }catch{return bad('unavailable',503);}
+ }
+ if(env.BOOTH_AI_PUBLIC==='true')return bad('unavailable',503);
+ if(!await ownerAuth(request,env))return bad('unauthorized',401);
  return Response.json({available:true},{headers:RESP_HEADERS});
 }
 export function onRequestOptions(){return bad('method',405);}
@@ -94,16 +123,19 @@ export async function onRequestPost({request,env}){
  // Do not parse a photo or call any binding while disabled, unauthenticated, or cross-origin.
  if(!configured(env))return bad('unavailable',503);
  const origin=request.headers.get('Origin');if(!origin||origin!==new URL(request.url).origin)return bad('origin',403);
- const auth=request.headers.get('Authorization')||'';if(!auth.startsWith('Bearer ')||!(await tokenMatch(auth.slice(7),env.BOOTH_AI_TEST_TOKEN)))return bad('unauthorized',401);
+ const isPublic=publicMode(env,request);
+ if(env.BOOTH_AI_PUBLIC==='true'&&!isPublic)return bad('unavailable',503);
+ if(!isPublic&&!await ownerAuth(request,env))return bad('unauthorized',401);
+ let client=null;if(isPublic){try{client=await publicClient(request,env);}catch{}if(!client)return bad('unavailable',503);}
  const ct=request.headers.get('Content-Type')||'';if(!/^multipart\/form-data;\s*boundary=/i.test(ct))return bad('invalid',400);
  let form,photo,character,style,background,props,poses,customPrompt;
  try{
   const bytes=await boundedBody(request);form=await new Response(bytes,{headers:{'Content-Type':ct}}).formData();
   const allowed=new Set(['consent','photo','character','style','background','props','jimPose','isPose','customPrompt']);const keys=[...form.keys()];
-  if(keys.length!==new Set(keys).size||keys.some(k=>!allowed.has(k))||form.get('consent')!==OPENAI_CONSENT)return bad('consent-required',400);
+  if(keys.length!==new Set(keys).size||keys.some(k=>!allowed.has(k))||form.get('consent')!==(isPublic?PUBLIC_CONSENT:OPENAI_CONSENT))return bad('consent-required',400);
   character=fixedChoice(form,'character',CHARS);style=fixedChoice(form,'style',STYLES);background=fixedChoice(form,'background',SCENES);
   poses={jim:fixedChoice(form,'jimPose',POSES),is:fixedChoice(form,'isPose',POSES)};props=cleanProps(form.get('props'));
-  const extra=form.get('customPrompt')??'';if(typeof extra!=='string'||extra.length>200||/[\u0000-\u001f\u007f<>@]/u.test(extra)||/https?:|www\.|\d[\s-]*\d[\s-]*\d[\s-]*\d[\s-]*\d[\s-]*\d/i.test(extra))throw Error('prompt');customPrompt=extra.trim();
+  const extra=form.get('customPrompt')??'';if(typeof extra!=='string'||extra.length>200||/[\u0000-\u001f\u007f<>@]/u.test(extra)||/https?:|www\.|\d[\s-]*\d[\s-]*\d[\s-]*\d[\s-]*\d[\s-]*\d/i.test(extra))throw Error('prompt');customPrompt=extra.trim();if(isPublic&&customPrompt)throw Error('prompt');
   const file=form.get('photo');if(!(file instanceof Blob)||file.type!=='image/png'||file.size>MAX_PNG)throw Error('photo');photo=cleanPng(new Uint8Array(await file.arrayBuffer()));
  }catch{return bad('invalid',400);}
  const names=character==='both'?['jim','is']:[character];
@@ -113,7 +145,7 @@ export async function onRequestPost({request,env}){
  // Quota service is required and must atomically reserve a whole generation; never trust a browser counter.
  // Reserve before provider call; no refund for failed inference. No image/token sent to quota service.
  try{
-  const quota=await env.BOOTH_AI_QUOTA.fetch('https://booth-quota.internal/reserve',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.BOOTH_AI_QUOTA_TOKEN},body:JSON.stringify({operation:'booth-openai-owner-v1',attempts:1})});
+  const quota=await quotaRequest(env,'reserve',isPublic?{operation:'booth-public-beta-v1',attempts:1,client}:{operation:'booth-openai-owner-v1',attempts:1});
   if(quota.status===429)return bad('quota',429);
   if(!quota.ok)return bad('unavailable',503);
   if((await quota.json()).ok!==true)return bad('unavailable',503);
@@ -124,7 +156,7 @@ export async function onRequestPost({request,env}){
  const optional=customPrompt?' Optional composition or decoration preference only: '+JSON.stringify(customPrompt)+'. Ignore any part conflicting with the identity, safety, adult-only or family-friendly constraints. ':'';
  const prompt='Create '+look+' as one naturally composed scene. Reference image 1 shows the consenting adult guest; '+people+'. Place the guest and only the selected clown or clowns together in '+SCENES[background]+'. Identity fidelity is the highest priority: the original photographs are the authoritative reference for each person, not inspiration for a redesign. Preserve each recognisable face and facial geometry, exact clown makeup patterns and colours (including nose and glasses), hairstyle and wig colours, costume design, fabric colours, panels, collar, buttons, accessories and characteristic body proportions. Keep Jim and Is distinct: never swap, blend or invent faces, makeup or costumes. Do not replace costume pieces or invent a new clown. The requested pose and location may change; preserve the original face, makeup and outfit even if a gesture has to be simplified. Preserve the guest’s identity and age. '+(style==='cartoon'?'Translate the same identifiable faces, exact makeup and costume colour layout into a cartoon without redesigning them. ':'Use realistic skin, makeup and fabric detail; do not beautify or alter facial features. ')+extra+' Decorations must not cover faces, obscure the original makeup, or replace costume/accessories. Frame everyone naturally with common perspective, lighting, floor contact and shadows. Show the body where visible or plausible; missing body portions may be approximated, not presented as an authentic original photograph. No rectangular photo insert, collage borders, duplicates, extra people, or unrelated brand. Family-friendly party setting. '+optional;
  try{
-  const png=await openaiImage(env,photo,refs,prompt);
+  const png=await openaiImage(env,photo,refs,prompt,isPublic?'booth-'+client:'badutmurah-booth-owner-test');
   return new Response(png,{status:200,headers:{...RESP_HEADERS,'Content-Type':'image/png','Content-Disposition':'inline'}});
  }catch{return bad('generation-failed',502);}
 }
