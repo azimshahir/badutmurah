@@ -81,28 +81,26 @@
   }
  ],
  "promo": {
-  "id": "DECEMBER_2026",
+  "id": "JANUARY_2027",
   "aktif": true,
   "bulan": [
-   "2026-12"
+   "2027-01"
   ],
   "label": {
-   "ms": "Disember",
-   "en": "December"
+   "ms": "Januari",
+   "en": "January"
   },
-  "tahun": 2026,
-  "mula": "2026-12-01",
-  "tamat": "2026-12-31",
+  "tahun": 2027,
+  "mula": "2027-01-01",
+  "tamat": "2027-01-31",
   "harga": {
    "basic": {
     "1jam": 200,
-    "2jam": 330
+    "2jam": 340
    },
    "meriah": 300
   },
-  "banner": {
-   "desktop": "/images/owner-e0e53fce7794438d5a04af1ff1647b082afe9e21bec334fd40dc801ddb3af26d.jpg"
-  }
+  "banner": null
  },
  "travel": {
   "nota": "Perjalanan percuma dalam Lembah Klang. Caj tambahan di luar Lembah Klang tertakluk kepada kawasan dan pengesahan ketika tempahan.",
