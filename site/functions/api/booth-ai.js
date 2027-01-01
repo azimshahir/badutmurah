@@ -80,7 +80,8 @@ async function openaiImage(env,photo,refs,prompt,safetyId='badutmurah-booth-owne
  if(!configured(env)||refs.length<1||refs.length>2)throw Error('config');
  const images=await Promise.all([photo,...refs].map(dataURL));
  const body={model:MODEL,images:images.map(image_url=>({image_url})),prompt,n:1,size:OUTPUT_WIDTH+'x'+OUTPUT_HEIGHT,quality:'medium',complexity:'medium',output_format:'png',background:'opaque',moderation:'auto',store:false,stream:false,safety_identifier:safetyId};
- const result=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:'Bearer '+env.OPENAI_API_KEY},body:JSON.stringify(body),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(180000)});
+ const result=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:'Bearer '+env.OPENAI_API_KEY},body:JSON.stringify(body),redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(180000)});
+ // Cloudflare Pages supports manual redirects; never follow them with the bearer.
  if(!result.ok||!/^application\/json(?:\s*;|$)/i.test(result.headers.get('Content-Type')||'')){console.warn('Booth provider HTTP status',result.status);throw Error('provider');}
  // Bound the JSON and PNG, discard token usage/request identifiers, and never follow a returned URL.
  const parsed=JSON.parse(new TextDecoder().decode(await boundedBody(result,MAX_JSON))),data=parsed?.data;
